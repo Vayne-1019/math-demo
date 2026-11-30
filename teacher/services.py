@@ -360,6 +360,12 @@ def class_usage(students: list, period: str = "week") -> dict:
     probs = list(Problem.objects.filter(student_id__in=ids, created_at__gte=start).select_related("unit"))
     atts = list(CheckAttempt.objects.filter(problem__student_id__in=ids, created_at__gte=start)
                 .select_related("problem"))
+    from core.models import StudyCard
+
+    card_map: dict = {}
+    for c in StudyCard.objects.filter(student_id__in=ids).select_related("unit").order_by("-updated_at"):
+        card_map.setdefault(c.student_id, []).append({"id": c.id, "title": c.data.get("title", "重點卡"),
+                                                      "unit": c.unit.title if c.unit_id else ""})
     rows = []
     for s in students:
         mine = [q for q in qs if q.student_id == s.id]
@@ -377,6 +383,7 @@ def class_usage(students: list, period: str = "week") -> dict:
             "checks": decided, "pendingChecks": pending,
             "topStuck": Counter(q.stuck_step for q in mine if q.stuck_step).most_common(3),
             "lastUsed": mine[0].created_at if mine else None,
+            "cards": card_map.get(s.id, []),  # 學生產生過的重點卡（不分期間）
             "recent": [{"action": ACTION_LABEL.get(q.action, "追問"), "stuck": q.stuck_step, "message": q.message,
                         "problem": q.problem.question_text if q.problem_id else "", "at": q.created_at}
                        for q in mine[:5]],

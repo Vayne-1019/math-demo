@@ -1,0 +1,55 @@
+{% extends "core/base.html" %}
+{% block title %}{{ c.title }}｜重點卡{% endblock %}
+{% block content %}
+<style>
+.card-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+@media print{.site-header,.site-footer,.card-tools,.card-meta{display:none!important}body{background:#fff!important}
+  main{padding:0!important;max-width:none!important}.sc{transform:none!important}}
+</style>
+<p class="card-meta muted">{{ card.student.display_name }}・{{ c.unitTitle }}・{{ card.updated_at|date:"n/j H:i" }} 更新
+  {% if card.source == "seed" %}<span class="badge">範例卡（展示資料）</span>{% elif card.source == "mock" %}<span class="badge">模擬模式</span>{% else %}<span class="badge">AI 產生</span>{% endif %}</p>
+<div class="card-tools">
+  <button type="button" class="primary" id="dl-png">下載成圖片</button>
+  <button type="button" onclick="window.print()">列印</button>
+  {% if is_owner and card.unit_id %}<button type="button" id="regen" data-unit="{{ card.unit_id }}">重新產生</button>{% endif %}
+  {% if is_owner %}<a href="/student/cards">我的重點卡</a>{% endif %}
+  <span id="tool-msg" class="muted" aria-live="polite"></span>
+</div>
+{% include "student/_card.html" %}
+{% csrf_token %}
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script>
+(function () {
+  var msg = document.getElementById("tool-msg");
+  document.getElementById("dl-png").addEventListener("click", function () {
+    var card = document.getElementById("study-card");
+    if (!window.htmlToImage) { msg.textContent = "下載工具沒載入，請改用「列印」另存成 PDF。"; return; }
+    msg.textContent = "產生圖片中…";
+    var old = card.style.transform;
+    card.style.transform = "";  // 用原尺寸 720px 輸出
+    window.htmlToImage.toPng(card, { pixelRatio: 2, backgroundColor: "#fbf8ef" }).then(function (url) {
+      card.style.transform = old;
+      var a = document.createElement("a");
+      a.href = url; a.download = "重點卡-{{ c.unitTitle|escapejs }}.png"; a.click();
+      msg.textContent = "";
+    }, function () {
+      card.style.transform = old;
+      msg.textContent = "這個瀏覽器無法轉成圖片，請改用「列印」另存成 PDF。";
+    });
+  });
+  var regen = document.getElementById("regen");
+  if (regen) regen.addEventListener("click", function () {
+    regen.disabled = true; msg.textContent = "AI 重新整理中，大約 30～60 秒…";
+    fetch("/api/me/study-cards", { method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json", "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value },
+      body: JSON.stringify({ unitId: regen.dataset.unit }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok) { location.href = res.d.url; return; }
+        msg.textContent = (res.d && res.d.error && res.d.error.message) || "AI 暫時無法整理，請稍後再試";
+        regen.disabled = false;
+      }, function () { msg.textContent = "網路不穩，請再按一次。"; regen.disabled = false; });
+  });
+})();
+</script>
+{% endblock %}

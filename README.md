@@ -56,6 +56,9 @@ uv run pytest
   - `CLAUDE_EFFORT_CHECK`：出同類題、評估學生說明，預設 `medium`（題目答案要算對）。
   - 教學規則在 `aiclient/system_prompt.md`，改這個檔就能調整 AI 的說話方式。
   - 學生上傳的照片／PDF 會在該題第一次問 AI 時一起送給 Claude。
+  - **重點卡**：學生按「幫我整理重點卡」，Claude 依他的錯題、卡住的地方和問過的問題挑一個單元整理。
+    模型用 `CARD_MODEL`（預設 `claude-opus-5-5`）、`CARD_EFFORT`（預設 `medium`），計入每日 AI 上限。
+    AI 只輸出受限的 JSON，版面、圖形都由網站自己畫，卡片固定寬 720px，可下載成圖片或列印。
 - `real`（或 `maiagent`）：串接 MaiAgent，需要在 `.env` 填 `MAIAGENT_API_KEY` 與 `MAIAGENT_CHATBOT_ID`。
 - 金鑰只在後端使用，不要貼進聊天、網頁或 git。
 

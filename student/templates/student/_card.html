@@ -1,0 +1,80 @@
+{# 重點卡：固定寬 720px（.sc），手機由外層 .sc-fit 等比例縮小。內容都已在後端截斷、驗證，這裡只排版、自動跳脫。 #}
+<style>
+.sc-fit{width:100%;overflow:hidden}
+.sc{width:720px;box-sizing:border-box;background:#fbf8ef;color:#2b2a27;padding:28px 26px 24px;border-radius:14px;
+  font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;line-height:1.6;transform-origin:top left;overflow:hidden}
+.sc *{box-sizing:border-box;max-width:100%}
+.sc h1{font-family:"Microsoft JhengHei",sans-serif;font-weight:700;font-size:30px;text-align:center;margin:0;color:#2b2a27;letter-spacing:.04em}
+.sc .sub{text-align:center;color:#7a7468;margin:4px 0 16px;font-size:15px}
+.sc .banner{background:#2f4f74;color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:16px;font-size:17px}
+.sc .banner p{margin:2px 0}
+.sc .sec{background:#fff;border:2px solid #ece3cf;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.sc .sec h2{font-size:16px;color:#8b2c3a;margin:0 0 8px;font-weight:700}
+.sc .kx{overflow-x:auto;overflow-y:hidden;max-width:100%;overflow-wrap:anywhere}
+.sc .katex{white-space:nowrap}  /* 公式本身不斷行；太長時這一格自己橫向捲動，不撐破卡片 */
+.sc .rule .kx{font-size:20px}
+.sc .ex{background:#f6f1e6;border-radius:8px;padding:6px 10px;margin-top:6px;font-size:14px;color:#55504a}
+.sc .tag{display:inline-block;background:#ffd86b;color:#3a2f12;border-radius:6px;padding:0 8px;font-size:13px;margin-left:6px}
+.sc .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sc .side{background:#f6f1e6;border-radius:8px;padding:8px 10px;min-width:0}
+.sc .side .kx{font-size:20px;color:#1d3f66}
+.sc .side .note{font-size:13px;color:#55504a}
+.sc .reason{background:#fff4cc;border-radius:8px;padding:6px 10px;margin-top:8px;font-size:14px}
+.sc .reason b{color:#8b2c3a}
+.sc .fig{text-align:center}
+.sc .card-fig{width:320px;height:220px;max-width:100%;background:#fdfbf5;border-radius:8px}
+.sc .card-fig .axis{stroke:#8a8578;stroke-width:1.2}
+.sc .card-fig .curve{stroke:#1d3f66;stroke-width:2.4;fill:none}
+.sc .card-fig .ring{stroke:#1d3f66;stroke-width:2;fill:none}
+.sc .card-fig .arc,.sc .card-fig .arrow{stroke:#c2412b;stroke-width:2;fill:none}
+.sc .card-fig .dot{fill:#c2412b}
+.sc .card-fig .lbl,.sc .card-fig .tick{font-size:12px;fill:#2b2a27;font-family:sans-serif}
+.sc .card-fig .tick{text-anchor:middle;fill:#7a7468}
+.sc .cap{font-size:13px;color:#55504a;margin-top:4px}
+.sc .pit{background:#fff0ee;border:2px solid #f2c4bd;border-radius:12px;padding:10px 14px;margin:4px 0 12px}
+.sc .pit h2{font-size:16px;margin:0 0 4px;color:#8b2c3a}
+.sc .pit ul{margin:0;padding-left:1.2em;font-size:14px}
+.sc .foot{background:#262626;color:#fff;border-radius:12px;padding:14px;text-align:center;font-size:16px}
+.sc .mark{text-align:right;font-size:11px;color:#a19a8c;margin-top:8px}
+</style>
+<div class="sc-fit"><div class="sc" id="study-card">
+  <h1>{{ c.title }}</h1>
+  {% if c.subtitle %}<p class="sub">{{ c.subtitle }}</p>{% endif %}
+  {% if c.banner %}<div class="banner">{% for b in c.banner %}<p class="kx">{{ b }}</p>{% endfor %}</div>{% endif %}
+  {% for s in c.sections %}
+  <div class="sec {{ s.type }}">
+    {% if s.heading %}<h2>{{ s.heading }}</h2>{% endif %}
+    {% if s.type == "rule" %}
+      <div class="kx">{{ s.rule }}{% if s.tag %}<span class="tag">{{ s.tag }}</span>{% endif %}</div>
+      {% if s.example %}<div class="ex kx">{{ s.example }}</div>{% endif %}
+    {% elif s.type == "compare" %}
+      <div class="pair">
+        <div class="side"><div class="kx">{{ s.left.expr }}</div><div class="note">{{ s.left.note }}</div></div>
+        <div class="side"><div class="kx">{{ s.right.expr }}</div><div class="note">{{ s.right.note }}</div></div>
+      </div>
+      {% if s.reason %}<div class="reason"><b>理由：</b>{{ s.reason }}</div>{% endif %}
+    {% elif s.type == "figure" %}
+      <div class="fig">{% if s.svg %}{{ s.svg|safe }}{% else %}<p class="cap">（這張圖的參數不完整，先用文字說明）</p>{% endif %}
+      {% if s.caption %}<p class="cap">{{ s.caption }}</p>{% endif %}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% if c.pitfalls %}<div class="pit"><h2>⚠ 最常錯</h2><ul>{% for p in c.pitfalls %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+  {% if c.footer %}<div class="foot">{{ c.footer }}</div>{% endif %}
+  <p class="mark">不給答案之書・{{ c.unitTitle }}</p>
+</div></div>
+<script>
+(function () {
+  // 手機：卡片固定 720px，依外框寬度等比例縮小（不改版面）
+  function fit() {
+    var box = document.querySelector(".sc-fit"), card = document.getElementById("study-card");
+    if (!box || !card) return;
+    var s = Math.min(1, box.clientWidth / 720);
+    card.style.transform = s < 1 ? "scale(" + s + ")" : "";
+    box.style.height = s < 1 ? (card.offsetHeight * s) + "px" : "";
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  fit();
+})();
+</script>

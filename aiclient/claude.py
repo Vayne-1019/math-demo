@@ -36,22 +36,27 @@ class ClaudeAiClient:
     def __init__(self, client: Optional[anthropic.Anthropic] = None):
         if client is None and not settings.ANTHROPIC_API_KEY:
             raise AiUnavailableError("NO_API_KEY", "未設定 ANTHROPIC_API_KEY")
-        self.client = client or anthropic.Anthropic(api_key=settings.ANTHROPIC_API_KEY, timeout=60.0, max_retries=1)
+        self.client = client or anthropic.Anthropic(api_key=settings.ANTHROPIC_API_KEY, timeout=100.0, max_retries=1)  # 重點卡用 Opus 可能較久；gunicorn timeout 120
         self.model = settings.CLAUDE_MODEL
         self.effort = settings.CLAUDE_EFFORT
         self.effort_check = settings.CLAUDE_EFFORT_CHECK
 
     # ---------- 底層呼叫 ----------
-    def _call(self, system: str, messages: list, max_tokens: int = 8000, effort: Optional[str] = None) -> AiReply:
+    def _call(self, system: str, messages: list, max_tokens: int = 8000, effort: Optional[str] = None,
+              model: Optional[str] = None, output_format: Optional[dict] = None) -> AiReply:
+        model = model or self.model
+        output_config = {"effort": effort or self.effort}
+        if output_format:  # 受限的結構化 JSON（重點卡用）
+            output_config["format"] = output_format
         kwargs = {
-            "model": self.model, "max_tokens": max_tokens, "messages": messages,
+            "model": model, "max_tokens": max_tokens, "messages": messages,
             "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            "output_config": {"effort": effort or self.effort},
+            "output_config": output_config,
         }
         t0 = time.monotonic()
         try:
             resp = None
-            if self.model in FALLBACK_MODELS:
+            if model in FALLBACK_MODELS:
                 try:
                     resp = self.client.beta.messages.create(
                         betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)
@@ -117,6 +122,21 @@ class ClaudeAiClient:
     # ---------- 隱藏呼叫（只要 JSON） ----------
     def _json(self, prompt: str) -> AiReply:
         return self._call(JSON_SYSTEM, [{"role": "user", "content": prompt}], max_tokens=4000, effort=self.effort_check)
+
+    def make_card(self, *, student_id: str, prompt: str):
+        """重點卡：CARD_MODEL（預設 Opus 5.5）＋ effort medium，輸出受 CARD_SCHEMA 限制的 JSON。"""
+        import json
+
+        from student.cards import CARD_SCHEMA, CARD_SYSTEM
+
+        reply = self._call(CARD_SYSTEM, [{"role": "user", "content": prompt}], max_tokens=12000,
+                           effort=settings.CARD_EFFORT, model=settings.CARD_MODEL,
+                           output_format={"type": "json_schema", "schema": CARD_SCHEMA})
+        try:
+            data = json.loads(prompts.strip_fence(reply.text))
+        except ValueError:
+            raise AiUnavailableError("BAD_OUTPUT", "AI 回傳的卡片格式不正確") from None
+        return data, reply
 
     def generate_check_question(self, *, student_id: str, problem_text: str, unit_id: Optional[str]):
         prompt = prompts.generate_check_prompt(problem_text, unit_id)

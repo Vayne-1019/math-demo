@@ -112,6 +112,9 @@ class LoggedAiClient:
             student_id=student_id, conversation_id=conversation_id, message=message,
             context=context, action=action, attachments=attachments))
 
+    def make_card(self, *, student_id, prompt):
+        return self._run("study_card", student_id, lambda c: c.make_card(student_id=student_id, prompt=prompt))
+
     def generate_check_question(self, *, student_id, problem_text, unit_id):
         return self._run("generate_check", student_id, lambda c: c.generate_check_question(
             student_id=student_id, problem_text=problem_text, unit_id=unit_id))

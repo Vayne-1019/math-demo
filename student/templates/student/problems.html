@@ -3,6 +3,8 @@
 {% block title %}我的錯題本{% endblock %}
 {% block page %}
 <h1>我的錯題本</h1>
+<div class="row" style="margin-bottom:8px"><button type="button" class="primary" id="make-card">幫我整理重點卡</button>
+  <a href="/student/cards">我的重點卡</a><span id="card-msg" class="muted" aria-live="polite"></span></div>
 <div class="card row">
   <label>年級 <select id="f-grade"><option value="">全部</option></select></label>
   <label>單元 <select id="f-unit"><option value="">全部單元</option></select></label>
@@ -18,4 +20,4 @@
 <div id="list" aria-live="polite">載入中…</div>
 <div id="videos" data-server="1">{% for r in videos %}{% include "videos/_recommend_card.html" with rec=r %}{% endfor %}</div>
 {% endblock %}
-{% block scripts %}<script src="{% static 'student/problems.js' %}"></script>{% endblock %}
+{% block scripts %}<script src="{% static 'student/problems.js' %}"></script><script src="{% static 'student/make_card.js' %}"></script>{% endblock %}

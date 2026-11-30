@@ -47,6 +47,16 @@ class MockAiClient:
         return ev, AiReply(text=json.dumps(raw, ensure_ascii=False), latency_ms=_ms(t0), mode="mock")
 
 
+def _mock_card(self, *, student_id: str, prompt: str):
+    """模擬模式的重點卡：固定內容（fixtures/mock-ai/study-card.json），標題標示「模擬」。"""
+    t0 = time.monotonic()
+    raw = _load("study-card.json")
+    return raw, AiReply(text=json.dumps(raw, ensure_ascii=False), latency_ms=_ms(t0), mode="mock")
+
+
+MockAiClient.make_card = _mock_card
+
+
 class FailingMockClient:
     """測試用：所有方法都丟 AiUnavailableError。"""
 

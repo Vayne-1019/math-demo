@@ -124,6 +124,9 @@ CLAUDE_EFFORT = env("CLAUDE_EFFORT", default="low")  # 聊天：low | medium | h
 CLAUDE_EFFORT_CHECK = env("CLAUDE_EFFORT_CHECK", default="medium")  # 出同類題、評估說明
 # 面試展示／測試期間：每個帳號每天（台北時間）最多幾則 AI 回覆；0 或不設＝不限制
 AI_USER_DAILY_LIMIT = env.int("AI_USER_DAILY_LIMIT", default=0)
+# 重點卡：品質優先（一個學生偶爾產一張），預設 Opus 5.5、effort medium
+CARD_MODEL = env("CARD_MODEL", default="claude-opus-5-5")
+CARD_EFFORT = env("CARD_EFFORT", default="medium")
 AI_DAILY_CALL_LIMIT = env.int("AI_DAILY_CALL_LIMIT", default=300)
 WEBCHAT_EMBED_URL = env("WEBCHAT_EMBED_URL", default="")
 

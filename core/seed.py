@@ -152,6 +152,12 @@ def load_seed(path: Path = SEED_PATH, reset_passwords: bool = False, refresh_act
         if created:
             _seed_history(prob, p)
     _seed_questions(data, users, refresh_activity)
+    for c in data.get("studyCards", []):  # 寫死的範例重點卡：面試展示不用花錢就有東西看；已存在就略過
+        from core.models import StudyCard
+        from student.cards import sanitize
+
+        StudyCard.objects.get_or_create(student=users[c["student"]], unit_id=c["unitId"],
+                                        defaults={"data": sanitize(c["card"]), "source": "seed"})
     return {
         "users": User.objects.count(),
         "classes": Class.objects.count(),

@@ -259,6 +259,23 @@ class StudentQuestion(models.Model):
         indexes = [models.Index(fields=["student", "created_at"])]
 
 
+class StudyCard(models.Model):
+    """AI 客製化重點卡：每個學生、每個單元只保留最新一張（重新產生會覆蓋）。
+    data 是驗證、截斷過的結構化 JSON（見 student/cards.py），由我們的模板排版，不存 AI 產生的 HTML。"""
+
+    id = IdField()
+    student = models.ForeignKey(User, on_delete=models.CASCADE, related_name="study_cards")
+    unit = models.ForeignKey(Unit, null=True, blank=True, on_delete=models.SET_NULL)
+    data = models.JSONField()
+    source = models.CharField(max_length=20)  # "claude" | "mock" | "seed"
+    model = models.CharField(max_length=100, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["student", "unit"], name="uniq_card_student_unit")]
+
+
 class UsageLog(models.Model):
     id = IdField()
     user = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL)

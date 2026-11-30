@@ -147,3 +147,6 @@ class RealAiClient:
     def evaluate_reasoning(self, *, student_id: str, question_text: str, student_answer: str, reasoning: str):
         prompt = prompts.evaluate_prompt(question_text, student_answer, reasoning)
         return prompts.call_with_retry(ReasoningEvaluation, lambda: self._post(prompt, None))
+
+    def make_card(self, *, student_id: str, prompt: str):
+        raise AiUnavailableError("NOT_SUPPORTED", "MaiAgent 模式不支援重點卡，請改用 AI_MODE=claude")

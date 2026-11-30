@@ -39,6 +39,10 @@ services:
         value: low
       - key: CLAUDE_EFFORT_CHECK
         value: medium
+      - key: CARD_MODEL              # 重點卡：品質優先，一個學生偶爾產一張
+        value: claude-opus-5-5
+      - key: CARD_EFFORT
+        value: medium
       - key: AI_DAILY_CALL_LIMIT     # 全站每人每天 AI 呼叫上限（舊設定，保留）
         value: "60"
       - key: AI_USER_DAILY_LIMIT     # 面試展示期間：每個帳號每天最多 10 則 AI 回覆；0 或不設＝不限制

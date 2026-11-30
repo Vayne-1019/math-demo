@@ -5,6 +5,7 @@
 <nav class="nav">
   <a href="/student/problems"{% if request.path == "/student/problems" %} aria-current="page"{% endif %}>錯題本</a>
   <a href="/student/problems/new"{% if request.path == "/student/problems/new" %} aria-current="page"{% endif %}>我有問題</a>
+  <a href="/student/cards"{% if request.path == "/student/cards" %} aria-current="page"{% endif %}>重點卡</a>
   <a href="/student/history"{% if request.path == "/student/history" %} aria-current="page"{% endif %}>錯誤觀念歷史</a>
 </nav>
 {% block page %}{% endblock %}
