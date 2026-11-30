@@ -157,3 +157,53 @@ def test_daily_limit_still_applies(client_as, prob, monkeypatch):
     assert chat(c, prob.id).status_code == 200
     r = chat(c, prob.id)
     assert r.json()["error"]["code"] == "RATE_LIMITED"
+
+
+def test_reply_field_constant_is_used(monkeypatch):
+    from aiclient import maiagent
+    monkeypatch.setattr(maiagent, "REPLY_TEXT_FIELD", "botReply")
+    r = mai(lambda req: httpx.Response(200, json={"conversationId": "c", "botReply": "從常數欄位取"})).chat(
+        student_id="s", conversation_id=None, message="x")
+    assert r.text == "從常數欄位取"
+
+
+UPLOADED = {"id": "att-1", "type": "image", "filename": "problem-1.png", "file": "https://media.test/x.png"}
+
+
+def test_attachment_uploaded_then_sent_as_is():
+    seen = {}
+
+    def handler(req):
+        if req.url.path.endswith("/attachments-upload/"):
+            seen["upload_ct"] = req.headers["Content-Type"]
+            seen["upload_auth"] = req.headers["Authorization"]
+            return httpx.Response(200, json=UPLOADED)
+        seen["body"] = json.loads(req.content)
+        return httpx.Response(200, json={"conversationId": "c", "content": "看到圖了"})
+
+    mai(handler).chat(student_id="s", conversation_id=None, message="x",
+                      attachments=[("image/png", b"\x89PNG..."), ("text/plain", b"skip")])
+    assert seen["upload_ct"].startswith("multipart/form-data") and seen["upload_auth"] == f"Api-Key {KEY}"
+    assert seen["body"]["message"]["attachments"] == [UPLOADED]
+
+
+def test_attachment_upload_failure_is_clear_error():
+    def handler(req):
+        if req.url.path.endswith("/attachments-upload/"):
+            return httpx.Response(400)
+        pytest.fail("上傳失敗不應繼續送對話")
+
+    with pytest.raises(AiUnavailableError) as e:
+        mai(handler).chat(student_id="s", conversation_id=None, message="x", attachments=[("image/png", b"x")])
+    assert e.value.code == "ATTACHMENT_UPLOAD_FAILED"
+
+
+def test_no_upload_when_continuing():
+    paths = []
+
+    def handler(req):
+        paths.append(req.url.path)
+        return httpx.Response(200, json={"conversationId": "c", "content": "ok"})
+
+    mai(handler).chat(student_id="s", conversation_id="c", message="x", attachments=[("image/png", b"x")])
+    assert not any(p.endswith("/attachments-upload/") for p in paths)

@@ -67,8 +67,9 @@ uv run pytest
     MaiAgent 助理是對話用、回覆受平台角色設定影響，尚未驗證能穩定只輸出合格 JSON；答案錯了會誤判學生。
     所以有 `ANTHROPIC_API_KEY` 時這一步交給 Claude；沒有才改用 MaiAgent，且輸出一定先驗證，不合格就報錯。
   - **重點卡仍用 Claude**（`CARD_MODEL`）。
-  - 待確認（尚未用真實金鑰驗證）：回覆文字的欄位名稱（程式容錯嘗試 content／text／answer 等，找不到就報錯）、
-    附件格式（目前題目照片不送給 MaiAgent，只送文字）。
+  - 回覆文字取 `content` 欄位；題目照片／PDF 在第一次提問時先上傳到 MaiAgent（`/attachments-upload/`），
+    再把平台回傳的附件物件放進訊息。上傳失敗會顯示錯誤代碼 `ATTACHMENT_UPLOAD_FAILED`，不會假裝成功。
+    格式依 MaiAgent 後台 API 文件，**尚未用真實金鑰實際呼叫過**。
   - 展示結束後把 `AI_MODE` 改回 `claude` 即可，Claude 的程式沒有動。
 - `real`：舊的 MaiAgent 介接（全部功能都送 MaiAgent），保留相容。
 - 金鑰只在後端使用，不要貼進聊天、網頁或 git。

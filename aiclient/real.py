@@ -99,11 +99,14 @@ class RealAiClient:
         if not self.api_key or not self.chatbot_id:
             raise AiUnavailableError("NO_API_KEY", "未設定 MAIAGENT_API_KEY 或 MAIAGENT_CHATBOT_ID")
 
-    def _post(self, content: str, conversation_id: Optional[str]) -> AiReply:
+    def _extract_text(self, data: dict) -> str:
+        return _extract_text(data)
+
+    def _post(self, content: str, conversation_id: Optional[str], attachments: Optional[list] = None) -> AiReply:
         url = f"{self.base_url}/chatbots/{self.chatbot_id}/completions/"
         body = {
             "conversation": conversation_id or None,
-            "message": {"content": content, "attachments": [],
+            "message": {"content": content, "attachments": attachments or [],
                         "metadata": {"timezone": "Asia/Taipei"}, "queryMetadata": {}},
             "isStreaming": False,
         }
@@ -129,7 +132,7 @@ class RealAiClient:
             raise AiUnavailableError("BAD_RESPONSE", "AI 回應不是 JSON") from None
         if not isinstance(data, dict):
             raise AiUnavailableError("BAD_RESPONSE", "AI 回應格式不符")
-        return AiReply(text=_extract_text(data), latency_ms=latency, mode="real",
+        return AiReply(text=self._extract_text(data), latency_ms=latency, mode="real",
                        citations=_extract_citations(data), usage=_extract_usage(data),
                        conversation_id=data.get("conversationId"))
 
