@@ -27,7 +27,7 @@ def _student_or_redirect(request):
     try:
         return auth.require_role(request, ["STUDENT"]), None
     except ApiException:
-        return None, redirect("/login")
+        return None, redirect("/login?as=student")
 
 
 def _render(request, template, **extra):

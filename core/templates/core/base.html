@@ -24,7 +24,10 @@
       <button type="button" id="theme-toggle" aria-label="切換深淺色">切換深淺色</button>
     </span>
   </header>
-  <main>{% block content %}{% endblock %}</main>
+  <main>
+    {% if request.GET.wrong_entry and CURRENT_USER %}<p class="notice" role="status">你走錯入口了：這是{% if CURRENT_USER.role == "STUDENT" %}學生{% elif CURRENT_USER.role == "TEACHER" %}老師{% else %}管理者{% endif %}帳號，已幫你帶到自己的首頁。</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
   <footer class="site-footer"><small>AI 模式：{{ AI_MODE_LABEL }}</small></footer>
   <script src="{% static 'core/theme.js' %}"></script>
 </body>

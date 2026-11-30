@@ -153,8 +153,8 @@ def test_pages(seeded_db, client):
 
 
 def test_teacher_home_redirects_to_login_when_not_teacher(seeded_db, client):
-    assert client.get("/teacher").url == "/login"
-    assert client.get("/teacher", **_cookie("student-a")).url == "/login"
+    assert client.get("/teacher").url == "/login?as=teacher"
+    assert client.get("/teacher", **_cookie("student-a")).url == "/login?as=teacher"
 
 
 def test_review_unit_of_problem_without_unit(seeded_db, client):

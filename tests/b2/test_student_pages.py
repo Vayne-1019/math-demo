@@ -52,8 +52,8 @@ def test_detail_has_required_controls(seeded_db, client_as):
 
 
 def test_pages_require_student_login(seeded_db, client_as):
-    assert Client().get("/student/problems").url == "/login"
-    assert client_as("teacher-1").get("/student/problems").url == "/login"
+    assert Client().get("/student/problems").url == "/login?as=student"
+    assert client_as("teacher-1").get("/student/problems").url == "/login?as=student"
 
 
 def test_detail_passes_problem_id_to_js(seeded_db, client_as):

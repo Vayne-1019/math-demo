@@ -34,14 +34,37 @@ class MeView(APIView):
         return Response(services.auth.require_user(request).model_dump())
 
 
-def _demo_users():
+ENTRY = {"student": ("STUDENT", "學生登入"), "teacher": ("TEACHER", "老師登入")}
+
+
+def _entry(request):
+    """入口：/login?as=student｜teacher。沒指定就是一般登入（管理者只能從這裡用帳密登入）。"""
+    as_ = request.GET.get("as") or request.POST.get("as") or ""
+    return as_ if as_ in ENTRY else ""
+
+
+def _demo_users(entry: str):
+    """快速切換只列該入口的展示帳號；管理者不放在快速切換。"""
     from core.models import User
 
-    return list(User.objects.filter(is_demo=True).order_by("role", "login_id"))
+    if not entry:
+        return []
+    return list(User.objects.filter(is_demo=True, role=ENTRY[entry][0]).order_by("login_id"))
 
 
 def _render_login(request, error="", status=200):
-    return render(request, "accounts/login.html", {"error": error, "demo_users": _demo_users()}, status=status)
+    entry = _entry(request)
+    ctx = {"error": error, "demo_users": _demo_users(entry), "entry": entry,
+           "heading": ENTRY[entry][1] if entry else "登入"}
+    return render(request, "accounts/login.html", ctx, status=status)
+
+
+def _home_for(user, entry: str) -> str:
+    """走錯入口（例如學生帳號從老師入口登入）仍讓他登入，帶到自己的首頁並提示。"""
+    home = ROLE_HOME.get(user.role, "/")
+    if entry and ENTRY[entry][0] != user.role:
+        home += ("&" if "?" in home else "?") + "wrong_entry=1"
+    return home
 
 
 def login_page(request):
@@ -52,7 +75,7 @@ def login_page(request):
         except ApiException as e:
             code, msg = to_code_message(e)
             return _render_login(request, msg, 429 if code == "RATE_LIMITED" else 401)
-        resp = HttpResponseRedirect(ROLE_HOME.get(user.role, "/"))
+        resp = HttpResponseRedirect(_home_for(user, _entry(request)))
         services.set_session_cookie(resp, token)
         return resp
     return _render_login(request)
@@ -66,7 +89,7 @@ def demo_switch(request):
         user, token = services.login_demo(request.POST.get("loginId", ""))
     except ApiException:
         return _render_login(request, services.LOGIN_FAILED_MESSAGE, 401)
-    resp = HttpResponseRedirect(ROLE_HOME.get(user.role, "/"))
+    resp = HttpResponseRedirect(_home_for(user, _entry(request)))
     services.set_session_cookie(resp, token)
     return resp
 

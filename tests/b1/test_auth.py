@@ -169,3 +169,24 @@ def test_html_logout_clears_session(seeded_db, client_as):
     r = c.post("/logout")
     assert r.status_code == 302 and r.url == "/"
     assert c.get("/api/auth/me").status_code == 401
+
+
+def test_separate_student_and_teacher_entries(seeded_db):
+    s = Client().get("/login?as=student").content.decode()
+    t = Client().get("/login?as=teacher").content.decode()
+    plain = Client().get("/login").content.decode()
+    assert "學生登入" in s and 'value="student-a"' in s and 'value="teacher-1"' not in s
+    assert "老師登入" in t and 'value="teacher-1"' in t and 'value="student-a"' not in t
+    assert 'value="admin-1"' not in s + t + plain  # 管理者不放快速切換
+    # 學生從老師入口登入：仍可登入，帶到自己的首頁並提示走錯入口
+    c = Client()
+    r = c.post("/login?as=teacher", {"loginId": "student-a", "password": "demo-a-2026"})
+    assert r.status_code == 302 and r.url == "/student/problems?wrong_entry=1"
+    assert "你走錯入口了" in c.get(r.url).content.decode()
+    r = Client().post("/login/demo?as=student", {"loginId": "teacher-1"})
+    assert r.url == "/teacher?wrong_entry=1"
+    r = Client().post("/login/demo?as=teacher", {"loginId": "teacher-1"})
+    assert r.url == "/teacher"
+    # 管理者仍可用一般 /login 輸入帳密登入
+    r = Client().post("/login", {"loginId": "admin-1", "password": "demo-admin-2026"})
+    assert r.status_code == 302 and r.url == "/admin/usage"

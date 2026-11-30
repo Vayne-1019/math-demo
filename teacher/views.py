@@ -89,7 +89,7 @@ def teacher_home(request):
     try:
         user = auth.require_role(request, ROLES)
     except ApiException:
-        return redirect("/login")
+        return redirect("/login?as=teacher")
     return render(request, "teacher/home.html", {"classes": services.list_classes(user.id, user.role == "ADMIN")})
 
 

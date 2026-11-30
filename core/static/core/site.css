@@ -69,3 +69,4 @@ th{color:var(--muted);font-weight:400}
 #list .card:hover{border-color:var(--accent)}
 #list .card a.stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
 #list .card button{position:relative;z-index:1}
+.notice{border:1px solid var(--accent);color:var(--fg);background:var(--surface2);border-radius:12px;padding:8px 14px}
