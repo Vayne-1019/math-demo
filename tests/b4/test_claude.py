@@ -149,8 +149,18 @@ def test_bad_request_error_type_is_kept_in_code(student):
     err = anthropic.BadRequestError("bad", response=httpx.Response(400, request=req),
                                     body={"type": "error", "error": {"type": "invalid_request_error", "message": "x"}})
     with pytest.raises(AiUnavailableError) as e:
-        ClaudeAiClient(client=FakeSDK([err])).chat(student_id=student.id, conversation_id=None, message="hi")
+        ClaudeAiClient(client=FakeSDK([err, err])).chat(student_id=student.id, conversation_id=None, message="hi")
     assert e.value.code == "HTTP_400_invalid_request_error"
+
+
+def test_fallback_beta_400_retries_plain_call(student):
+    req = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    err = anthropic.BadRequestError("bad", response=httpx.Response(400, request=req),
+                                    body={"type": "error", "error": {"type": "invalid_request_error", "message": "x"}})
+    sdk = FakeSDK([err, _resp("提示")])
+    reply = ClaudeAiClient(client=sdk).chat(student_id=student.id, conversation_id=None, message="hi")
+    assert reply.text == "提示"
+    assert [c["beta"] for c in sdk.calls] == [True, False]
 
 
 def test_admin_usage_lists_recent_failures(seeded_db, client_as):
