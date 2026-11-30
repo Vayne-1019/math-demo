@@ -34,3 +34,8 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 120
 target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+# UP045：規格檔沿用 Optional[...] 寫法；RUF012：Django Meta/REQUIRED_FIELDS 慣例誤報；RUF100：schemas/__init__ 的 noqa
+ignore = ["UP045", "RUF012", "RUF100"]

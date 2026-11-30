@@ -1,0 +1,37 @@
+{% load static %}<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}國中數學錯題複習（展示）{% endblock %}</title>
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <style>
+    :root[data-theme="dark"]{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--card:#1e2127;--accent:#7ab7ff;--border:#2e323a}
+    :root[data-theme="light"]{--bg:#fafafa;--fg:#1d1d1f;--muted:#5f6368;--card:#fff;--accent:#1a5fd0;--border:#ddd}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+    header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
+    main{max-width:900px;margin:0 auto;padding:16px}
+    a{color:var(--accent)}
+    .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+    button{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:6px 10px;cursor:pointer}
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <a href="/">國中數學錯題複習</a>
+    <span>
+      {% include "core/_demo_badge.html" %}
+      {% if IS_MOCK %}{% include "core/_mock_badge.html" %}{% endif %}
+      <button type="button" id="theme-toggle" aria-label="切換深淺色">切換深淺色</button>
+    </span>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <script src="{% static 'core/theme.js' %}"></script>
+</body>
+</html>

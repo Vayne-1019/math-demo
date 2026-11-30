@@ -7,7 +7,6 @@ Class 允許 seed 指定 id（如 "class-7a"）。
 import uuid
 
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
-from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
 from .enums import (
@@ -136,7 +135,7 @@ class Problem(models.Model):
     original_answer = models.CharField(max_length=200, null=True, blank=True)  # 學生原題作答
     confirmed_ocr_text = models.TextField(null=True, blank=True)  # 學生確認過的辨識內容
     unit = models.ForeignKey(Unit, null=True, blank=True, on_delete=models.PROTECT, related_name="problems")  # null = 單元待確認
-    tag_ids = ArrayField(models.CharField(max_length=40), default=list, blank=True)  # 空 = 錯因待判定
+    tag_ids = models.JSONField(default=list, blank=True)  # list[str]；空 = 錯因待判定。T10：原 ArrayField，為相容 SQLite 改 JSONField
     tag_version = models.CharField(max_length=20)
     error_evidence = models.TextField(null=True, blank=True)  # 錯誤證據；無作答過程時為 null
     status = models.CharField(max_length=20, choices=ProblemStatus.choices, default=ProblemStatus.OPEN)

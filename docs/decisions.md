@@ -77,3 +77,4 @@
 | T7 | 不用 Celery。AI 重試在請求內同步做 1 次；Celery 列第二版（批次通知、LINE 推播時再加） | 目前沒有背景工作需求 |
 | T8 | 套件管理 uv（`pyproject.toml`＋`uv.lock`）；新增套件只能由主幹改 | 平行分支各自加套件會讓 lock 檔衝突 |
 | T9 | 測試 pytest + pytest-django，連 Docker 內 PostgreSQL；端對端用 Playwright for Python（僅整合階段） | 並發、交易測試必須用真 PostgreSQL |
+| T10 | （2026-11-30，B0）本機開發預設 **SQLite**；設定 `DATABASE_URL` 時改用 PostgreSQL（部署一律 PostgreSQL）。`Problem.tag_ids` 由 `ArrayField` 改為 `JSONField(default=list)`（內容仍是字串清單，API 不變）。依賴 PostgreSQL 的事項：①`select_for_update` 在 SQLite 是整個資料庫鎖、並發／交易測試（必測案中的重複提交競態）要在 PostgreSQL 驗證；②依標籤篩選（`tag_ids__contains`）SQLite 不支援，篩選請在 Python 端做或於整合時以 PostgreSQL 驗證；③T9 的「真 PostgreSQL 測試」延到整合階段。 | 開發機沒有 Docker；ArrayField 在 SQLite 無法建表。資料表欄位與意義不變 |
