@@ -1,0 +1,16 @@
+# 疊加在 docker-compose.yml 之上：
+#   docker compose -f docker-compose.yml -f docker-compose.app.yml up --build
+services:
+  web:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/mathdemo
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-change-me}
+      DJANGO_DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      AI_MODE: ${AI_MODE:-mock}
+      WEBCHAT_EMBED_URL: ${WEBCHAT_EMBED_URL:-}
+    ports:
+      - "8000:8000"
