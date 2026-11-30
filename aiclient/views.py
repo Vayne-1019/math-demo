@@ -147,4 +147,5 @@ def admin_usage_page(request):
             return redirect("/login")
         return HttpResponse("沒有權限", status=403)
     rows = usage_summary(request.GET.get("from"), request.GET.get("to"))
-    return render(request, "aiclient/usage.html", {"rows": rows})
+    failures = UsageLog.objects.filter(ok=False).order_by("-created_at")[:20]
+    return render(request, "aiclient/usage.html", {"rows": rows, "failures": failures})

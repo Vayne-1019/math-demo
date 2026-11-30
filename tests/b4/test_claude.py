@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from aiclient.claude import ClaudeAiClient
-from core.models import AiMessage, User
+from core.models import AiMessage, UsageLog, User
 from core.schemas.ai import AiUnavailableError
 
 
@@ -142,3 +142,18 @@ def test_default_model_is_sonnet():
     from django.conf import settings as s
 
     assert s.CLAUDE_MODEL == "claude-sonnet-5-5"
+
+
+def test_bad_request_error_type_is_kept_in_code(student):
+    req = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    err = anthropic.BadRequestError("bad", response=httpx.Response(400, request=req),
+                                    body={"type": "error", "error": {"type": "invalid_request_error", "message": "x"}})
+    with pytest.raises(AiUnavailableError) as e:
+        ClaudeAiClient(client=FakeSDK([err])).chat(student_id=student.id, conversation_id=None, message="hi")
+    assert e.value.code == "HTTP_400_invalid_request_error"
+
+
+def test_admin_usage_lists_recent_failures(seeded_db, client_as):
+    UsageLog.objects.create(user=None, purpose="chat", mode="real", ok=False, error_code="HTTP_404_not_found_error")
+    html = client_as("admin-1").get("/admin/usage").content.decode()
+    assert "HTTP_404_not_found_error" in html

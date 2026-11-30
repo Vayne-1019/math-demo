@@ -16,4 +16,12 @@
   {% empty %}<tr><td colspan="8">沒有資料</td></tr>{% endfor %}
   </tbody>
 </table>
+<h2>最近失敗的 AI 呼叫</h2>
+<table>
+  <thead><tr><th>時間</th><th>用途</th><th>錯誤代碼</th><th>模型</th></tr></thead>
+  <tbody>
+  {% for f in failures %}<tr><td>{{ f.created_at|date:"m/d H:i" }}</td><td>{{ f.purpose }}</td><td>{{ f.error_code }}</td><td>{{ f.model|default:"" }}</td></tr>
+  {% empty %}<tr><td colspan="4">沒有失敗紀錄</td></tr>{% endfor %}
+  </tbody>
+</table>
 {% endblock %}

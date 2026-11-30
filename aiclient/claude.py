@@ -63,6 +63,9 @@ class ClaudeAiClient:
             raise AiUnavailableError("HTTP_401", "AI 金鑰無效") from None
         except anthropic.APIStatusError as e:
             code = "HTTP_5XX" if e.status_code >= 500 else f"HTTP_{e.status_code}"
+            err_type = ((e.body or {}).get("error") or {}).get("type") if isinstance(e.body, dict) else None
+            if err_type:  # 例如 HTTP_400_invalid_request_error、HTTP_404_not_found_error，方便在用量頁看出原因
+                code = f"{code}_{err_type}"[:50]
             logger.warning("Claude API status %s: %s", e.status_code, str(e.message)[:300])
             raise AiUnavailableError(code, f"AI 服務回應錯誤（{e.status_code}）") from None
         except anthropic.APIConnectionError:
