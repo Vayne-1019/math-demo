@@ -1,0 +1,8 @@
+{% extends "student/_student_base.html" %}
+{% load static %}
+{% block title %}錯誤觀念歷史{% endblock %}
+{% block page %}
+<h1>我的錯誤觀念歷史</h1>
+<div id="list" aria-live="polite">載入中…</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'student/history.js' %}"></script>{% endblock %}

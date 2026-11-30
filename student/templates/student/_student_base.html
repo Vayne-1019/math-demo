@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block head %}<link rel="stylesheet" href="{% static 'student/student.css' %}">{% endblock %}
+{% block content %}
+<nav class="nav">
+  <a href="/student/problems">錯題本</a>
+  <a href="/student/problems/new">新增錯題</a>
+  <a href="/student/history">錯誤觀念歷史</a>
+</nav>
+{% block page %}{% endblock %}
+{{ b2_config|json_script:"b2-config" }}
+<script src="{% static 'student/common.js' %}"></script>
+{% block scripts %}{% endblock %}
+{% endblock %}

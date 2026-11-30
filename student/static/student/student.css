@@ -1,0 +1,17 @@
+.nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0}
+.card.understood{filter:grayscale(1);opacity:.65}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.muted{color:var(--muted);font-size:14px}
+.err{color:#e5484d}.ok{color:#2e9e5b}
+input[type=text],textarea,select{width:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:8px;font:inherit}
+label{display:block;margin:8px 0 4px}
+.chat{max-height:320px;overflow:auto}
+.msg{margin:6px 0;padding:8px;border-radius:8px;border:1px solid var(--border)}
+.msg.me{background:var(--bg)}
+.status{padding:8px;border-radius:6px;border:1px solid var(--border);margin-top:8px}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.chips button.on{border-color:var(--accent);color:var(--accent)}
+@media (max-width:480px){main{padding:10px}.card{padding:10px}button{padding:8px 12px}}

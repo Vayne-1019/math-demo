@@ -1,0 +1,162 @@
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var pid = B2.cfg.problemId;
+  var P = null, stuck = "", currentCq = null, lastChat = "";
+  // 與 core/schemas/answer.py 的 ANSWER_PATTERN 完全相同的規則
+  var ANSWER_RE = /^-?[0-9]{1,6}(\/[1-9][0-9]{0,5})?$/;
+  var ANSWER_MSG = "請輸入整數或分數，例如 -3 或 5/2";
+  var WHY_MSG = "請用一句話說明你的想法（至少 4 個字）";
+
+  // ---------- 題目與已理解 ----------
+  function renderProblem() {
+    var top = $("top");
+    top.className = "card" + (P.selfUnderstood ? " understood" : "");
+    $("problem").innerHTML =
+      '<div class="row between"><h1 style="margin:0">題目</h1>' +
+      '<button type="button" id="b-und">' + (P.selfUnderstood ? "取消標記" : "我已理解這個觀念") + "</button></div>" +
+      "<p>" + B2.esc(P.questionText) + "</p>" +
+      '<div class="muted">' + B2.esc(P.unitTitle || "未分類單元") + " · " + B2.esc(B2.statusLabel[P.status] || P.status) +
+      (P.selfUnderstood ? ' <span class="badge">已理解・曾錯過</span>' : "") + "</div>" +
+      "<div>" + P.tagIds.map(function (t) { return '<span class="badge">' + B2.esc(B2.tagLabel(t)) + "</span>"; }).join(" ") + "</div>";
+    $("attempts").textContent = P.lastResult
+      ? "最近一次檢核結果：" + B2.resultLabel[P.lastResult] + "（歷次明細待後端詳情 API，待確認）"
+      : "還沒有檢核紀錄。";
+    B2.renderMath($("problem"));
+  }
+
+  $("top").addEventListener("click", function (e) {
+    if (!e.target.closest("#b-und")) return;
+    var want = !P.selfUnderstood;
+    if (want && P.status !== "PASSED_ONCE" && !confirm("建議先做一題同類題確認喔。仍要標記為已理解嗎？")) return;
+    B2.api("/problems/" + encodeURIComponent(pid) + "/understood", { method: "POST", body: { understood: want } })
+      .then(function (res) {
+        if (!res.ok) { alert(B2.errMsg(res)); return; }
+        P = res.data; renderProblem();
+      }, function () { alert("網路不穩，尚未更新。"); });
+  });
+
+  function loadProblem() {
+    B2.api("/problems").then(function (res) {
+      if (!res.ok) { $("problem").innerHTML = '<span class="err">' + B2.esc(B2.errMsg(res)) + "</span>"; return; }
+      P = res.data.filter(function (x) { return x.id === pid; })[0];
+      if (!P) { $("problem").innerHTML = '<span class="err">找不到這一題。</span>'; return; }
+      renderProblem();
+    }, function () { $("problem").innerHTML = '<span class="err">網路不穩，請重新整理。</span>'; });
+  }
+
+  // ---------- 卡在第幾步 ----------
+  $("stuck").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-step]");
+    if (!b) return;
+    var on = b.classList.contains("on");
+    Array.prototype.forEach.call($("stuck").querySelectorAll("button"), function (x) { x.classList.remove("on"); });
+    if (!on) { b.classList.add("on"); stuck = b.dataset.step; $("stuck-other").value = ""; } else stuck = "";
+  });
+  $("stuck-other").addEventListener("input", function () {
+    Array.prototype.forEach.call($("stuck").querySelectorAll("button"), function (x) { x.classList.remove("on"); });
+    stuck = this.value.trim();
+  });
+
+  // ---------- 聊天 ----------
+  function addMsg(html, me) {
+    var d = document.createElement("div");
+    d.className = "msg" + (me ? " me" : "");
+    if (me) d.textContent = html; else d.innerHTML = html;  // AI 回覆是後端已清理的 html
+    $("chat").appendChild(d);
+    $("chat").scrollTop = $("chat").scrollHeight;
+    if (!me) B2.renderMath(d);
+  }
+  function chat(action, text) {
+    $("chat-err").textContent = "";
+    var body = { message: text, action: action };
+    if (stuck) body.stuckStep = stuck.slice(0, 100);
+    addMsg(text, true);
+    ["b-hint", "b-sol", "b-ask"].forEach(function (i) { $(i).disabled = true; });
+    var done = function () { ["b-hint", "b-sol", "b-ask"].forEach(function (i) { $(i).disabled = false; }); };
+    B2.api("/problems/" + encodeURIComponent(pid) + "/chat", { method: "POST", body: body, timeoutMs: 30000 })
+      .then(function (res) {
+        done();
+        if (!res.ok) { $("chat-err").textContent = B2.errMsg(res) + "（可以再按一次重試）"; return; }
+        addMsg(res.data.html, false);
+        if (res.data.mode === "mock") $("chat-err").textContent = "";
+      }, function () { done(); $("chat-err").textContent = "網路不穩，AI 沒有回應，可以再按一次重試。"; });
+  }
+  $("b-hint").onclick = function () { chat("HINT", "請給我提示"); };
+  $("b-sol").onclick = function () { chat("SOLUTION", "請給我詳解"); };
+  $("b-ask").onclick = function () {
+    var t = $("ask").value.trim();
+    if (!t) { $("chat-err").textContent = "請先寫下想問的內容。"; return; }
+    chat("ASK", t); $("ask").value = "";
+  };
+
+  // ---------- 同類題檢核 ----------
+  $("b-new").onclick = function () {
+    $("b-new").disabled = true;
+    B2.api("/problems/" + encodeURIComponent(pid) + "/check-question", { method: "POST", body: {}, timeoutMs: 30000 })
+      .then(function (res) {
+        $("b-new").disabled = false;
+        if (!res.ok) { $("result").innerHTML = '<span class="err">' + B2.esc(B2.errMsg(res)) + "（可以再試一次）</span>"; return; }
+        currentCq = res.data.checkQuestionId;
+        $("cq-text").innerHTML = B2.esc(res.data.questionText) + (res.data.mode === "mock" ? ' <span class="badge">模擬模式</span>' : "");
+        $("cq").hidden = false; $("result").innerHTML = ""; $("save").hidden = true;
+        $("ans").value = ""; $("why").value = "";
+        B2.renderMath($("cq-text"));
+      }, function () { $("b-new").disabled = false; $("result").innerHTML = '<span class="err">網路不穩，請再試一次。</span>'; });
+  };
+
+  function validate() {
+    var a = $("ans").value.trim(), w = $("why").value.trim(), ok = true;
+    $("ans-err").textContent = ANSWER_RE.test(a) ? "" : ANSWER_MSG;
+    $("why-err").textContent = (w.length >= 4 && w.length <= 200) ? "" : WHY_MSG;
+    ok = ANSWER_RE.test(a) && w.length >= 4 && w.length <= 200;
+    return ok ? { answer: a, reasoning: w } : null;
+  }
+  $("ans").addEventListener("input", function () {
+    $("ans-err").textContent = !this.value.trim() || ANSWER_RE.test(this.value.trim()) ? "" : ANSWER_MSG;
+  });
+
+  function showStatus(state, info) {
+    var s = $("save");
+    s.hidden = false;
+    if (state === "saving") { s.innerHTML = "保存中…"; $("b-submit").disabled = true; return; }
+    $("b-submit").disabled = false;
+    if (state === "saved") { s.innerHTML = '<span class="ok">已保存</span>'; showResult(info); return; }
+    if (state === "rejected") { s.innerHTML = '<span class="err">尚未保存：' + B2.esc(info.message) + "</span>"; return; }
+    s.innerHTML = '<span class="err">尚未保存</span>（' + B2.esc(info.message || "") + '） <button type="button" id="b-retry">重試</button>';
+    $("b-retry").onclick = function () { send(true); };
+  }
+
+  function showResult(r) {
+    var h = "";
+    if (r.result === "PASSED") h = '<p class="ok"><strong>通過</strong></p>';
+    else if (r.result === "FAILED") h = '<p class="err"><strong>未通過</strong></p>';
+    else if (r.result === "PENDING_REVIEW") h = "<p><strong>待覆核</strong>：老師會再幫你看一下。</p>";
+    else h = "<p><strong>無法判定</strong></p>";
+    if (r.feedback) h += "<p>" + B2.esc(r.feedback) + "</p>";
+    if (r.result === "FAILED" && r.matchedWrongTag) h += "<p>可能的錯因：<span class=\"badge\">" + B2.esc(B2.tagLabel(r.matchedWrongTag)) + "</span></p>";
+    h += '<p class="muted">協助程度：' + B2.esc(B2.assistLabel[r.assistLevel] || r.assistLevel) + (r.duplicated ? "（重送，沿用既有紀錄）" : "") + "</p>";
+    $("result").innerHTML = h;
+    loadProblem();
+  }
+
+  var lastPayload = null;
+  function send(resume) {
+    if (!resume) {
+      var v = validate();
+      if (!v) return;
+      lastPayload = { checkQuestionId: currentCq, answer: v.answer, reasoning: v.reasoning };
+    }
+    B2Submit.submit(lastPayload, { onStatus: showStatus }, !!resume);
+  }
+  $("cq-form").addEventListener("submit", function (e) { e.preventDefault(); send(false); });
+
+  // 重新整理後若有尚未收到結果的提交，提示學生並可重試（用同一個 submissionId）
+  var pend = B2Submit.pending();
+  if (pend && pend.payload) {
+    lastPayload = pend.payload; currentCq = pend.payload.checkQuestionId;
+    showStatus("unsaved", { message: "上次送出尚未確認保存" });
+  }
+
+  loadProblem();
+  B2.loadVideos($("videos"));
+})();

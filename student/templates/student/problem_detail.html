@@ -1,0 +1,54 @@
+{% extends "student/_student_base.html" %}
+{% load static %}
+{% block title %}錯題詳情{% endblock %}
+{% block page %}
+<div id="top" class="card"><div id="problem">載入中…</div></div>
+
+<section class="card">
+  <h2>歷次檢核</h2>
+  <div id="attempts" class="muted">（歷次檢核明細需要後端提供詳情 API，待確認；目前只顯示最近一次結果。）</div>
+</section>
+
+<section class="card">
+  <h2>問問 AI 小幫手
+    {% if IS_MOCK %}{% include "core/_mock_badge.html" %}{% endif %}</h2>
+  <div class="chips" id="stuck" role="group" aria-label="卡在第幾步">
+    <div class="muted">我卡在：</div>
+    {% for s in stuck_steps %}<button type="button" data-step="{{ s }}">{{ s }}</button>{% endfor %}
+    <input type="text" id="stuck-other" maxlength="100" placeholder="其他（自己寫）" aria-label="卡在哪一步（自填）">
+  </div>
+  <div id="chat" class="chat" aria-live="polite"></div>
+  <label for="ask">想問什麼？</label>
+  <textarea id="ask" rows="2" maxlength="1000"></textarea>
+  <div class="row">
+    <button type="button" id="b-hint">給我提示</button>
+    <button type="button" id="b-sol">看詳解</button>
+    <button type="button" id="b-ask">追問</button>
+  </div>
+  <div id="chat-err" class="err" aria-live="polite"></div>
+</section>
+
+<section class="card">
+  <h2>同類題檢核</h2>
+  <button type="button" id="b-new">出一題同類題</button>
+  <div id="cq" hidden>
+    <p id="cq-text"></p>
+    <form id="cq-form" novalidate>
+      <label for="ans">答案（整數或分數，例如 -3 或 5/2）</label>
+      <input type="text" id="ans" inputmode="text" autocomplete="off">
+      <div id="ans-err" class="err" aria-live="polite"></div>
+      <label for="why">用一句話說明你的想法（4～200 字）</label>
+      <textarea id="why" rows="2" maxlength="200"></textarea>
+      <div id="why-err" class="err" aria-live="polite"></div>
+      <div class="row"><button type="submit" class="primary" id="b-submit">送出</button></div>
+    </form>
+  </div>
+  <div id="save" class="status" hidden aria-live="polite"></div>
+  <div id="result" aria-live="polite"></div>
+</section>
+<div id="videos"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'student/submit.js' %}"></script>
+<script src="{% static 'student/problem_detail.js' %}"></script>
+{% endblock %}
