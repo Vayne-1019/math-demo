@@ -50,7 +50,13 @@ uv run pytest
 ## 六、模擬模式／真實模式
 `.env` 的 `AI_MODE`：
 - `mock`（預設）：使用內建的模擬回覆，畫面會標示「模擬模式」，**不是**真的 AI。
-- `real`：串接 MaiAgent，需要在 `.env` 填 `MAIAGENT_API_KEY` 與 `MAIAGENT_CHATBOT_ID`。這兩個值只在後端使用，不要貼進聊天、網頁或 git。
+- `claude`：串接 Claude API（Anthropic 官方 SDK）。需要在 `.env` 填 `ANTHROPIC_API_KEY`。
+  - `CLAUDE_MODEL`：預設 `claude-opus-5-5`；想省錢可改 `claude-sonnet-5-5` 或 `claude-haiku-5-5`。
+  - `CLAUDE_EFFORT`：`low`（預設，最省）／`medium`／`high`。
+  - 教學規則在 `aiclient/system_prompt.md`，改這個檔就能調整 AI 的說話方式。
+  - 學生上傳的照片／PDF 會在該題第一次問 AI 時一起送給 Claude。
+- `real`（或 `maiagent`）：串接 MaiAgent，需要在 `.env` 填 `MAIAGENT_API_KEY` 與 `MAIAGENT_CHATBOT_ID`。
+- 金鑰只在後端使用，不要貼進聊天、網頁或 git。
 
 ## 七、MaiAgent WebChat（展示入口頁）
 `.env` 的 `WEBCHAT_EMBED_URL` 填 WebChat 網址，入口頁會嵌入該視窗；留空則顯示「WebChat 尚未開放」。
@@ -69,11 +75,55 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml exec web python m
 ```
 網站在 <http://localhost:8000>。**此流程在本機尚未驗證**（見交付回報）。
 
-## 十、部署（部署時再確認）
-建議：Render 或 Railway 跑 Django（使用本專案 `Dockerfile`），搭配 Neon 的 PostgreSQL。
-- 設定環境變數：`DATABASE_URL`、`DJANGO_SECRET_KEY`、`DJANGO_DEBUG=false`、`DJANGO_ALLOWED_HOSTS`（填網站網域）、`AI_MODE`、`WEBCHAT_EMBED_URL`。
-- 首次上線後在服務的 Shell 執行一次 `python manage.py seed_demo`。
-- 待確認：靜態檔（CSS/JS）在正式環境由誰提供（可能需要加 WhiteNoise 套件，需主幹決定）、各平台免費方案限制。
+## 十、部署到網路上（Render ＋ Neon，免費）
+網站放在 **Render**（跑 Django），資料庫放在 **Neon**（免費 PostgreSQL）。設定都寫在 `render.yaml`。
+
+### 步驟 1：在 Neon 建資料庫
+1. 到 <https://neon.tech> 註冊並登入，按 **Create project**，區域選 **Singapore**（離台灣近）。
+2. 建好後在 **Connection string** 複製連線字串，長得像：
+   `postgresql://帳號:密碼@ep-xxxx.ap-southeast-1.aws.neon.tech/neondb?sslmode=require`
+3. 確認最後有 `?sslmode=require`（加密連線，沒有的話自己補上）。這串**等同資料庫密碼，不要貼到任何公開的地方**。
+
+### 步驟 2：把程式放上 GitHub
+在 GitHub 建一個 **private** repo，把本專案 push 上去。`.env`、`db.sqlite3`、`uploads/` 已在 `.gitignore`，不會被傳上去。
+
+### 步驟 3：在 Render 建網站
+1. 到 <https://render.com> 用 GitHub 帳號登入。
+2. 按 **New → Blueprint**，選剛才的 repo。Render 會讀 `render.yaml`，自動建立一個免費、位於新加坡的網站。
+3. 它會要你填兩個值（其他都已預設好）：
+
+| 名稱 | 填什麼 |
+|---|---|
+| `DATABASE_URL` | 步驟 1 複製的 Neon 連線字串 |
+| `ANTHROPIC_API_KEY` | 到 <https://console.anthropic.com> → API Keys 建立的金鑰 |
+
+4. 按 **Apply**。第一次建置約 3～5 分鐘，會自動：安裝套件 → 整理 CSS/JS → 建資料表 → 載入單元目錄。
+5. 完成後網址會是 `https://math-demo-xxxx.onrender.com`。
+
+其他可調整的設定（Render 後台 → 你的服務 → Environment）：
+- `CLAUDE_MODEL`、`CLAUDE_EFFORT`：見「六、模擬模式／真實模式」。
+- `AI_DAILY_CALL_LIMIT`：每個人每天最多問 AI 幾次（預設 60），避免費用失控。
+- 想先不花錢測試：把 `AI_MODE` 改成 `mock`。
+
+### 步驟 4：建立第一個老師與學生帳號
+Render 免費版沒有遠端命令列，所以**從你自己的電腦**連到 Neon 建帳號：
+1. 在本機 `.env` 暫時加上一行 `DATABASE_URL=（Neon 連線字串）`。
+2. 執行（每個帳號一行，會要你輸入兩次密碼，至少 8 碼）：
+```powershell
+uv run python manage.py create_account teacher-wang --name "王老師" --role TEACHER --class "七年三班"
+```
+```powershell
+uv run python manage.py create_account s001 --name "小明" --role STUDENT --class "七年三班"
+```
+   同一個 `--class` 名稱的老師和學生會自動在同一班；老師只看得到自己班的學生。
+3. 建完後**把 `.env` 的 `DATABASE_URL` 刪掉或註解**，免得本機開發時改到正式資料。
+4. 如果也想在正式網站放展示帳號（student-a 等），可在同樣設定下執行一次 `uv run python manage.py seed_demo`。
+
+### 免費方案要知道的事
+- Render 免費網站 15 分鐘沒人用會休眠，下一次打開要等約 30～60 秒。
+- Render 免費版的磁碟每次重啟都會清空，所以學生上傳的照片／PDF 存在資料庫裡（照片會先縮到長邊 1600 像素）。
+- Neon 免費版有容量上限（約 0.5 GB），照片很多時要留意。
+- Claude API 依用量計費，與 Render／Neon 無關；可在 Anthropic Console 設每月花費上限。
 
 ## 後續版本
 見 `docs/roadmap.md`。

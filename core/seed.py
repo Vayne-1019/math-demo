@@ -12,6 +12,21 @@ SEED_PATH = Path(settings.BASE_DIR) / "fixtures" / "seed-data.json"
 
 
 @transaction.atomic
+def load_catalog(path: Path = SEED_PATH) -> dict:
+    """只載入單元目錄與錯因標籤（正式環境用，不建立任何展示帳號）。可重複執行。"""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    for t in ERROR_TAGS:
+        ErrorTag.objects.update_or_create(
+            id=t["id"], defaults={"version": TAG_VERSION, "label": t["label"], "description": t["description"]}
+        )
+    for un in data["units"]:
+        Unit.objects.update_or_create(
+            id=un["id"], defaults={k: un[k] for k in ("volume", "chapter", "section", "title")}
+        )
+    return {"units": Unit.objects.count(), "errorTags": ErrorTag.objects.count()}
+
+
+@transaction.atomic
 def load_seed(path: Path = SEED_PATH) -> dict:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     for t in ERROR_TAGS:

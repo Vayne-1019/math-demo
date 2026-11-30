@@ -41,11 +41,11 @@ class ClaudeAiClient:
 
     # ---------- 底層呼叫 ----------
     def _call(self, system: str, messages: list, max_tokens: int = 8000) -> AiReply:
-        kwargs = dict(
-            model=self.model, max_tokens=max_tokens, messages=messages,
-            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            output_config={"effort": self.effort},
-        )
+        kwargs = {
+            "model": self.model, "max_tokens": max_tokens, "messages": messages,
+            "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+            "output_config": {"effort": self.effort},
+        }
         t0 = time.monotonic()
         try:
             if self.model in FALLBACK_MODELS:

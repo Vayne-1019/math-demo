@@ -1,0 +1,40 @@
+# Render Blueprint：在 Render 選 New → Blueprint，連到這個 GitHub repo 就會照這份建立網站。
+# 資料庫用 Neon（免費 PostgreSQL），DATABASE_URL 在 Render 後台手動貼上（見 README「部署」）。
+services:
+  - type: web
+    name: math-demo
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: >-
+      pip install uv &&
+      uv sync --frozen --no-dev &&
+      .venv/bin/python manage.py collectstatic --noinput &&
+      .venv/bin/python manage.py migrate --noinput &&
+      .venv/bin/python manage.py load_catalog
+    # Claude 回覆可能要幾十秒，timeout 放寬到 120 秒
+    startCommand: .venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true          # Render 自動產生一組亂數
+      - key: DJANGO_REQUIRE_SECRET
+        value: "true"
+      - key: DJANGO_SSL_REDIRECT
+        value: "true"
+      - key: DATABASE_URL            # Neon 的連線字串，要帶 ?sslmode=require
+        sync: false
+      - key: AI_MODE
+        value: claude
+      - key: ANTHROPIC_API_KEY       # 只在 Render 後台填，不要寫進程式碼
+        sync: false
+      - key: CLAUDE_MODEL
+        value: claude-opus-5-5
+      - key: CLAUDE_EFFORT
+        value: low
+      - key: AI_DAILY_CALL_LIMIT
+        value: "60"
