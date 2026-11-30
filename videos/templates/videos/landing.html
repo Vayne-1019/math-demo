@@ -13,15 +13,16 @@
 .webchat{color:var(--muted);margin:0}
 </style>
 <section class="hero">
-  <h1>錯題本</h1>
-  <p class="eq">−3 ＋ 5 ＝ <s>−8</s><ins>2</ins></p>
-  <p>把寫錯的題目留下來。AI 助理先給提示、不直接給答案；再用一題同類題確認是不是真的懂了。老師看得到全班最常錯在哪裡。</p>
+  <h1>不給答案之書</h1>
+  <p class="eq"><i>e</i><sup><i>i</i>π</sup> ＝ <s>1</s><ins>−1</ins></p>
+  <p>宇宙最美的等式都有人寫錯，你錯幾題剛好而已。<br>翻開這本書，它不會告訴你答案，只會反問你一句：「你確定嗎？」<br>等你自己算出來，它才肯點頭。</p>
   <div class="entry">
     <a class="btn primary" href="/student">我是學生</a>
     <a class="btn" href="/teacher">我是老師</a>
   </div>
 </section>
 
+{% if show_demo_accounts %}
 <section class="panel">
 <h2>測試帳號 <span class="badge">展示資料</span></h2>
 <table class="accounts">
@@ -33,6 +34,7 @@
   <tr><td>管理者（展示）</td><td>admin-1</td><td>demo-admin-2026</td></tr>
 </table>
 </section>
+{% endif %}
 
 <section class="panel">
 <h2>MaiAgent WebChat</h2>

@@ -129,3 +129,6 @@ WEBCHAT_EMBED_URL = env("WEBCHAT_EMBED_URL", default="")
 PRIVATE_UPLOAD_DIR = Path(env("PRIVATE_UPLOAD_DIR", default=str(BASE_DIR / "uploads")))
 UPLOAD_MAX_BYTES = env.int("UPLOAD_MAX_BYTES", default=20 * 1024 * 1024)  # 每個檔案 20 MB
 DATA_UPLOAD_MAX_MEMORY_SIZE = UPLOAD_MAX_BYTES + 1024 * 1024
+
+# 首頁是否公開展示測試帳號表（正式站預設關閉，避免公開管理者密碼）
+SHOW_DEMO_ACCOUNTS = env.bool("SHOW_DEMO_ACCOUNTS", default=DEBUG)

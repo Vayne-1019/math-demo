@@ -92,4 +92,4 @@ def admin_videos_import(request):
 
 def landing(request):
     """展示入口頁。路由切換由主幹整合時處理。"""
-    return render(request, "videos/landing.html", {"webchat_url": getattr(settings, "WEBCHAT_EMBED_URL", "")})
+    return render(request, "videos/landing.html", {"webchat_url": getattr(settings, "WEBCHAT_EMBED_URL", ""), "show_demo_accounts": getattr(settings, "SHOW_DEMO_ACCOUNTS", False)})
