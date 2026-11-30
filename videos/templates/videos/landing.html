@@ -3,10 +3,16 @@
 <style>
 .hero{text-align:center;padding:56px 0 40px}
 .hero h1{font-size:clamp(2.6rem,8vw,4rem);margin:0;color:var(--accent);letter-spacing:.15em}
-.hero .eq{font-family:var(--kai);font-size:clamp(1.6rem,5vw,2.4rem);color:var(--strong);margin:12px auto}
+.hero .eq{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(1.6rem,5vw,2.4rem);color:var(--strong);margin:12px auto}
 .hero .eq s{color:var(--mark);text-decoration-thickness:2px}
 .hero .eq ins{text-decoration:none;color:var(--ok);margin-left:8px}
 .hero p{margin:0 auto}
+.hero .eq .ex{font-size:.6em;letter-spacing:-.02em;margin-left:1px}
+.hero .eq .ex i{margin-right:1px}
+.euler{color:var(--muted);font-size:.9rem;margin:0 auto 14px;max-width:32em}
+.euler summary{cursor:pointer;list-style:none;text-decoration:underline dotted}
+.euler summary::-webkit-details-marker{display:none}
+.euler[open] summary{margin-bottom:6px}
 .entry{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0 0}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin:20px 0}
 .panel h2{margin-top:0}
@@ -14,7 +20,8 @@
 </style>
 <section class="hero">
   <h1>不給答案之書</h1>
-  <p class="eq"><i>e</i><sup><i>i</i>π</sup> ＝ <s>1</s><ins>−1</ins></p>
+  <p class="eq"><i>e</i><sup class="ex"><i>i</i>π</sup> + 1 = 0</p>
+  <details class="euler"><summary>這是什麼？</summary>這是歐拉恆等式，被稱為最美的數學公式，高中以後會學到。現在看不懂很正常，就像你的錯題，總有一天會懂。</details>
   <p>宇宙最美的等式都有人寫錯，你錯幾題剛好而已。<br>翻開這本書，它不會告訴你答案，只會反問你一句：「你確定嗎？」<br>等你自己算出來，它才肯點頭。</p>
   <div class="entry">
     <a class="btn primary" href="/student">我是學生</a>
