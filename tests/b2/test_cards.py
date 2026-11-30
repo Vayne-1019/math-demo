@@ -82,8 +82,10 @@ def test_seed_has_two_example_cards_and_teacher_sees_them(db):
     call_command("seed_demo")
     call_command("seed_demo")
     assert sorted(StudyCard.objects.values_list("student__login_id", flat=True)) == ["student-b", "student-d"]
-    rows = services.class_usage(list(services.class_students("class-7a")), "30d")["rows"]
+    rows = services.class_usage(list(services.class_students("demo-g7")), "30d")["rows"]
     assert {r["name"][:3]: len(r["cards"]) for r in rows}["陳小華"] == 1
+    d = StudyCard.objects.get(student__login_id="student-d")
+    assert d.unit_id == "8A-2-3" and cards.render_figure(d.data["sections"][0]["figure"])  # 幾何圖能畫出來
 
 
 def test_claude_card_call_uses_card_model_schema_and_effort(settings, seeded_db):
@@ -114,7 +116,9 @@ def test_prompt_uses_students_own_mistakes(db):
     sb = User.objects.get(login_id="student-b")
     assert cards.pick_unit(sb.id) == "7A-1-2"
     p = cards.build_prompt(sb.id, "7A-1-2")
-    assert "計算 (−9)＋4" in p and "符號判斷" in p and "我還是不懂答案的正負號要跟誰" in p
+    assert "計算 (−9)＋4" in p and "符號判斷" in p and "他問過的問題" in p
+    asked = p.split("他問過的問題：")[1].split("請做一張")[0].strip().splitlines()
+    assert len(asked) == len(set(asked))  # 同一個問題不重複列
 
 
 def test_truncation_never_leaves_half_a_formula():

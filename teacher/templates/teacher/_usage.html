@@ -9,10 +9,37 @@
 .usage .wrap{overflow-x:auto}
 .usage details summary{cursor:pointer;color:var(--accent)}
 .usage .q{white-space:normal;font-size:.9rem;margin:4px 0 4px 1em;max-width:40em}
+.trend{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:12px;margin:12px 0}
+.trend>div{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px}
+.trend h3{margin:0 0 6px;font-size:.95rem;color:var(--muted);font-weight:400}
+.trend .big{font-family:var(--kai);font-size:2.4rem;color:var(--accent);line-height:1.1}
+.bars{display:flex;align-items:flex-end;gap:4px;height:110px;padding-top:16px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.7rem;color:var(--muted)}
+.bars span.b{width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.bars .we span.b{opacity:.55}
+.bars .td span.b{background:var(--ok);opacity:1}
+.bars em{font-style:normal;color:var(--fg);font-size:.7rem}
+@media (max-width:620px){.trend{grid-template-columns:1fr}}
 </style>
 <section class="usage">
   <h2>學生提問與使用狀況 <span class="badge">{{ periodLabel }}</span></h2>
-  <div class="usage-tabs">
+  <div class="usage-tabs" aria-label="年級">
+    <button type="button" hx-get="/teacher/classes/all/usage?period={{ period }}" hx-target="#usage" hx-swap="innerHTML"
+            aria-pressed="{% if classId == "all" %}true{% else %}false{% endif %}">全部年級</button>
+    {% for c in classes %}<button type="button" hx-get="/teacher/classes/{{ c.id }}/usage?period={{ period }}" hx-target="#usage"
+            hx-swap="innerHTML" aria-pressed="{% if classId == c.id %}true{% else %}false{% endif %}">{{ c.name }}</button>{% endfor %}
+  </div>
+  <div class="trend">
+    <div><h3>本週使用次數</h3><div class="big">{{ thisWeek }}</div>
+      <p class="muted" style="margin:4px 0 0">上週整週 {{ lastWeek }} 次；上週同一段時間 {{ lastWeekSameSpan }} 次
+      {% if thisWeek > lastWeekSameSpan %}，<b style="color:var(--ok)">比上週多</b>{% elif thisWeek < lastWeekSameSpan %}，比上週少{% endif %}</p></div>
+    <div><h3>最近 14 天每天使用量（綠色是今天，淡色是週末）</h3>
+      <div class="bars" role="img" aria-label="最近 14 天每天的 AI 使用次數">
+        {% for d in daily %}<div class="{% if d.weekend %}we{% endif %}{% if d.today %} td{% endif %}" title="{{ d.label }}（{{ d.weekday }}）{{ d.count }} 次">
+          <em>{% if d.count %}{{ d.count }}{% endif %}</em><span class="b" style="height:{{ d.pct }}%"></span>{{ d.label }}</div>{% endfor %}
+      </div></div>
+  </div>
+  <div class="usage-tabs" aria-label="期間">
     {% for key, label in periods.items %}
     <button type="button" hx-get="/teacher/classes/{{ classId }}/usage?period={{ key }}" hx-target="#usage" hx-swap="innerHTML"
             aria-pressed="{% if key == period %}true{% else %}false{% endif %}">{{ label }}</button>
@@ -26,17 +53,17 @@
   </div>
   <div class="wrap">
   <table>
-    <tr><th>學生</th><th>提示</th><th>看詳解</th><th>追問</th><th>新增錯題</th><th>檢核通過率</th><th>常卡住</th><th>最後使用</th><th>重點卡</th></tr>
+    <tr><th>學生</th><th>年級</th><th>提示</th><th>看詳解</th><th>追問</th><th>新增錯題</th><th>檢核通過率</th><th>常卡住</th><th>最後使用</th><th>重點卡</th></tr>
     {% for r in rows %}
     <tr>
-      <td>{{ r.name }}</td><td>{{ r.hint }}</td><td>{{ r.solution }}</td><td>{{ r.followUp }}</td><td>{{ r.problems }}</td>
+      <td>{{ r.name }}</td><td>{{ r.grade }}</td><td>{{ r.hint }}</td><td>{{ r.solution }}</td><td>{{ r.followUp }}</td><td>{{ r.problems }}</td>
       <td>{% if r.passRate is None %}<span class="muted">—</span>{% else %}{{ r.passRate }}%（{{ r.checks }} 次）{% endif %}{% if r.pendingChecks %} <span class="muted">待覆核 {{ r.pendingChecks }}</span>{% endif %}</td>
       <td>{% for s, n in r.topStuck %}{{ s }}（{{ n }}）{% if not forloop.last %}、{% endif %}{% empty %}<span class="muted">—</span>{% endfor %}</td>
       <td>{% if r.lastUsed %}{{ r.lastUsed|date:"n/j H:i" }}{% else %}<span class="muted">沒有使用</span>{% endif %}</td>
       <td>{% for k in r.cards %}<a href="/cards/{{ k.id }}" target="_blank" rel="noopener">{{ k.unit|default:k.title }}</a>{% if not forloop.last %}、{% endif %}{% empty %}<span class="muted">—</span>{% endfor %}</td>
     </tr>
     {% if r.recent %}
-    <tr><td colspan="9"><details><summary>{{ r.name }} 最近 {{ r.recent|length }} 則提問</summary>
+    <tr><td colspan="10"><details><summary>{{ r.name }} 最近 {{ r.recent|length }} 則提問</summary>
       {% for q in r.recent %}<p class="q">{{ q.at|date:"n/j H:i" }}・{{ q.action }}・{{ q.problem }}<br>
         {% if q.stuck %}我卡在：{{ q.stuck }}　{% endif %}問題：{{ q.message }}</p>{% endfor %}
     </details></td></tr>

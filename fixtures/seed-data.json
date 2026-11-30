@@ -1,5 +1,6 @@
 {
- "_note": "全部為虛構展示資料（面試展示用）。寫死、不用亂數；seed_demo 可重複執行，已存在就略過。",
+ "_note": "全部為虛構展示資料（面試展示用，第 2 版：跨年級）。寫死、不用亂數；seed_demo 可重複執行，只會更新 is_demo 的資料。",
+ "demoVersion": 2,
  "users": [
   {
    "loginId": "student-a",
@@ -46,13 +47,31 @@
  ],
  "classes": [
   {
-   "id": "class-7a",
-   "name": "國一 A 班（展示）",
+   "id": "demo-g7",
+   "name": "七年級（展示）",
    "students": [
     "student-a",
-    "student-b",
+    "student-b"
+   ],
+   "teachers": [
+    "teacher-1"
+   ]
+  },
+  {
+   "id": "demo-g8",
+   "name": "八年級（展示）",
+   "students": [
     "student-c",
-    "student-d",
+    "student-d"
+   ],
+   "teachers": [
+    "teacher-1"
+   ]
+  },
+  {
+   "id": "demo-g9",
+   "name": "九年級（展示）",
+   "students": [
     "student-e"
    ],
    "teachers": [
@@ -505,13 +524,13 @@
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "學生寫 −8，把異號相加當成同號相加",
-   "daysAgo": 13,
+   "errorEvidence": "把異號相加當成同號相加",
+   "daysAgo": 27,
    "status": "PASSED_ONCE",
    "assists": [
     {
      "kind": "HINT",
-     "daysAgo": 13,
+     "daysAgo": 27,
      "stuckStep": "符號判斷"
     }
    ],
@@ -524,9 +543,9 @@
      "verdict": "FLAWED",
      "result": "FAILED",
      "assistLevel": "AFTER_HINT",
-     "daysAgo": 13,
+     "daysAgo": 27,
      "matchedWrongTag": "SIGN_RULE",
-     "feedback": "−4 和 7 符號不同，不能直接加起來喔。"
+     "feedback": "−4 和 7 符號不同，不能直接加。"
     },
     {
      "questionText": "計算 (−6)＋9",
@@ -536,27 +555,12 @@
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "AFTER_HINT",
-     "daysAgo": 9,
+     "daysAgo": 22,
      "matchedWrongTag": null,
-     "feedback": "說明清楚，符號判斷正確。"
+     "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "符號判斷",
-     "message": "請給我提示",
-     "daysAgo": 13
-    },
-    {
-     "action": "FOLLOW_UP",
-     "stuckStep": "符號判斷",
-     "message": "為什麼不是 −8？兩個數加起來不是 8 嗎？",
-     "daysAgo": 12
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-a",
@@ -567,7 +571,7 @@
     "SIGN_RULE"
    ],
    "errorEvidence": "結果符號取了絕對值較小的數",
-   "daysAgo": 11,
+   "daysAgo": 24,
    "status": "PASSED_ONCE",
    "assists": [],
    "checks": [
@@ -579,14 +583,12 @@
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "INDEPENDENT",
-     "daysAgo": 6,
+     "daysAgo": 19,
      "matchedWrongTag": null,
      "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": []
+   "understoodDaysAgo": null
   },
   {
    "student": "student-a",
@@ -597,12 +599,12 @@
     "NUMBER_LINE_DIR"
    ],
    "errorEvidence": "往右移動卻做了減法",
-   "daysAgo": 10,
+   "daysAgo": 21,
    "status": "PASSED_ONCE",
    "assists": [
     {
      "kind": "HINT",
-     "daysAgo": 10,
+     "daysAgo": 21,
      "stuckStep": "數線方向"
     }
    ],
@@ -615,21 +617,12 @@
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "AFTER_HINT",
-     "daysAgo": 4,
+     "daysAgo": 16,
      "matchedWrongTag": null,
      "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "數線方向",
-     "message": "請給我提示",
-     "daysAgo": 10
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-a",
@@ -638,12 +631,12 @@
    "unitId": "7A-2-4",
    "tagIds": [],
    "errorEvidence": "把指數相乘，應該相加",
-   "daysAgo": 5,
+   "daysAgo": 15,
    "status": "PASSED_ONCE",
    "assists": [
     {
      "kind": "HINT",
-     "daysAgo": 5,
+     "daysAgo": 15,
      "stuckStep": "不知道用哪個規則"
     }
    ],
@@ -656,21 +649,80 @@
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "AFTER_HINT",
-     "daysAgo": 2,
+     "daysAgo": 12,
      "matchedWrongTag": null,
      "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-a",
+   "questionText": "解 2x＋3＝11",
+   "originalAnswer": "x＝7",
+   "unitId": "7A-3-2",
+   "tagIds": [
+    "SUB_AS_ADD_OPP"
+   ],
+   "errorEvidence": "移項時 3 沒有變號，寫成 2x＝14",
+   "daysAgo": 11,
+   "status": "PASSED_ONCE",
+   "assists": [
     {
-     "action": "HINT",
-     "stuckStep": "不知道用哪個規則",
-     "message": "請給我提示",
-     "daysAgo": 5
+     "kind": "HINT",
+     "daysAgo": 11,
+     "stuckStep": "不知道用哪個規則"
     }
-   ]
+   ],
+   "checks": [
+    {
+     "questionText": "解 3x＋4＝19",
+     "correctAnswer": "5",
+     "answer": "5",
+     "reasoning": "4 移過去變 −4，3x＝15，x＝5",
+     "verdict": "SOUND",
+     "result": "PASSED",
+     "assistLevel": "AFTER_HINT",
+     "daysAgo": 10,
+     "matchedWrongTag": null,
+     "feedback": null
+    }
+   ],
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-a",
+   "questionText": "解 5x−2＝3x＋6",
+   "originalAnswer": "x＝2",
+   "unitId": "7A-3-2",
+   "tagIds": [
+    "SUB_AS_ADD_OPP"
+   ],
+   "errorEvidence": "−2 移到右邊沒變號，算成 6−2",
+   "daysAgo": 6,
+   "status": "OPEN",
+   "assists": [
+    {
+     "kind": "HINT",
+     "daysAgo": 6,
+     "stuckStep": "計算"
+    }
+   ],
+   "checks": [
+    {
+     "questionText": "解 4x−1＝2x＋7",
+     "correctAnswer": "4",
+     "answer": "3",
+     "reasoning": "4x−2x＝2x，7−1＝6，x＝3",
+     "verdict": "FLAWED",
+     "result": "FAILED",
+     "assistLevel": "AFTER_HINT",
+     "daysAgo": 5,
+     "matchedWrongTag": "SUB_AS_ADD_OPP",
+     "feedback": "−1 移到右邊要變成 ＋1 喔。"
+    }
+   ],
+   "understoodDaysAgo": null
   },
   {
    "student": "student-a",
@@ -681,13 +733,11 @@
     "SIGN_RULE"
    ],
    "errorEvidence": "負數的奇數次方，符號寫成正的",
-   "daysAgo": 1,
+   "daysAgo": 2,
    "status": "OPEN",
    "assists": [],
    "checks": [],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": []
+   "understoodDaysAgo": null
   },
   {
    "student": "student-b",
@@ -698,17 +748,17 @@
     "SIGN_RULE"
    ],
    "errorEvidence": "取了 9−4，但符號跟著 4 變成正的",
-   "daysAgo": 12,
+   "daysAgo": 28,
    "status": "OPEN",
    "assists": [
     {
      "kind": "HINT",
-     "daysAgo": 12,
+     "daysAgo": 28,
      "stuckStep": "符號判斷"
     },
     {
      "kind": "HINT",
-     "daysAgo": 12,
+     "daysAgo": 28,
      "stuckStep": "符號判斷"
     }
    ],
@@ -721,9 +771,9 @@
      "verdict": "FLAWED",
      "result": "FAILED",
      "assistLevel": "AFTER_HINT",
-     "daysAgo": 12,
+     "daysAgo": 27,
      "matchedWrongTag": "SIGN_RULE",
-     "feedback": "大小算對了，但結果的符號要跟著誰？"
+     "feedback": "大小算對了，符號要跟著誰？"
     },
     {
      "questionText": "計算 (−10)＋6",
@@ -733,39 +783,12 @@
      "verdict": "FLAWED",
      "result": "FAILED",
      "assistLevel": "AFTER_HINT",
-     "daysAgo": 8,
+     "daysAgo": 20,
      "matchedWrongTag": "SIGN_RULE",
      "feedback": "又是符號：−10 離 0 比較遠。"
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "符號判斷",
-     "message": "請給我提示",
-     "daysAgo": 12
-    },
-    {
-     "action": "HINT",
-     "stuckStep": "符號判斷",
-     "message": "請給我提示",
-     "daysAgo": 12
-    },
-    {
-     "action": "FOLLOW_UP",
-     "stuckStep": "符號判斷",
-     "message": "我還是不懂答案的正負號要跟誰",
-     "daysAgo": 11
-    },
-    {
-     "action": "FOLLOW_UP",
-     "stuckStep": "符號判斷",
-     "message": "是看哪個數比較大嗎？",
-     "daysAgo": 8
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-b",
@@ -776,12 +799,12 @@
     "SIGN_RULE"
    ],
    "errorEvidence": "取了 8−3，符號沒有跟著 −8",
-   "daysAgo": 10,
+   "daysAgo": 23,
    "status": "OPEN",
    "assists": [
     {
      "kind": "HINT",
-     "daysAgo": 10,
+     "daysAgo": 23,
      "stuckStep": "符號判斷"
     }
    ],
@@ -794,21 +817,12 @@
      "verdict": "FLAWED",
      "result": "FAILED",
      "assistLevel": "AFTER_HINT",
-     "daysAgo": 7,
+     "daysAgo": 18,
      "matchedWrongTag": "SIGN_RULE",
      "feedback": "想想 −9 和 4 哪個離 0 比較遠。"
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "符號判斷",
-     "message": "請給我提示",
-     "daysAgo": 10
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-b",
@@ -819,17 +833,17 @@
     "SIGN_RULE"
    ],
    "errorEvidence": "符號取了較小絕對值的 5",
-   "daysAgo": 7,
+   "daysAgo": 17,
    "status": "PASSED_ONCE",
    "assists": [
     {
      "kind": "HINT",
-     "daysAgo": 7,
+     "daysAgo": 17,
      "stuckStep": "符號判斷"
     },
     {
      "kind": "SOLUTION",
-     "daysAgo": 6,
+     "daysAgo": 16,
      "stuckStep": null
     }
    ],
@@ -842,27 +856,12 @@
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "AFTER_SOLUTION",
-     "daysAgo": 5,
+     "daysAgo": 14,
      "matchedWrongTag": null,
      "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "符號判斷",
-     "message": "請給我提示",
-     "daysAgo": 7
-    },
-    {
-     "action": "SOLUTION",
-     "stuckStep": null,
-     "message": "我還是不會，請給我詳解",
-     "daysAgo": 6
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-b",
@@ -873,12 +872,12 @@
     "SIGN_RULE"
    ],
    "errorEvidence": "同號相加卻做了相減",
-   "daysAgo": 5,
+   "daysAgo": 13,
    "status": "OPEN",
    "assists": [
     {
      "kind": "HINT",
-     "daysAgo": 5,
+     "daysAgo": 13,
      "stuckStep": "不知道用哪個規則"
     }
    ],
@@ -891,27 +890,12 @@
      "verdict": "FLAWED",
      "result": "FAILED",
      "assistLevel": "AFTER_HINT",
-     "daysAgo": 3,
+     "daysAgo": 11,
      "matchedWrongTag": "SIGN_RULE",
      "feedback": "兩個都是負數，是往同一個方向走喔。"
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "不知道用哪個規則",
-     "message": "請給我提示",
-     "daysAgo": 5
-    },
-    {
-     "action": "FOLLOW_UP",
-     "stuckStep": "不知道用哪個規則",
-     "message": "兩個都是負的也要相減嗎",
-     "daysAgo": 4
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-b",
@@ -922,13 +906,60 @@
     "SUB_AS_ADD_OPP"
    ],
    "errorEvidence": "減去負數沒有變成加正數",
-   "daysAgo": 3,
+   "daysAgo": 10,
    "status": "OPEN",
    "assists": [],
    "checks": [],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": []
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-b",
+   "questionText": "解 x−5＝−2",
+   "originalAnswer": "x＝−7",
+   "unitId": "7A-3-2",
+   "tagIds": [
+    "SIGN_RULE"
+   ],
+   "errorEvidence": "移項後 −2＋5 算成 −7",
+   "daysAgo": 8,
+   "status": "OPEN",
+   "assists": [
+    {
+     "kind": "HINT",
+     "daysAgo": 8,
+     "stuckStep": "符號判斷"
+    }
+   ],
+   "checks": [
+    {
+     "questionText": "解 x−4＝−1",
+     "correctAnswer": "3",
+     "answer": "-5",
+     "reasoning": "−1 減 4",
+     "verdict": "FLAWED",
+     "result": "FAILED",
+     "assistLevel": "AFTER_HINT",
+     "daysAgo": 7,
+     "matchedWrongTag": "SIGN_RULE",
+     "feedback": "−4 移過去要變 ＋4。"
+    }
+   ],
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-b",
+   "questionText": "化簡 −3x＋5x",
+   "originalAnswer": "−8x",
+   "unitId": "7A-3-1",
+   "tagIds": [
+    "SIGN_RULE"
+   ],
+   "errorEvidence": "係數 −3＋5 的符號判斷錯",
+   "daysAgo": 4,
+   "status": "OPEN",
+   "assists": [],
+   "checks": [],
+   "understoodDaysAgo": null
   },
   {
    "student": "student-b",
@@ -943,124 +974,257 @@
    "status": "OPEN",
    "assists": [],
    "checks": [],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": []
+   "understoodDaysAgo": null
   },
   {
    "student": "student-c",
-   "questionText": "計算 (−4)×(−6)",
-   "originalAnswer": "−24",
-   "unitId": "7A-1-3",
+   "questionText": "展開 (x＋3)²",
+   "originalAnswer": "x²＋9",
+   "unitId": "8A-1-1",
    "tagIds": [],
    "errorEvidence": null,
-   "daysAgo": 11,
+   "daysAgo": 26,
    "status": "PENDING_REVIEW",
    "assists": [],
    "checks": [
     {
-     "questionText": "計算 (−3)×(−5)",
-     "correctAnswer": "15",
-     "answer": "15",
-     "reasoning": "就是 15",
+     "questionText": "展開 (x＋2)² 後，x 項的係數是多少？",
+     "correctAnswer": "4",
+     "answer": "4",
+     "reasoning": "就是 4",
      "verdict": "UNCLEAR",
      "result": "PENDING_REVIEW",
      "assistLevel": "INDEPENDENT",
-     "daysAgo": 9,
+     "daysAgo": 24,
      "matchedWrongTag": null,
-     "feedback": "答案對了，能說說你怎麼決定正負號嗎？"
+     "feedback": "答案對了，能說說 4 是怎麼來的嗎？"
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "ASK",
-     "stuckStep": null,
-     "message": "答案是多少",
-     "daysAgo": 10
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-c",
-   "questionText": "計算 (−18)÷3",
-   "originalAnswer": "6",
-   "unitId": "7A-1-3",
+   "questionText": "計算 99²",
+   "originalAnswer": "9810",
+   "unitId": "8A-1-1",
    "tagIds": [],
    "errorEvidence": null,
-   "daysAgo": 8,
+   "daysAgo": 20,
    "status": "OPEN",
    "assists": [],
    "checks": [],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": []
+   "understoodDaysAgo": null
   },
   {
    "student": "student-c",
-   "questionText": "比較 |−7| 與 |4| 的大小",
-   "originalAnswer": null,
-   "unitId": "7A-1-1",
+   "questionText": "直角三角形兩股長 6 和 8，斜邊多長？",
+   "originalAnswer": "14",
+   "unitId": "8A-2-3",
    "tagIds": [],
    "errorEvidence": null,
-   "daysAgo": 6,
+   "daysAgo": 16,
    "status": "PENDING_REVIEW",
    "assists": [],
    "checks": [
     {
-     "questionText": "計算 |−9| − |5|",
-     "correctAnswer": "4",
-     "answer": "4",
+     "questionText": "直角三角形兩股長 5 和 12，斜邊多長？",
+     "correctAnswer": "13",
+     "answer": "13",
      "reasoning": "算出來的",
      "verdict": "UNCLEAR",
      "result": "PENDING_REVIEW",
      "assistLevel": "INDEPENDENT",
-     "daysAgo": 4,
+     "daysAgo": 14,
      "matchedWrongTag": null,
      "feedback": "說明太短，老師會再幫你看。"
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": []
+   "understoodDaysAgo": null
   },
   {
    "student": "student-c",
-   "questionText": "計算 5² − 3²",
+   "questionText": "直角三角形斜邊 10、一股 6，另一股多長？",
    "originalAnswer": "4",
-   "unitId": "7A-1-4",
+   "unitId": "8A-2-3",
    "tagIds": [],
    "errorEvidence": null,
-   "daysAgo": 2,
+   "daysAgo": 12,
    "status": "OPEN",
    "assists": [],
    "checks": [],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": []
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-c",
+   "questionText": "直線 y＝2x−3 通過點 (k, 5)，k 是多少？",
+   "originalAnswer": "1",
+   "unitId": "8B-2-1",
+   "tagIds": [],
+   "errorEvidence": null,
+   "daysAgo": 7,
+   "status": "PENDING_REVIEW",
+   "assists": [],
+   "checks": [
+    {
+     "questionText": "直線 y＝3x＋1 通過點 (k, 7)，k 是多少？",
+     "correctAnswer": "2",
+     "answer": "2",
+     "reasoning": "猜的",
+     "verdict": "UNCLEAR",
+     "result": "PENDING_REVIEW",
+     "assistLevel": "INDEPENDENT",
+     "daysAgo": 6,
+     "matchedWrongTag": null,
+     "feedback": "猜對了也很好，下次寫寫看怎麼算的。"
+    }
+   ],
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-c",
+   "questionText": "直線 y＝−x＋4 和 x 軸交點的 x 坐標是多少？",
+   "originalAnswer": "−4",
+   "unitId": "8B-2-1",
+   "tagIds": [],
+   "errorEvidence": null,
+   "daysAgo": 3,
+   "status": "OPEN",
+   "assists": [],
+   "checks": [],
+   "understoodDaysAgo": null
   },
   {
    "student": "student-d",
-   "questionText": "計算 (−7)＋(−5)",
-   "originalAnswer": "−2",
-   "unitId": "7A-1-2",
+   "questionText": "展開 (x−4)²",
+   "originalAnswer": "x²−16",
+   "unitId": "8A-1-1",
+   "tagIds": [],
+   "errorEvidence": "漏了中間項 −8x",
+   "daysAgo": 29,
+   "status": "PASSED_ONCE",
+   "assists": [
+    {
+     "kind": "HINT",
+     "daysAgo": 29,
+     "stuckStep": "不知道用哪個規則"
+    },
+    {
+     "kind": "SOLUTION",
+     "daysAgo": 29,
+     "stuckStep": null
+    }
+   ],
+   "checks": [
+    {
+     "questionText": "展開 (x−5)² 後，常數項是多少？",
+     "correctAnswer": "25",
+     "answer": "25",
+     "reasoning": "(−5)×(−5)＝25，中間還有 −10x",
+     "verdict": "SOUND",
+     "result": "PASSED",
+     "assistLevel": "AFTER_SOLUTION",
+     "daysAgo": 27,
+     "matchedWrongTag": null,
+     "feedback": null
+    }
+   ],
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-d",
+   "questionText": "計算 (x＋3)(x−3)",
+   "originalAnswer": "x²＋9",
+   "unitId": "8A-1-1",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "同號相加做成相減",
+   "errorEvidence": "3×(−3) 的符號寫成正的",
+   "daysAgo": 25,
+   "status": "PASSED_ONCE",
+   "assists": [
+    {
+     "kind": "HINT",
+     "daysAgo": 25,
+     "stuckStep": "符號判斷"
+    },
+    {
+     "kind": "SOLUTION",
+     "daysAgo": 25,
+     "stuckStep": null
+    }
+   ],
+   "checks": [
+    {
+     "questionText": "(x＋4)(x−4) 展開後的常數項是多少？",
+     "correctAnswer": "-16",
+     "answer": "-16",
+     "reasoning": "平方差，4×(−4)＝−16",
+     "verdict": "SOUND",
+     "result": "PASSED",
+     "assistLevel": "AFTER_SOLUTION",
+     "daysAgo": 23,
+     "matchedWrongTag": null,
+     "feedback": null
+    }
+   ],
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-d",
+   "questionText": "直角三角形兩股長 9 和 12，斜邊多長？",
+   "originalAnswer": "21",
+   "unitId": "8A-2-3",
+   "tagIds": [],
+   "errorEvidence": "把兩股直接相加",
+   "daysAgo": 19,
+   "status": "PASSED_ONCE",
+   "assists": [
+    {
+     "kind": "HINT",
+     "daysAgo": 19,
+     "stuckStep": "看不懂題目"
+    },
+    {
+     "kind": "HINT",
+     "daysAgo": 19,
+     "stuckStep": "不知道用哪個規則"
+    },
+    {
+     "kind": "SOLUTION",
+     "daysAgo": 19,
+     "stuckStep": null
+    }
+   ],
+   "checks": [
+    {
+     "questionText": "直角三角形兩股長 8 和 15，斜邊多長？",
+     "correctAnswer": "17",
+     "answer": "17",
+     "reasoning": "8²＋15²＝289，開根號是 17",
+     "verdict": "SOUND",
+     "result": "PASSED",
+     "assistLevel": "AFTER_SOLUTION",
+     "daysAgo": 17,
+     "matchedWrongTag": null,
+     "feedback": null
+    }
+   ],
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-d",
+   "questionText": "坐標平面上 A(1, 1)、B(4, 5) 的距離是多少？",
+   "originalAnswer": "7",
+   "unitId": "8A-2-3",
+   "tagIds": [],
+   "errorEvidence": "把橫向差 3 和縱向差 4 直接相加",
    "daysAgo": 13,
    "status": "PASSED_ONCE",
    "assists": [
     {
      "kind": "HINT",
      "daysAgo": 13,
-     "stuckStep": "不知道用哪個規則"
-    },
-    {
-     "kind": "HINT",
-     "daysAgo": 13,
-     "stuckStep": "符號判斷"
+     "stuckStep": "看不懂題目"
     },
     {
      "kind": "SOLUTION",
@@ -1070,10 +1234,10 @@
    ],
    "checks": [
     {
-     "questionText": "計算 (−8)＋(−4)",
-     "correctAnswer": "-12",
-     "answer": "-12",
-     "reasoning": "同號相加，加起來 12，保留負號",
+     "questionText": "坐標平面上 O(0, 0)、P(5, 12) 的距離是多少？",
+     "correctAnswer": "13",
+     "answer": "13",
+     "reasoning": "5²＋12²＝169，開根號 13",
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "AFTER_SOLUTION",
@@ -1082,228 +1246,85 @@
      "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "不知道用哪個規則",
-     "message": "請給我提示",
-     "daysAgo": 13
-    },
-    {
-     "action": "HINT",
-     "stuckStep": "符號判斷",
-     "message": "請給我提示",
-     "daysAgo": 13
-    },
-    {
-     "action": "SOLUTION",
-     "stuckStep": null,
-     "message": "我還是不會，請給我詳解",
-     "daysAgo": 13
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-d",
-   "questionText": "計算 6−(−4)",
-   "originalAnswer": "2",
-   "unitId": "7A-1-2",
-   "tagIds": [
-    "SUB_AS_ADD_OPP"
-   ],
-   "errorEvidence": "減負數沒有改成加正數",
-   "daysAgo": 10,
+   "questionText": "直線 y＝2x＋1 和 y 軸交點的 y 坐標是多少？",
+   "originalAnswer": "−1/2",
+   "unitId": "8B-2-1",
+   "tagIds": [],
+   "errorEvidence": "x 截距和 y 截距搞混",
+   "daysAgo": 9,
    "status": "PASSED_ONCE",
    "assists": [
     {
      "kind": "HINT",
-     "daysAgo": 10,
-     "stuckStep": "不知道用哪個規則"
+     "daysAgo": 9,
+     "stuckStep": "看不懂題目"
     },
     {
      "kind": "SOLUTION",
-     "daysAgo": 10,
+     "daysAgo": 9,
      "stuckStep": null
     }
    ],
    "checks": [
     {
-     "questionText": "計算 5−(−7)",
-     "correctAnswer": "12",
-     "answer": "12",
-     "reasoning": "減負數等於加正數，5＋7＝12",
+     "questionText": "直線 y＝−3x＋6 和 y 軸交點的 y 坐標是多少？",
+     "correctAnswer": "6",
+     "answer": "6",
+     "reasoning": "和 y 軸相交時 x＝0，代進去 y＝6",
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "AFTER_SOLUTION",
-     "daysAgo": 9,
+     "daysAgo": 8,
      "matchedWrongTag": null,
      "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "不知道用哪個規則",
-     "message": "請給我提示",
-     "daysAgo": 10
-    },
-    {
-     "action": "SOLUTION",
-     "stuckStep": null,
-     "message": "我還是不會，請給我詳解",
-     "daysAgo": 10
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-d",
-   "questionText": "計算 (−2)⁴",
-   "originalAnswer": "−16",
-   "unitId": "7A-1-4",
+   "questionText": "直線 y＝−2x＋4，x 增加 1 時，y 增加多少？",
+   "originalAnswer": "2",
+   "unitId": "8B-2-1",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "把 (−2)⁴ 當成 −2⁴",
-   "daysAgo": 7,
-   "status": "PASSED_ONCE",
+   "errorEvidence": "斜率是負的卻看成正的",
+   "daysAgo": 5,
+   "status": "OPEN",
    "assists": [
     {
      "kind": "HINT",
-     "daysAgo": 7,
-     "stuckStep": "看不懂題目"
-    },
-    {
-     "kind": "HINT",
-     "daysAgo": 7,
+     "daysAgo": 5,
      "stuckStep": "符號判斷"
     },
     {
      "kind": "SOLUTION",
-     "daysAgo": 7,
+     "daysAgo": 5,
      "stuckStep": null
     }
    ],
-   "checks": [
-    {
-     "questionText": "計算 (−3)²",
-     "correctAnswer": "9",
-     "answer": "9",
-     "reasoning": "負負得正，3×3＝9",
-     "verdict": "SOUND",
-     "result": "PASSED",
-     "assistLevel": "AFTER_SOLUTION",
-     "daysAgo": 6,
-     "matchedWrongTag": null,
-     "feedback": null
-    }
-   ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "看不懂題目",
-     "message": "請給我提示",
-     "daysAgo": 7
-    },
-    {
-     "action": "HINT",
-     "stuckStep": "符號判斷",
-     "message": "請給我提示",
-     "daysAgo": 7
-    },
-    {
-     "action": "SOLUTION",
-     "stuckStep": null,
-     "message": "我還是不會，請給我詳解",
-     "daysAgo": 7
-    },
-    {
-     "action": "FOLLOW_UP",
-     "stuckStep": "看不懂題目",
-     "message": "(−2)⁴ 跟 −2⁴ 有什麼不一樣？",
-     "daysAgo": 7
-    }
-   ]
+   "checks": [],
+   "understoodDaysAgo": null
   },
   {
    "student": "student-d",
-   "questionText": "計算 2⁵ ÷ 2²",
-   "originalAnswer": "128",
-   "unitId": "7A-2-4",
+   "questionText": "展開 (2x＋1)²",
+   "originalAnswer": "4x²＋1",
+   "unitId": "8A-1-1",
    "tagIds": [],
-   "errorEvidence": "指數相除時把指數相加",
-   "daysAgo": 4,
-   "status": "PASSED_ONCE",
-   "assists": [
-    {
-     "kind": "HINT",
-     "daysAgo": 4,
-     "stuckStep": "不知道用哪個規則"
-    },
-    {
-     "kind": "SOLUTION",
-     "daysAgo": 4,
-     "stuckStep": null
-    }
-   ],
-   "checks": [
-    {
-     "questionText": "計算 3⁶ ÷ 3⁴",
-     "correctAnswer": "9",
-     "answer": "9",
-     "reasoning": "底數相同，指數相減 6−4＝2，3²＝9",
-     "verdict": "SOUND",
-     "result": "PASSED",
-     "assistLevel": "AFTER_SOLUTION",
-     "daysAgo": 3,
-     "matchedWrongTag": null,
-     "feedback": null
-    }
-   ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "不知道用哪個規則",
-     "message": "請給我提示",
-     "daysAgo": 4
-    },
-    {
-     "action": "SOLUTION",
-     "stuckStep": null,
-     "message": "我還是不會，請給我詳解",
-     "daysAgo": 4
-    },
-    {
-     "action": "FOLLOW_UP",
-     "stuckStep": "不知道用哪個規則",
-     "message": "指數相除是相減還是相除？",
-     "daysAgo": 4
-    }
-   ]
-  },
-  {
-   "student": "student-d",
-   "questionText": "計算 (−36)÷(−4)×(−2)",
-   "originalAnswer": "−4.5",
-   "unitId": "7A-1-3",
-   "tagIds": [
-    "OP_ORDER"
-   ],
-   "errorEvidence": "先算了 (−4)×(−2)，沒有由左往右",
+   "errorEvidence": "漏了中間項 4x",
    "daysAgo": 2,
    "status": "OPEN",
    "assists": [
     {
      "kind": "HINT",
      "daysAgo": 2,
-     "stuckStep": "計算"
+     "stuckStep": "不知道用哪個規則"
     },
     {
      "kind": "SOLUTION",
@@ -1312,71 +1333,110 @@
     }
    ],
    "checks": [],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": [
-    {
-     "action": "HINT",
-     "stuckStep": "計算",
-     "message": "請給我提示",
-     "daysAgo": 2
-    },
-    {
-     "action": "SOLUTION",
-     "stuckStep": null,
-     "message": "我還是不會，請給我詳解",
-     "daysAgo": 2
-    }
-   ]
+   "understoodDaysAgo": null
   },
   {
    "student": "student-e",
-   "questionText": "計算 (−13)＋8",
-   "originalAnswer": "−6",
-   "unitId": "7A-1-2",
+   "questionText": "△ABC∼△DEF，AB＝4、DE＝6、BC＝5，EF 是多少？",
+   "originalAnswer": "7",
+   "unitId": "9A-1-3",
    "tagIds": [
     "CARELESS"
    ],
-   "errorEvidence": "觀念正確，13−8 算成 6",
-   "daysAgo": 9,
+   "errorEvidence": "比例 3/2 找對，5×1.5 算成 7",
+   "daysAgo": 24,
    "status": "PASSED_ONCE",
    "assists": [],
    "checks": [
     {
-     "questionText": "計算 (−14)＋9",
-     "correctAnswer": "-5",
-     "answer": "-5",
-     "reasoning": "14 比 9 遠，取負號，14−9＝5",
+     "questionText": "兩個相似三角形的相似比是 2:3，小三角形一邊長 6，對應邊多長？",
+     "correctAnswer": "9",
+     "answer": "9",
+     "reasoning": "6×3/2＝9",
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "INDEPENDENT",
-     "daysAgo": 9,
+     "daysAgo": 23,
      "matchedWrongTag": null,
      "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": []
+   "understoodDaysAgo": null
   },
   {
    "student": "student-e",
-   "questionText": "計算 2³ × 2²",
-   "originalAnswer": "64",
-   "unitId": "7A-2-4",
+   "questionText": "一段弧所對的圓心角是 100°，它所對的圓周角是幾度？",
+   "originalAnswer": "100",
+   "unitId": "9A-2-2",
    "tagIds": [
     "CARELESS"
    ],
-   "errorEvidence": "指數相加正確，2⁵ 算成 64",
-   "daysAgo": 5,
+   "errorEvidence": "記得圓周角是一半，寫的時候漏除以 2",
+   "daysAgo": 18,
    "status": "PASSED_ONCE",
    "assists": [],
    "checks": [
     {
-     "questionText": "計算 3² × 3",
-     "correctAnswer": "27",
-     "answer": "27",
-     "reasoning": "指數相加 2＋1＝3，3³＝27",
+     "questionText": "圓心角是 140°，同弧所對的圓周角是幾度？",
+     "correctAnswer": "70",
+     "answer": "70",
+     "reasoning": "圓周角是圓心角的一半",
+     "verdict": "SOUND",
+     "result": "PASSED",
+     "assistLevel": "INDEPENDENT",
+     "daysAgo": 17,
+     "matchedWrongTag": null,
+     "feedback": null
+    }
+   ],
+   "understoodDaysAgo": null
+  },
+  {
+   "student": "student-e",
+   "questionText": "y＝(x−2)²＋3 的最小值是多少？",
+   "originalAnswer": "2",
+   "unitId": "9B-1-2",
+   "tagIds": [
+    "CARELESS"
+   ],
+   "errorEvidence": "頂點 (2, 3) 找對，最小值寫成 x 坐標",
+   "daysAgo": 12,
+   "status": "PASSED_ONCE",
+   "assists": [],
+   "checks": [
+    {
+     "questionText": "y＝(x＋1)²−4 的最小值是多少？",
+     "correctAnswer": "-4",
+     "answer": "-4",
+     "reasoning": "頂點 (−1, −4)，開口向上，最小值是 −4",
+     "verdict": "SOUND",
+     "result": "PASSED",
+     "assistLevel": "INDEPENDENT",
+     "daysAgo": 11,
+     "matchedWrongTag": null,
+     "feedback": null
+    }
+   ],
+   "understoodDaysAgo": 10
+  },
+  {
+   "student": "student-e",
+   "questionText": "y＝−(x−1)²＋5 的頂點坐標是什麼？",
+   "originalAnswer": "(−1, 5)",
+   "unitId": "9B-1-1",
+   "tagIds": [
+    "SIGN_RULE"
+   ],
+   "errorEvidence": "h 的符號看反了",
+   "daysAgo": 6,
+   "status": "PASSED_ONCE",
+   "assists": [],
+   "checks": [
+    {
+     "questionText": "y＝−(x−3)²＋2 的頂點 x 坐標是多少？",
+     "correctAnswer": "3",
+     "answer": "3",
+     "reasoning": "(x−3) 代表往右移 3",
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "INDEPENDENT",
@@ -1385,28 +1445,26 @@
      "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": 4,
-   "questions": []
+   "understoodDaysAgo": null
   },
   {
    "student": "student-e",
-   "questionText": "計算 (−1)¹⁰¹",
-   "originalAnswer": "1",
-   "unitId": "7A-1-4",
+   "questionText": "半徑 5 的圓，弦長 8，圓心到弦的距離是多少？",
+   "originalAnswer": "9",
+   "unitId": "9A-2-1",
    "tagIds": [
-    "SIGN_RULE"
+    "CARELESS"
    ],
-   "errorEvidence": "奇數次方符號寫錯",
+   "errorEvidence": "5²−4²＝9 算對，忘了開根號",
    "daysAgo": 2,
    "status": "PASSED_ONCE",
    "assists": [],
    "checks": [
     {
-     "questionText": "計算 (−1)⁵⁰",
-     "correctAnswer": "1",
-     "answer": "1",
-     "reasoning": "偶數次方是正的",
+     "questionText": "半徑 13 的圓，弦長 24，圓心到弦的距離是多少？",
+     "correctAnswer": "5",
+     "answer": "5",
+     "reasoning": "13²−12²＝25，開根號是 5",
      "verdict": "SOUND",
      "result": "PASSED",
      "assistLevel": "INDEPENDENT",
@@ -1415,101 +1473,93 @@
      "feedback": null
     }
    ],
-   "description": null,
-   "understoodDaysAgo": null,
-   "questions": []
+   "understoodDaysAgo": null
   }
  ],
- "recentQuestions": [
-  {
-   "student": "student-b",
-   "problem": "計算 (−15)＋9",
-   "action": "HINT",
-   "stuckStep": "符號判斷",
-   "message": "請給我提示",
-   "minutesAgo": 25
+ "activity": {
+  "student-a": {
+   "total": 28,
+   "trend": "down",
+   "pattern": "HHFHSHFHFF",
+   "stuck": [
+    "符號判斷",
+    "不知道用哪個規則",
+    "數線方向",
+    "計算"
+   ],
+   "followUps": [
+    "為什麼不是 −8？兩個數加起來不是 8 嗎？",
+    "移項的時候符號一定要變嗎？",
+    "所以 −3 往右走 5 格會到 2？",
+    "指數相乘是相加還是相乘？",
+    "這題我這樣想對嗎：先看誰離 0 比較遠"
+   ]
   },
-  {
-   "student": "student-b",
-   "problem": "計算 (−15)＋9",
-   "action": "FOLLOW_UP",
-   "stuckStep": "符號判斷",
-   "message": "所以答案是負的嗎？為什麼？",
-   "minutesAgo": 22
+  "student-b": {
+   "total": 38,
+   "trend": "flat",
+   "pattern": "HFHHFSHF",
+   "stuck": [
+    "符號判斷",
+    "符號判斷",
+    "符號判斷",
+    "不知道用哪個規則"
+   ],
+   "followUps": [
+    "我還是不懂答案的正負號要跟誰",
+    "是看哪個數比較大嗎？",
+    "兩個都是負的也要相減嗎",
+    "所以答案是負的嗎？為什麼？",
+    "−2＋5 到底是 3 還是 −7",
+    "為什麼又是符號錯"
+   ]
   },
-  {
-   "student": "student-b",
-   "problem": "計算 7−(−3)",
-   "action": "HINT",
-   "stuckStep": "不知道用哪個規則",
-   "message": "請給我提示",
-   "minutesAgo": 90
+  "student-c": {
+   "total": 12,
+   "trend": "flat",
+   "pattern": "AAHAFA",
+   "stuck": [
+    "看不懂題目"
+   ],
+   "followUps": [
+    "答案是多少",
+    "直接告訴我答案",
+    "對不對就好",
+    "這題答案是幾"
+   ]
   },
-  {
-   "student": "student-a",
-   "problem": "計算 (−2)³",
-   "action": "HINT",
-   "stuckStep": "符號判斷",
-   "message": "請給我提示",
-   "minutesAgo": 45
+  "student-d": {
+   "total": 34,
+   "trend": "flat",
+   "pattern": "HSSHSFSH",
+   "stuck": [
+    "看不懂題目",
+    "不知道用哪個規則",
+    "計算"
+   ],
+   "followUps": [
+    "中間那項是怎麼來的？",
+    "為什麼要平方再開根號？",
+    "截距是 x＝0 還是 y＝0？",
+    "可以再講一次詳解的第二行嗎",
+    "斜率負的代表什麼"
+   ]
   },
-  {
-   "student": "student-a",
-   "problem": "計算 (−2)³",
-   "action": "FOLLOW_UP",
-   "stuckStep": "符號判斷",
-   "message": "負數乘三次是正的還是負的？",
-   "minutesAgo": 40
-  },
-  {
-   "student": "student-d",
-   "problem": "計算 (−36)÷(−4)×(−2)",
-   "action": "HINT",
-   "stuckStep": "計算",
-   "message": "請給我提示",
-   "minutesAgo": 130
-  },
-  {
-   "student": "student-d",
-   "problem": "計算 (−36)÷(−4)×(−2)",
-   "action": "SOLUTION",
-   "stuckStep": null,
-   "message": "我還是不會，請給我詳解",
-   "minutesAgo": 120
-  },
-  {
-   "student": "student-d",
-   "problem": "計算 (−36)÷(−4)×(−2)",
-   "action": "FOLLOW_UP",
-   "stuckStep": "計算",
-   "message": "乘除要從左邊先算嗎？",
-   "minutesAgo": 115
-  },
-  {
-   "student": "student-c",
-   "problem": "計算 5² − 3²",
-   "action": "ASK",
-   "stuckStep": null,
-   "message": "直接告訴我答案",
-   "minutesAgo": 60
-  },
-  {
-   "student": "student-c",
-   "problem": "計算 5² − 3²",
-   "action": "HINT",
-   "stuckStep": "看不懂題目",
-   "message": "請給我提示",
-   "minutesAgo": 58
-  },
-  {
-   "student": "student-e",
-   "problem": "計算 (−1)¹⁰¹",
-   "action": "FOLLOW_UP",
-   "stuckStep": null,
-   "message": "奇數次方都是負的嗎？想確認一下",
-   "minutesAgo": 200
+  "student-e": {
+   "total": 10,
+   "trend": "flat",
+   "pattern": "FFHF",
+   "stuck": [
+    "計算"
+   ],
+   "followUps": [
+    "想確認一下：圓周角是圓心角的一半對嗎？",
+    "最小值是看 y 坐標對吧",
+    "相似比 3:2 要乘 1.5 對嗎",
+    "弦心距要記得開根號對嗎"
+   ]
   }
- ],
+ },
  "studyCards": [
   {
    "student": "student-b",
@@ -1595,63 +1645,115 @@
   },
   {
    "student": "student-d",
-   "unitId": "7A-2-4",
+   "unitId": "8A-2-3",
    "card": {
-    "unitTitle": "指數律",
-    "title": "指數律 攤開來數",
-    "subtitle": "不用背，把次方攤開成一串乘法就看得懂",
+    "unitTitle": "畢氏定理",
+    "title": "斜邊 不是兩股相加",
+    "subtitle": "直角三角形：先平方、再相加、最後開根號",
     "banner": [
-     "指數 = 連續的乘法：$2^4=2\\times2\\times2\\times2$",
-     "看到指數就攤開，數有幾個"
+     "兩股 $a$、$b$，斜邊 $c$：$a^2+b^2=c^2$",
+     "看到「距離」也是畢氏定理：橫差、縱差就是兩股"
     ],
     "sections": [
      {
-      "type": "rule",
-      "heading": "① 同底相乘",
-      "rule": "$a^m\\times a^n=a^{m+n}$",
-      "example": "$3^2\\times3^3$：一共 5 個 3 → $3^5$",
-      "tag": "指數相加"
-     },
-     {
-      "type": "rule",
-      "heading": "② 同底相除",
-      "rule": "$a^m\\div a^n=a^{m-n}$",
-      "example": "$3^6\\div3^4$：約掉 4 個 3 → $3^2=9$",
-      "tag": "指數相減"
+      "type": "figure",
+      "heading": "先畫出直角三角形",
+      "caption": "兩股 6、8，斜邊是 10，不是 14",
+      "figure": {
+       "kind": "geometry",
+       "elements": [
+        {
+         "type": "segment",
+         "x1": 1,
+         "y1": 1,
+         "x2": 7,
+         "y2": 1
+        },
+        {
+         "type": "segment",
+         "x1": 7,
+         "y1": 1,
+         "x2": 7,
+         "y2": 9
+        },
+        {
+         "type": "segment",
+         "x1": 1,
+         "y1": 1,
+         "x2": 7,
+         "y2": 9
+        },
+        {
+         "type": "label",
+         "x1": 3.6,
+         "y1": 0.2,
+         "text": "6"
+        },
+        {
+         "type": "label",
+         "x1": 7.4,
+         "y1": 5,
+         "text": "8"
+        },
+        {
+         "type": "label",
+         "x1": 3,
+         "y1": 5.6,
+         "text": "斜邊 ?"
+        },
+        {
+         "type": "angle",
+         "x1": 1,
+         "y1": 1,
+         "x2": 7,
+         "y2": 1,
+         "x3": 7,
+         "y3": 9,
+         "text": "90°"
+        }
+       ]
+      }
      },
      {
       "type": "compare",
-      "heading": "③ 相除是減，不是加",
+      "heading": "① 相加 vs 平方再相加",
       "left": {
-       "expr": "$2^5\\div2^2=2^3=8$",
-       "note": "上 5 個、下 2 個，約掉 2 個"
+       "expr": "$9+12=21$",
+       "note": "直接相加：錯"
       },
       "right": {
-       "expr": "$2^5\\times2^2=2^7=128$",
-       "note": "乘法才是 5＋2"
+       "expr": "$\\sqrt{9^2+12^2}=15$",
+       "note": "平方、相加、開根號"
       },
-      "reason": "看到 ÷ 就想「約掉」，個數會變少"
+      "reason": "斜邊一定比兩股的和短，21 一定不對"
+     },
+     {
+      "type": "rule",
+      "heading": "② 三步驟",
+      "rule": "平方 → 相加 → 開根號",
+      "example": "兩股 8、15：$64+225=289$，$\\sqrt{289}=17$",
+      "tag": "照順序"
      },
      {
       "type": "compare",
-      "heading": "④ 括號有沒有包住負號",
+      "heading": "③ 坐標距離",
       "left": {
-       "expr": "$(-3)^2=9$",
-       "note": "整包 (−3) 被乘兩次"
+       "expr": "$3+4=7$",
+       "note": "橫差加縱差：錯"
       },
       "right": {
-       "expr": "$-3^2=-9$",
-       "note": "只有 3 被乘，負號最後才加"
+       "expr": "$\\sqrt{3^2+4^2}=5$",
+       "note": "橫差、縱差當兩股"
       },
-      "reason": "次方只抓緊貼在它左邊的那一個東西"
+      "reason": "兩點距離就是斜邊"
      }
     ],
     "pitfalls": [
-     "$2^5\\div2^2$ 不是 $2^7$：相除要相減",
-     "$(-2)^4=16$，但 $-2^4=-16$",
-     "不同底數不能合併：$2^3\\times3^2$ 沒有捷徑"
+     "斜邊不是兩股相加",
+     "最後要記得開根號",
+     "先確認哪一邊是斜邊（直角對面那邊）"
     ],
-    "footer": "忘記規則？拿 2 和小數字攤開來數一次，答案自己會出來"
+    "footer": "算完檢查：斜邊要比任何一股長，但比兩股相加短"
    }
   }
  ]

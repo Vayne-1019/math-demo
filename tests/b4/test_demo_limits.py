@@ -95,33 +95,90 @@ def test_seed_demo_rerun_keeps_changed_password(seeded_db):
 def test_demo_class_is_realistic_and_rerunnable(db):
     from collections import Counter
 
-    from core.models import AssistEvent, CheckAttempt, ClassStudent, ClassTeacher
+    from core.models import AssistEvent, CheckAttempt, ClassStudent, ClassTeacher, StudentQuestion
     from teacher import services
 
     call_command("seed_demo")
-    first = (User.objects.count(), Problem.objects.count(), CheckAttempt.objects.count(), AssistEvent.objects.count())
+    first = (User.objects.count(), Problem.objects.count(), CheckAttempt.objects.count(), AssistEvent.objects.count(),
+             StudentQuestion.objects.count())
     call_command("seed_demo")  # 重跑：已存在就略過，不會多出資料
     assert (User.objects.count(), Problem.objects.count(), CheckAttempt.objects.count(),
-            AssistEvent.objects.count()) == first
+            AssistEvent.objects.count(), StudentQuestion.objects.count()) == first
     students = list(User.objects.filter(role="STUDENT").order_by("login_id"))
     assert [s.login_id for s in students] == [f"student-{x}" for x in "abcde"]
     assert all("（展示）" in s.display_name for s in User.objects.all())
+    # 跨年級：a、b 七年級，c、d 八年級，e 九年級；teacher-1 三個年級都看得到
     t = User.objects.get(login_id="teacher-1")
-    klass = ClassTeacher.objects.get(teacher=t).klass_id
-    assert ClassStudent.objects.filter(klass_id=klass).count() == 5  # 全部同一班、都屬於 teacher-1
+    grade = {cs.student.login_id: cs.klass_id for cs in ClassStudent.objects.select_related("student")}
+    assert grade == {"student-a": "demo-g7", "student-b": "demo-g7", "student-c": "demo-g8", "student-d": "demo-g8",
+                     "student-e": "demo-g9"}
+    assert sorted(ClassTeacher.objects.filter(teacher=t).values_list("klass_id", flat=True)) == ["demo-g7", "demo-g8", "demo-g9"]
+    # 錯題對應各自年級的單元，每人 5～10 題
     per = Counter(Problem.objects.values_list("student__login_id", flat=True))
-    assert all(3 <= n <= 8 for n in per.values())
-    # 時間分散在最近兩週
+    assert all(5 <= n <= 10 for n in per.values())
+    units = {s: set(Problem.objects.filter(student__login_id=s).values_list("unit_id", flat=True)) for s in per}
+    assert all(u[:2] == "7A" for s in ("student-a", "student-b") for u in units[s])
+    assert all(u[:2] in ("8A", "8B") for s in ("student-c", "student-d") for u in units[s])
+    assert all(u[:2] in ("9A", "9B") for u in units["student-e"])
+    assert {"8A-2-3", "8B-2-1"} <= units["student-d"] and "9B-1-2" in units["student-e"]  # 幾何、函數題
+    # 時間分散在最近 30 天
     ages = [(timezone.now() - p.created_at).days for p in Problem.objects.all()]
-    assert max(ages) <= 14 and len(set(ages)) >= 8
+    assert max(ages) <= 30 and len(set(ages)) >= 15
+    # 每人 10～40 筆 AI 使用，型態符合特徵
+    uses = Counter(StudentQuestion.objects.values_list("student__login_id", flat=True))
+    assert all(10 <= n <= 40 for n in uses.values()) and len(uses) == 5
+    d_acts = Counter(StudentQuestion.objects.filter(student__login_id="student-d").values_list("action", flat=True))
+    assert d_acts["SOLUTION"] >= d_acts["HINT"]  # 常看詳解
+    c_acts = Counter(StudentQuestion.objects.filter(student__login_id="student-c").values_list("action", flat=True))
+    assert c_acts["ASK"] >= len(c_acts) and c_acts["ASK"] > c_acts["HINT"]  # 只想要答案
+    # 時間：平日在放學後～晚上
+    for q in StudentQuestion.objects.all():
+        t_ = timezone.localtime(q.created_at)
+        if t_.weekday() < 5 and t_.date() != timezone.localdate():
+            assert 16 <= t_.hour <= 22
     # 老師看得出全班最常錯在哪裡，也有待覆核
-    summary = services.class_summary(klass)
-    assert summary["tagCounts"][0]["tagId"] == "SIGN_RULE"
     pending = services.pending_reviews([s.id for s in students])
     assert pending["attempts"] and pending["problems"]
-    # 陳小華卡在同一個錯因；張家豪常看詳解；李佳穎幾乎全對
     b_fail = CheckAttempt.objects.filter(problem__student__login_id="student-b", result="FAILED")
     assert b_fail.count() >= 3 and set(b_fail.values_list("matched_wrong_tag", flat=True)) == {"SIGN_RULE"}
-    assert AssistEvent.objects.filter(problem__student__login_id="student-d").count() >= 8
     assert set(CheckAttempt.objects.filter(problem__student__login_id="student-e")
                .values_list("result", flat=True)) == {"PASSED"}
+
+
+def test_activity_has_weekend_and_exam_week_peaks(db):
+    from collections import Counter
+
+    from core.models import StudentQuestion
+    from core.seed import EXAM_DAYS_AGO
+
+    call_command("seed_demo")
+    today = timezone.localdate()
+    by_age = Counter((today - timezone.localtime(t).date()).days
+                     for t in StudentQuestion.objects.values_list("created_at", flat=True))
+    exam_week = sum(by_age[d] for d in range(EXAM_DAYS_AGO + 1, EXAM_DAYS_AGO + 8)) / 7
+    other = sum(by_age[d] for d in range(16, 30)) / 14
+    assert exam_week > other * 1.6  # 考前一週明顯比較多
+    days = [today - timedelta(days=d) for d in range(16, 30)]
+    we = [by_age[(today - d).days] for d in days if d.weekday() >= 5]
+    wd = [by_age[(today - d).days] for d in days if d.weekday() < 5]
+    assert sum(we) / len(we) > sum(wd) / len(wd)  # 週末比較多
+
+
+def test_seed_upgrades_old_demo_data_but_never_touches_real_accounts(db):
+    from core.models import Class, ClassStudent, ClassTeacher
+    from core.seed import TEST_SEED_PATH, load_seed
+
+    load_seed(TEST_SEED_PATH)  # 舊版展示資料：student-a～c 在 class-7a／7b、題目都是七年級
+    real = User.objects.create(login_id="real-1", display_name="真實老師", role="TEACHER", is_demo=False)
+    real_student = User.objects.create(login_id="real-s", display_name="真實學生", role="STUDENT", is_demo=False)
+    ClassTeacher.objects.create(klass_id="class-7a", teacher=real)
+    real_p = Problem.objects.create(student=real_student, question_text="真實的題目", tag_version="v")
+    old_a = set(Problem.objects.filter(student__login_id="student-a").values_list("question_text", flat=True))
+    call_command("seed_demo")
+    new_a = set(Problem.objects.filter(student__login_id="student-a").values_list("question_text", flat=True))
+    assert new_a != old_a and "解 2x＋3＝11" in new_a  # 展示帳號換成新版內容
+    assert Problem.objects.filter(id=real_p.id).exists()  # 真實帳號的資料完全沒動
+    assert ClassTeacher.objects.filter(teacher=real, klass_id="class-7a").exists()
+    assert Class.objects.filter(id="class-7a").exists()  # 還有真實老師在，舊班級不刪
+    assert not ClassStudent.objects.filter(student__login_id="student-a", klass_id="class-7a").exists()
+    assert not Class.objects.filter(id="class-7b").exists()  # 只剩展示資料的舊班級才刪

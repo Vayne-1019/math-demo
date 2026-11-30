@@ -104,12 +104,29 @@ def class_panel(request, class_id):
 def class_usage(request, class_id):
     """學生提問與使用狀況（HTMX 片段）。後端檢查：老師只能看自己被授權的班級。"""
     user = auth.require_role(request, ROLES)
-    auth.assert_can_access_class(user, class_id)
+    classes = services.list_classes(user.id, user.role == "ADMIN")
+    if class_id == "all":  # 「全部年級」：老師自己被授權的所有班級
+        seen, students = set(), []
+        for c in classes:
+            for s in services.class_students(c["id"]):
+                if s.id not in seen:
+                    seen.add(s.id)
+                    students.append(s)
+    else:
+        auth.assert_can_access_class(user, class_id)
+        students = list(services.class_students(class_id))
     period = request.GET.get("period", "week")
     if period not in services.PERIODS:
         period = "week"
-    ctx = services.class_usage(list(services.class_students(class_id)), period)
-    return render(request, "teacher/_usage.html", {**ctx, "classId": class_id, "periods": services.PERIODS})
+    ctx = services.class_usage(students, period)
+    grade = {}
+    for c in classes:
+        for s in services.class_students(c["id"]):
+            grade.setdefault(s.id, c["name"].replace("（展示）", ""))
+    for r in ctx["rows"]:
+        r["grade"] = grade.get(r["id"], "")
+    return render(request, "teacher/_usage.html",
+                  {**ctx, "classId": class_id, "periods": services.PERIODS, "classes": classes})
 
 
 @_guard

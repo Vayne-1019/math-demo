@@ -47,7 +47,7 @@ def list_classes(teacher_id: str, is_admin: bool = False) -> list[dict]:
     qs = Class.objects.all() if is_admin else Class.objects.filter(
         id__in=ClassTeacher.objects.filter(teacher_id=teacher_id).values("klass_id")
     )
-    return [{"id": c.id, "name": c.name} for c in qs.order_by("name")]
+    return [{"id": c.id, "name": c.name} for c in qs.order_by("id")]  # 依代號排：七、八、九年級
 
 
 def class_students(class_id: str) -> list[User]:
@@ -398,4 +398,41 @@ def class_usage(students: list, period: str = "week") -> dict:
         "topTags": [(TAG_LABELS.get(t, t), n) for t, n in tag_counter.most_common(5)],
         "topUnits": unit_counter.most_common(5),
         "totalQuestions": len(qs),
+        **activity_trend(ids),
     }
+
+
+def activity_trend(ids: list) -> dict:
+    """本週 vs 上週的使用次數，以及最近 14 天每天的次數（畫小長條圖用）。不受「期間」切換影響。"""
+    from collections import Counter
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from core.models import StudentQuestion
+
+    now = timezone.localtime()
+    this_start = period_start("week")
+    last_start = this_start - timedelta(days=7)
+    first_day = now.date() - timedelta(days=13)
+    rows = StudentQuestion.objects.filter(student_id__in=ids, created_at__gte=min(last_start, period_start("30d")))
+    this_week = last_week = 0
+    per_day = Counter()
+    for t in rows.values_list("created_at", flat=True):
+        t = timezone.localtime(t)
+        if t >= this_start:
+            this_week += 1
+        elif t >= last_start:
+            last_week += 1
+        if t.date() >= first_day:
+            per_day[t.date()] += 1
+    days = [first_day + timedelta(days=i) for i in range(14)]
+    peak = max([per_day[d] for d in days] or [0]) or 1
+    week_names = "一二三四五六日"
+    daily = [{"label": f"{d.month}/{d.day}", "weekday": week_names[d.weekday()], "count": per_day[d],
+              "pct": round(per_day[d] * 100 / peak), "weekend": d.weekday() >= 5, "today": d == now.date()}
+             for d in days]
+    # 本週才過了幾天：和上週「同一段天數」比較才公平
+    same_span = rows.filter(created_at__gte=last_start, created_at__lt=last_start + (now - this_start)).count()
+    return {"thisWeek": this_week, "lastWeek": last_week, "lastWeekSameSpan": same_span, "daily": daily,
+            "dailyPeak": peak}

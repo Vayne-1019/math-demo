@@ -318,7 +318,7 @@ def build_prompt(student_id: str, unit_id: str) -> str:
                      + (f"｜觀察：{p.error_evidence}" if p.error_evidence else ""))
     qs = StudentQuestion.objects.filter(student_id=student_id, problem__unit_id=unit_id).order_by("-created_at")[:10]
     stuck = [q.stuck_step for q in qs if q.stuck_step]
-    asked = [q.message for q in qs if q.message not in ("請給我提示", "我還是不會，請給我詳解")]
+    asked = list(dict.fromkeys(q.message for q in qs if q.message not in ("請給我提示", "我還是不會，請給我詳解")))
     if stuck:
         lines += ["", "他常說自己卡在：" + "、".join(dict.fromkeys(stuck))]
     if asked:

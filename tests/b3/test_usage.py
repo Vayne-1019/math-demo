@@ -67,11 +67,13 @@ def test_demo_seed_fills_usage_and_refresh_is_idempotent(db):
     assert StudentQuestion.objects.count() == n  # 已存在就略過
     call_command("seed_demo", "--refresh-activity")
     assert StudentQuestion.objects.count() == n  # 重新計時，不會變多
-    klass = "class-7a"
-    data = services.class_usage(list(services.class_students(klass)), "week")
-    assert data["totalQuestions"] > 0 and data["topStuck"]  # 本週一定有內容
-    data30 = services.class_usage(list(services.class_students(klass)), "30d")
-    assert data30["topStuck"][0][0] == "符號判斷" and data30["topUnits"] and len(data30["rows"]) == 5
+    students = [s for k in ("demo-g7", "demo-g8", "demo-g9") for s in services.class_students(k)]
+    data = services.class_usage(students, "week")
+    assert data["totalQuestions"] > 0 and data["topStuck"] and data["thisWeek"] > 0  # 本週一定有內容
+    assert len(data["daily"]) == 14 and data["daily"][-1]["today"] and data["daily"][-1]["count"] > 0
+    data30 = services.class_usage(students, "30d")
+    assert data30["topStuck"][0][0] == "符號判斷" and len(data30["topUnits"]) == 5 and len(data30["rows"]) == 5
+    assert data30["totalQuestions"] >= 100
     assert all(len(r["recent"]) <= 5 for r in data30["rows"])
 
 
@@ -88,6 +90,22 @@ def test_pending_checks_do_not_count_as_failed(db):
     from teacher import services
 
     call_command("seed_demo")
-    rows = services.class_usage(list(services.class_students("class-7a")), "30d")["rows"]
+    rows = services.class_usage(list(services.class_students("demo-g8")), "30d")["rows"]
     c = next(r for r in rows if r["name"].startswith("林小芳"))
-    assert c["passRate"] is None and c["pendingChecks"] == 2
+    assert c["passRate"] is None and c["pendingChecks"] == 3
+
+
+def test_teacher_home_all_grades_and_filter(db):
+    call_command("seed_demo")
+    t = _as("teacher-1")
+    home = t.get("/teacher").content.decode()
+    assert '/teacher/classes/all/usage' in home
+    html = t.get("/teacher/classes/all/usage").content.decode()
+    assert "全部年級" in html and "七年級（展示）" in html and "九年級（展示）" in html
+    assert "本週使用次數" in html and "最近 14 天" in html
+    for name in ("王小明", "陳小華", "林小芳", "張家豪", "李佳穎"):
+        assert name in html
+    g8 = t.get("/teacher/classes/demo-g8/usage").content.decode()
+    assert "張家豪" in g8 and "王小明" not in g8
+    # 學生不能看「全部」
+    assert _as("student-a").get("/teacher/classes/all/usage").status_code == 403

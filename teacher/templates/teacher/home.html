@@ -2,6 +2,8 @@
 {% block title %}教師端（展示）{% endblock %}
 {% block content %}
 <h1>教師端 <span class="badge">展示資料</span></h1>
+<div id="usage" hx-get="/teacher/classes/all/usage" hx-trigger="load" hx-swap="innerHTML"><p class="muted">載入學生使用狀況…</p></div>
+<h2>錯題摘要與覆核</h2>
 <p>選擇班級：</p>
 <p>
 {% for c in classes %}
