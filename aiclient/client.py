@@ -32,7 +32,11 @@ def _build_client():
         from .claude import ClaudeAiClient
 
         return ClaudeAiClient()
-    if settings.AI_MODE in ("real", "maiagent"):
+    if settings.AI_MODE == "maiagent":
+        from .maiagent import MaiAgentAiClient
+
+        return MaiAgentAiClient()
+    if settings.AI_MODE == "real":
         from .real import RealAiClient
 
         return RealAiClient()
@@ -82,6 +86,11 @@ class LoggedAiClient:
     @property
     def mode(self) -> str:
         return getattr(self._inner, "mode", "mock" if settings.AI_MODE == "mock" else "real")
+
+    @property
+    def conv_mode(self) -> str:
+        """AiConversation.mode：maiagent 的對話代號和 Claude 的分開存。"""
+        return getattr(self._inner, "conv_mode", None) or self.mode
 
     def _run(self, purpose: str, user_id: str, fn):
         # 每帳號每日上限：超過就不呼叫 API。評估學生說明時改丟 AiUnavailableError，

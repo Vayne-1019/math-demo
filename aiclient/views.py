@@ -74,7 +74,8 @@ def problem_chat(request, problem_id):
 
     client = get_ai_client()
     # 查詢條件一定含 student 與 problem（不跨學生共用）
-    conv = AiConversation.objects.filter(student_id=user.id, problem_id=problem.id, mode=client.mode).first()
+    conv = AiConversation.objects.filter(student_id=user.id, problem_id=problem.id,
+                                         mode=getattr(client, "conv_mode", client.mode)).first()
     context = prompts.chat_context(problem.question_text, _history_summary(user.id), problem.description)
     try:
         reply = client.chat(
@@ -87,7 +88,8 @@ def problem_chat(request, problem_id):
         raise ApiException("AI_UNAVAILABLE", unavailable_message(e, "AI 暫時無法使用，請稍後重試")) from None
 
     if conv is None:
-        conv = AiConversation.objects.create(student_id=user.id, problem_id=problem.id, mode=reply.mode)
+        conv = AiConversation.objects.create(student_id=user.id, problem_id=problem.id,
+                                             mode=getattr(client, "conv_mode", reply.mode))
     if reply.conversation_id and conv.maiagent_conversation_id != reply.conversation_id:
         conv.maiagent_conversation_id = reply.conversation_id
         conv.save(update_fields=["maiagent_conversation_id"])

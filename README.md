@@ -59,7 +59,18 @@ uv run pytest
   - **重點卡**：學生按「幫我整理重點卡」，Claude 依他的錯題、卡住的地方和問過的問題挑一個單元整理。
     模型用 `CARD_MODEL`（預設 `claude-opus-5-5`）、`CARD_EFFORT`（預設 `medium`），計入每日 AI 上限。
     AI 只輸出受限的 JSON，版面、圖形都由網站自己畫，卡片固定寬 720px，可下載成圖片或列印。
-- `real`（或 `maiagent`）：串接 MaiAgent，需要在 `.env` 填 `MAIAGENT_API_KEY` 與 `MAIAGENT_CHATBOT_ID`。
+- `maiagent`（面試展示用）：學生對話（提示、完整解法、追問）改由 MaiAgent 平台上調好的 AI 助理回答，
+  需要填 `MAIAGENT_API_KEY` 與 `MAIAGENT_CHATBOT_ID`（只放 `.env`／Render 後台）。程式在 `aiclient/maiagent.py`。
+  - 角色與教學規則設定在 MaiAgent 平台上，網站只送「本題題目＋學生卡在哪＋學生的問題」。
+  - 平台回傳的 `conversationId` 存在該題的對話紀錄，追問時帶回去，平台就記得前文。
+  - **出同類題、評估學生說明仍用 Claude**：這一步需要固定格式的 JSON（含不給學生看的正確答案），
+    MaiAgent 助理是對話用、回覆受平台角色設定影響，尚未驗證能穩定只輸出合格 JSON；答案錯了會誤判學生。
+    所以有 `ANTHROPIC_API_KEY` 時這一步交給 Claude；沒有才改用 MaiAgent，且輸出一定先驗證，不合格就報錯。
+  - **重點卡仍用 Claude**（`CARD_MODEL`）。
+  - 待確認（尚未用真實金鑰驗證）：回覆文字的欄位名稱（程式容錯嘗試 content／text／answer 等，找不到就報錯）、
+    附件格式（目前題目照片不送給 MaiAgent，只送文字）。
+  - 展示結束後把 `AI_MODE` 改回 `claude` 即可，Claude 的程式沒有動。
+- `real`：舊的 MaiAgent 介接（全部功能都送 MaiAgent），保留相容。
 - 金鑰只在後端使用，不要貼進聊天、網頁或 git。
 
 ## 七、MaiAgent WebChat（展示入口頁）

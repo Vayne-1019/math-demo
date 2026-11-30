@@ -29,8 +29,12 @@ services:
         value: "true"
       - key: DATABASE_URL            # Neon 的連線字串，要帶 ?sslmode=require
         sync: false
-      - key: AI_MODE
-        value: claude
+      - key: AI_MODE                 # 面試展示期間：maiagent（學生對話走 MaiAgent）；展示完改回 claude
+        value: maiagent
+      - key: MAIAGENT_API_KEY        # 只在 Render 後台填，不要寫進程式碼、不要貼進任何對話
+        sync: false
+      - key: MAIAGENT_CHATBOT_ID     # MaiAgent AI 助理 ID：依專案規則只放 Render 後台，不 commit
+        sync: false
       - key: ANTHROPIC_API_KEY       # 只在 Render 後台填，不要寫進程式碼
         sync: false
       - key: CLAUDE_MODEL
