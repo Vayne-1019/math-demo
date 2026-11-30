@@ -1,14 +1,16 @@
 {% extends "core/base.html" %}
 {% block content %}
 <style>
-.hero{padding:24px 0 8px}
-.hero h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:0 0 .3em;letter-spacing:.1em}
-.hero .eq{font-size:clamp(1.4rem,4vw,2rem);margin:0 0 16px}
+.hero{text-align:center;padding:56px 0 40px}
+.hero h1{font-size:clamp(2.6rem,8vw,4rem);margin:0;color:var(--accent);letter-spacing:.15em}
+.hero .eq{font-family:var(--kai);font-size:clamp(1.6rem,5vw,2.4rem);color:var(--strong);margin:12px auto}
 .hero .eq s{color:var(--mark);text-decoration-thickness:2px}
-.hero .eq ins{text-decoration:none;color:var(--mark);border:2px solid var(--mark);border-radius:4px;padding:0 10px;margin-left:6px;display:inline-block;transform:rotate(-6deg)}
-.entry{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
-.accounts td:nth-child(2),.accounts td:nth-child(3){font-family:var(--sans);font-size:.9rem}
-.webchat{border:1.5px dashed var(--border);border-radius:var(--r);padding:20px;color:var(--muted)}
+.hero .eq ins{text-decoration:none;color:var(--ok);margin-left:8px}
+.hero p{margin:0 auto}
+.entry{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0 0}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin:20px 0}
+.panel h2{margin-top:0}
+.webchat{color:var(--muted);margin:0}
 </style>
 <section class="hero">
   <h1>錯題本</h1>
@@ -20,6 +22,7 @@
   </div>
 </section>
 
+<section class="panel">
 <h2>測試帳號 <span class="badge">展示資料</span></h2>
 <table class="accounts">
   <tr><th>角色</th><th>帳號</th><th>密碼</th></tr>
@@ -29,11 +32,14 @@
   <tr><td>教師 李老師（展示）</td><td>teacher-1</td><td>demo-t-2026</td></tr>
   <tr><td>管理者（展示）</td><td>admin-1</td><td>demo-admin-2026</td></tr>
 </table>
+</section>
 
+<section class="panel">
 <h2>MaiAgent WebChat</h2>
 {% if webchat_url %}
 <iframe src="{{ webchat_url }}" title="MaiAgent WebChat" style="width:100%;height:560px;border:1px solid var(--border);border-radius:6px" allow="clipboard-write"></iframe>
 {% else %}
 <p class="webchat">WebChat 尚未開放：驗收通過後才會在這裡嵌入 MaiAgent 助理。</p>
 {% endif %}
+</section>
 {% endblock %}

@@ -12,12 +12,11 @@
     var top = $("top");
     top.className = "card" + (P.selfUnderstood ? " understood" : "");
     $("problem").innerHTML =
-      '<div class="row between"><h1 style="margin:0">題目</h1>' +
-      '<button type="button" id="b-und">' + (P.selfUnderstood ? "取消標記" : "我已理解這個觀念") + "</button></div>" +
-      "<p>" + B2.esc(P.questionText) + "</p>" +
-      '<div class="muted">' + B2.esc(P.unitTitle || "未分類單元") + " · " + B2.esc(B2.statusLabel[P.status] || P.status) +
-      (P.selfUnderstood ? ' <span class="badge">已理解・曾錯過</span>' : "") + "</div>" +
-      "<div>" + P.tagIds.map(function (t) { return '<span class="badge">' + B2.esc(B2.tagLabel(t)) + "</span>"; }).join(" ") + "</div>";
+      '<div class="muted">' + B2.esc(P.unitTitle || "未分類單元") + "　" + B2.esc(B2.statusLabel[P.status] || P.status) +
+      (P.selfUnderstood ? ' <span class="badge">已理解・曾錯過</span>' : "") + " " +
+      P.tagIds.map(function (t) { return '<span class="badge">' + B2.esc(B2.tagLabel(t)) + "</span>"; }).join(" ") + "</div>" +
+      '<p class="q">' + B2.esc(P.questionText) + "</p>" +
+      '<div class="row"><button type="button" id="b-und">' + (P.selfUnderstood ? "取消標記" : "我已理解這個觀念") + "</button></div>";
     $("attempts").textContent = P.lastResult
       ? "最近一次檢核結果：" + B2.resultLabel[P.lastResult] + "（歷次明細待後端詳情 API，待確認）"
       : "還沒有檢核紀錄。";
@@ -129,7 +128,7 @@
   function showResult(r) {
     var h = "";
     if (r.result === "PASSED") h = '<p><span class="stamp">通過</span></p>';
-    else if (r.result === "FAILED") h = '<p><span class="stamp">再練習</span></p>';
+    else if (r.result === "FAILED") h = '<p><span class="stamp fail">再練習</span></p>';
     else if (r.result === "PENDING_REVIEW") h = "<p><strong>待覆核</strong>：老師會再幫你看一下。</p>";
     else h = "<p><strong>無法判定</strong></p>";
     if (r.feedback) h += "<p>" + B2.esc(r.feedback) + "</p>";

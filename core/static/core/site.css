@@ -1,93 +1,64 @@
-/* 全站外觀（主幹維護）。深色＝黑板，淺色＝方格作業簿。字體：標楷體，沒有時用微軟正黑體。 */
+/* 全站外觀（主幹維護）：方案 B「夜讀」。深色＝深夜書桌＋檯燈琥珀；淺色＝白天書桌（同一套結構，換亮底）。
+   字體：題目與標題用標楷體，內文用微軟正黑體。 */
 :root{
-  --kai:"DFKai-SB","BiauKai","標楷體","TW-Kai","AR PL UKai TW","Kaiti TC","STKaiti","Microsoft JhengHei","微軟正黑體","PingFang TC",serif;
+  --kai:"DFKai-SB","BiauKai","標楷體","TW-Kai","Kaiti TC","STKaiti","Microsoft JhengHei",serif;
   --sans:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",system-ui,sans-serif;
-  --r:6px;
+  --r:14px;
 }
 :root[data-theme="dark"]{
-  /* 藍染夜色：深靛底、月白字、朱印紅、花磚青與黃 */
-  --bg:#152238;--surface:#1d2d48;--surface2:#253857;--fg:#eef1f5;--muted:#9fb0c8;
-  --accent:#7fb6e8;--mark:#ef6a52;--ok:#7fd1b9;--border:#33496b;
-  --tile1:#2f8f86;--tile2:#e3b53b;--tile3:#ef6a52;--tilebg:#1d2d48;--rule:transparent;
-  --card:var(--surface);
+  --bg:#191c22;--surface:#20242c;--surface2:#272c35;--fg:#e6e1d6;--strong:#fff6e6;--muted:#8f8d87;
+  --accent:#f3b75b;--on-accent:#191c22;--mark:#f08c74;--ok:#9fdcb0;--border:#2f3440;
+  --lamp:rgba(255,190,92,.13);--card:var(--surface);
 }
 :root[data-theme="light"]{
-  /* 聯絡簿：淡綠橫線紙、藍墨水、朱印紅 */
-  --bg:#f1f6f0;--surface:#ffffff;--surface2:#e8f0e7;--fg:#1e3264;--muted:#566a7c;
-  --accent:#1e3264;--mark:#c5321f;--ok:#1f7a55;--border:#c9dbc6;
-  --tile1:#2a8279;--tile2:#d9a520;--tile3:#c5321f;--tilebg:#f7f3e6;--rule:#d6e5d3;
-  --card:var(--surface);
+  --bg:#f6f3ec;--surface:#ffffff;--surface2:#f1ece2;--fg:#2b2a27;--strong:#1c1b19;--muted:#6f6a60;
+  --accent:#b9771a;--on-accent:#ffffff;--mark:#c2412b;--ok:#2d7a4b;--border:#e2dccf;
+  --lamp:rgba(255,190,92,.22);--card:var(--surface);
 }
 *{box-sizing:border-box}
-html{font-size:17px}
+html{font-size:16px}
 body{
-  margin:0;color:var(--fg);font-family:var(--kai);line-height:1.8;background-color:var(--bg);
-  background-image:linear-gradient(transparent calc(1.8rem - 1px),var(--rule) calc(1.8rem - 1px));
-  background-size:100% 1.8rem;
+  margin:0;color:var(--fg);font-family:var(--sans);line-height:1.8;background:var(--bg);
+  background-image:radial-gradient(ellipse 70% 420px at 50% 0,var(--lamp),transparent);background-repeat:no-repeat;
+  min-height:100vh;
 }
-h1,h2,h3{font-family:var(--kai);font-weight:700;line-height:1.3;margin:1.2em 0 .5em}
-h1{font-size:2.1rem;letter-spacing:.06em}
-h2{font-size:1.4rem;letter-spacing:.04em}
-h3{font-size:1.15rem}
-p{max-width:38em}
+h1,h2,h3{line-height:1.35;margin:1.2em 0 .5em;color:var(--strong)}
+h1{font-family:var(--kai);font-weight:400;font-size:2.4rem;letter-spacing:.04em}
+h2{font-size:1.15rem;font-weight:600}
+h3{font-size:1rem}
+p{max-width:40em}
 a{color:var(--accent);text-underline-offset:3px}
 small,.muted{color:var(--muted)}
-hr{border:0;border-top:1px dashed var(--border);margin:2rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:2rem 0}
 
-/* 頁首＋老花磚飾條 */
-.site-header{
-  display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  padding:14px clamp(16px,4vw,40px);background:var(--surface);position:relative;margin-bottom:22px;
-}
-.site-header::after{
-  content:"";position:absolute;left:0;right:0;bottom:-22px;height:22px;
-  background-color:var(--tilebg);
-  background-image:
-    radial-gradient(circle at 50% 50%,var(--tile2) 0 3px,transparent 3.5px),
-    radial-gradient(circle at 50% 0,var(--tile1) 0 7px,transparent 7.5px),
-    radial-gradient(circle at 50% 100%,var(--tile1) 0 7px,transparent 7.5px),
-    radial-gradient(circle at 0 50%,var(--tile3) 0 6px,transparent 6.5px),
-    radial-gradient(circle at 100% 50%,var(--tile3) 0 6px,transparent 6.5px);
-  background-size:22px 22px;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg);
-}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg)}
-.brand b{
-  color:var(--mark);border:2.5px solid var(--mark);border-radius:4px;padding:2px 8px;
-  font-size:1.35rem;letter-spacing:.12em;line-height:1.3;transform:rotate(-3deg);
-}
-.brand span{font-size:.85rem;color:var(--muted)}
+.site-header{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px clamp(16px,4vw,40px)}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--kai);font-weight:400;font-size:1.45rem;color:var(--accent);letter-spacing:.1em}
+.brand span{font-size:.8rem;color:var(--muted)}
 .header-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.header-tools small{font-size:.9rem;color:var(--fg)}
-main{max-width:920px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(16px,4vw,40px) 64px}
+.header-tools small{color:var(--fg)}
+main{max-width:800px;margin:0 auto;padding:clamp(8px,2vw,24px) clamp(16px,4vw,32px) 72px}
 
-/* 標記 */
-.badge{display:inline-block;font-family:var(--sans);font-size:.72rem;font-weight:400;padding:1px 8px;border-radius:999px;
-  border:1px solid var(--border);color:var(--muted);vertical-align:middle;letter-spacing:0;background:var(--surface)}
+.badge{display:inline-block;font-size:.72rem;font-weight:400;padding:1px 9px;border-radius:999px;
+  border:1px solid var(--border);color:var(--muted);vertical-align:middle;font-family:var(--sans)}
 
-/* 按鈕與輸入 */
-button,.btn{
-  font:inherit;font-size:.95rem;background:var(--surface);color:var(--fg);
-  border:1.5px solid var(--fg);border-radius:var(--r);padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-block;
-}
-button:hover,.btn:hover{background:var(--surface2)}
-button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-:root[data-theme="light"] button.primary,:root[data-theme="light"] .btn.primary{color:#fff}
+button,.btn{font:inherit;font-size:.92rem;background:transparent;color:var(--fg);border:1px solid var(--border);
+  border-radius:999px;padding:6px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--muted)}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 button[disabled]{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-input,textarea,select{
-  font:inherit;width:100%;background:var(--surface);color:var(--fg);
-  border:1px solid var(--border);border-bottom:2px solid var(--fg);border-radius:var(--r) var(--r) 0 0;padding:8px 10px;
-}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,textarea,select{font:inherit;width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:12px;padding:9px 12px}
+input[type=checkbox],input[type=radio]{width:auto}
 label{display:block;margin:10px 0 4px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
-th{font-weight:700;border-bottom:2px solid var(--fg)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:400}
 
-/* 紅筆批改章：檢核結果 */
-.stamp{display:inline-block;font-family:var(--kai);font-weight:700;color:var(--mark);border:2.5px solid var(--mark);
-  border-radius:4px;padding:4px 12px;transform:rotate(-6deg);letter-spacing:.2em;font-size:1.25rem;
-  box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3.5px var(--mark)}
+/* 檢核結果：淡綠圓章（未通過用珊瑚色） */
+.stamp{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;
+  border:2px solid var(--ok);color:var(--ok);font-family:var(--kai);font-size:1.2rem;flex:none}
+.stamp.fail{border-color:var(--mark);color:var(--mark)}
 
-@media (max-width:520px){html{font-size:16px}h1{font-size:1.7rem}.brand span{display:none}}
+@media (max-width:520px){h1{font-size:1.9rem}.brand span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-input[type=checkbox],input[type=radio]{width:auto;border:1px solid var(--border)}
