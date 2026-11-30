@@ -1,9 +1,13 @@
 """get_ai_client()：依 AI_MODE 選版本，並（預設）包一層寫 UsageLog。"""
 import time
+from datetime import datetime
+from datetime import time as dtime
 from typing import Optional
 
 from django.conf import settings
+from django.utils import timezone
 
+from core.auth_api import ApiException
 from core.models import UsageLog
 from core.schemas.ai import AiReply, AiUnavailableError
 
@@ -37,6 +41,29 @@ def _build_client():
     return MockAiClient()
 
 
+NO_KEY_MESSAGE = "網站還沒設定 AI 金鑰，AI 目前無法使用（請管理者在主機設定 ANTHROPIC_API_KEY）。"
+
+
+def unavailable_message(e: AiUnavailableError, default: str) -> str:
+    """給學生看的錯誤訊息：缺金鑰要講清楚（不能默默退回模擬），其他情況用一般說法。"""
+    return NO_KEY_MESSAGE if e.code == "NO_API_KEY" else default
+
+
+USER_LIMIT_MESSAGE = "目前為測試期間，您已達到回覆上限，明天再來試試吧。"
+
+
+def user_calls_today(user_id: str) -> int:
+    """這個帳號今天（台北時間）已成功取得的 AI 回覆數（提示、聊天、出題、評估都算）。"""
+    now = timezone.localtime()
+    start = datetime.combine(now.date(), dtime.min, tzinfo=now.tzinfo)
+    return UsageLog.objects.filter(user_id=user_id, ok=True, created_at__gte=start).count()
+
+
+def user_limit_reached(user_id: str) -> bool:
+    limit = settings.AI_USER_DAILY_LIMIT
+    return bool(limit and limit > 0 and user_calls_today(user_id) >= limit)
+
+
 class LoggedAiClient:
     """每次呼叫（含失敗）寫一筆 UsageLog。缺設定時，呼叫時記錄失敗後丟出。"""
 
@@ -53,6 +80,12 @@ class LoggedAiClient:
         return getattr(self._inner, "mode", "mock" if settings.AI_MODE == "mock" else "real")
 
     def _run(self, purpose: str, user_id: str, fn):
+        # 每帳號每日上限：超過就不呼叫 API。評估學生說明時改丟 AiUnavailableError，
+        # 讓作答照常保存並依 D4 記「待覆核」，不會因為上限而遺失學生的答案。
+        if user_limit_reached(user_id):
+            if purpose == "evaluate_reasoning":
+                raise AiUnavailableError("USER_DAILY_LIMIT", USER_LIMIT_MESSAGE)
+            raise ApiException("RATE_LIMITED", USER_LIMIT_MESSAGE)
         t0 = time.monotonic()
         try:
             if self._init_error:

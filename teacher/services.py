@@ -7,6 +7,7 @@ from datetime import timedelta
 from io import BytesIO
 
 from django.db import transaction
+from django.db.models import JSONField, Value
 from django.utils import timezone
 
 from core.auth_api import ApiException
@@ -24,6 +25,7 @@ from core.models import (
 )
 from core.schemas.api import ClassSummary, ReviewReq
 from core.tags import ERROR_TAG_IDS, ERROR_TAGS
+from student.uploads import attachment_out
 
 TAG_LABELS = {t["id"]: t["label"] for t in ERROR_TAGS}
 VIDEO_MIN_PROBLEMS = 2  # D9：同單元錯題 ≥2 或檢核未通過時推薦
@@ -108,7 +110,7 @@ def class_summary(class_id: str) -> dict:
 def pending_reviews(student_ids: list[str]) -> dict:
     attempts = (
         CheckAttempt.objects.filter(problem__student_id__in=student_ids, result=CheckResult.PENDING_REVIEW)
-        .select_related("problem")
+        .select_related("problem", "check_question")
         .order_by("created_at")
     )
     problems = Problem.objects.filter(
@@ -122,6 +124,8 @@ def pending_reviews(student_ids: list[str]) -> dict:
             "unitId": p.unit_id,
             "tagIds": list(p.tag_ids or []),
             "reason": "單元待確認" if p.unit_id is None else "錯因待判定",
+            "description": p.description,
+            "attachments": [attachment_out(f) for f in p.files.order_by("created_at")],
         }
         for p in problems
         if p.unit_id is None or not p.tag_ids
@@ -133,6 +137,7 @@ def pending_reviews(student_ids: list[str]) -> dict:
                 "problemId": a.problem_id,
                 "studentId": a.problem.student_id,
                 "questionText": a.problem.question_text,
+                "checkQuestionText": a.check_question.question_text,
                 "studentAnswer": a.student_answer,
                 "studentReasoning": a.student_reasoning,
                 "answerCorrect": a.answer_correct,
@@ -209,9 +214,16 @@ def apply_review(teacher_id: str, req: ReviewReq, can_access_student) -> dict:
         problem.review_status = ReviewStatus.REVIEWED
         problem.save()
         log = ReviewLog.objects.create(
-            teacher_id=teacher_id, problem=problem, field=req.field, before=before, after=after, note=req.note,
+            teacher_id=teacher_id, problem=problem, field=req.field, before=_json(before), after=_json(after),
+            note=req.note,
         )
+        log.refresh_from_db(fields=["before", "after"])
     return {"reviewLogId": log.id, "field": log.field, "before": log.before, "after": log.after}
+
+
+def _json(v):
+    """ReviewLog.before/after 不可為 SQL NULL；「原本沒有單元」要存成 JSON 的 null。"""
+    return Value(None, JSONField()) if v is None else v
 
 
 # ---------- 家長摘要 PDF ----------

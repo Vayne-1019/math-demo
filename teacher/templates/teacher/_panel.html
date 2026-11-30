@@ -3,12 +3,13 @@
 .tcard b{font-family:var(--kai);font-weight:400;font-size:2.2rem;display:block;line-height:1.1;color:var(--accent)}
 .bar{background:var(--accent);height:8px;border-radius:999px}
 .rv{border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;margin:10px 0;background:var(--surface)}
-.rv select{width:auto}
+.rv select{width:auto;max-width:100%}
+.rv-files{display:flex;gap:8px;flex-wrap:wrap}.rv-files img{height:110px;border-radius:8px;border:1px solid var(--border)}
 </style>
 <section>
   <h2>班級摘要 <span class="badge">展示資料</span></h2>
   <div class="tcard"><b>{{ summary.problemCount }}</b>錯題數</div>
-  <div class="tcard"><b>{{ summary.pendingReviewCount }}</b>待覆核數</div>
+  <div class="tcard"><b>{{ pending_total }}</b>待覆核數</div>
   <div class="tcard">本週前三大錯誤觀念
     <ol>{% for t in top_week %}<li>{{ t.label }}（{{ t.count }}）</li>{% empty %}<li>本週沒有錯題</li>{% endfor %}</ol>
   </div>
@@ -46,6 +47,7 @@
     <input type="hidden" name="target" value="attempt"><input type="hidden" name="id" value="{{ a.attemptId }}">
     <input type="hidden" name="field" value="result">
     <p><b>{{ a.studentName }}</b>：{{ a.questionText }}（{{ a.assistLabel }}）</p>
+    <p>同類題：{{ a.checkQuestionText }}</p>
     <p>學生答案：{{ a.studentAnswer }}　學生說明：{{ a.studentReasoning }}</p>
     <p>AI 回饋：{{ a.aiFeedback|default:"（無）" }}</p>
     <label><input type="radio" name="value" value="PASSED" required> 改為通過</label>
@@ -61,9 +63,11 @@
     <input type="hidden" name="target" value="problem"><input type="hidden" name="id" value="{{ p.problemId }}">
     <input type="hidden" name="field" value="unitId">
     <p><b>{{ p.studentName }}</b>：{{ p.questionText }}（{{ p.reason }}）</p>
+    {% if p.attachments %}<p class="rv-files">{% for f in p.attachments %}<a href="{{ f.url }}" target="_blank" rel="noopener">{% if "image/" in f.mimeType %}<img src="{{ f.url }}" alt="{{ f.filename }}">{% else %}📄 {{ f.filename }}{% endif %}</a>{% endfor %}</p>{% endif %}
+    {% if p.description %}<p>學生說卡在：{{ p.description }}</p>{% endif %}
     <select name="value" required>
       <option value="">選擇單元…</option>
-      {% for u in units %}<option value="{{ u.id }}">{{ u.title }}</option>{% endfor %}
+      {% for label, us in unit_groups %}<optgroup label="{{ label }}">{% for u in us %}<option value="{{ u.id }}">{{ label }} {{ u.section }} {{ u.title }}</option>{% endfor %}</optgroup>{% endfor %}
     </select>
     <button type="submit">更新單元</button>
   </form>

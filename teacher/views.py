@@ -1,14 +1,13 @@
 """B3 教師端頁面（templates + HTMX）。資料權限與 API 相同，一律走 core.auth。"""
 import functools
 
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 from pydantic import ValidationError
 
 from core.api_error import json_error, to_code_message
 from core.auth import auth
 from core.auth_api import ApiException
-from core.models import Unit
 from core.schemas.api import ReviewReq
 from core.tags import ERROR_TAGS
 
@@ -29,6 +28,17 @@ def _guard(fn):
             return json_error(code, msg)
 
     return wrapper
+
+
+def _unit_groups():
+    """單元選單依年級分組：一上 → 「1-2 正負數的加減」（同名單元如「應用問題」才分得出來）。"""
+    from student.views import GRADES, _units
+
+    labels = dict(GRADES)
+    groups: dict = {}
+    for u in _units():
+        groups.setdefault(labels.get(u["grade"], "其他"), []).append(u)
+    return list(groups.items())
 
 
 def _panel_context(class_id):
@@ -68,14 +78,18 @@ def _panel_context(class_id):
             {"name": names.get(r["studentId"], r["studentId"]), "markedAt": r["markedAt"][:10]}
             for r in summary["selfMarkedWithoutPass"]
         ],
-        "units": list(Unit.objects.order_by("id")),
+        "unit_groups": _unit_groups(),
+        "pending_total": len(pending["attempts"]) + len(pending["problems"]),
         "tags": ERROR_TAGS,
     }
 
 
-@_guard
 def teacher_home(request):
-    user = auth.require_role(request, ROLES)
+    # 整頁：未登入或不是老師 → 導回登入頁（不要顯示 JSON 錯誤）
+    try:
+        user = auth.require_role(request, ROLES)
+    except ApiException:
+        return redirect("/login")
     return render(request, "teacher/home.html", {"classes": services.list_classes(user.id, user.role == "ADMIN")})
 
 

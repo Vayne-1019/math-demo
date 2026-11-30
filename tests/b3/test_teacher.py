@@ -150,3 +150,20 @@ def test_pages(seeded_db, client):
     assert r.status_code == 200 and "展示資料".encode() in r.content
     assert "錯誤率".encode() not in r.content and "成績提升".encode() not in r.content
     assert client.get("/teacher/classes/class-7b/panel", **T).status_code == 403
+
+
+def test_teacher_home_redirects_to_login_when_not_teacher(seeded_db, client):
+    assert client.get("/teacher").url == "/login"
+    assert client.get("/teacher", **_cookie("student-a")).url == "/login"
+
+
+def test_review_unit_of_problem_without_unit(seeded_db, client):
+    """學生自己新增的題目一開始沒有單元；老師指定單元不能出錯（曾因 before=NULL 500）。"""
+    sa = User.objects.get(login_id="student-a")
+    p = Problem.objects.create(student=sa, question_text="（題目在附件中）", tag_version="v0.1-draft")
+    r = client.post("/api/teacher/reviews", data={"target": "problem", "id": p.id, "field": "unitId",
+                                                  "value": "7A-1-2"}, content_type="application/json", **T)
+    assert r.status_code == 200, r.content
+    assert r.json()["before"] is None and r.json()["after"] == "7A-1-2"
+    p.refresh_from_db()
+    assert p.unit_id == "7A-1-2"

@@ -89,8 +89,12 @@ def check_question(request, problem_id):
     try:
         gen, reply = services.get_ai().generate_check_question(
             student_id=user.id, problem_text=p.question_text, unit_id=p.unit_id)
-    except AiUnavailableError:
-        raise ApiException("AI_UNAVAILABLE", "AI 暫時無法出題，請稍後再試")
+    except AiUnavailableError as e:
+        from aiclient.client import unavailable_message
+
+        raise ApiException("AI_UNAVAILABLE", unavailable_message(e, "AI 暫時無法出題，請稍後再試")) from None
+    except ApiException:
+        raise  # 例如每日上限：原訊息直接給學生看
     except Exception:  # noqa: BLE001
         raise ApiException("AI_UNAVAILABLE", "AI 暫時無法出題，請稍後再試")
     unit_id = gen.unitId if gen.unitId and Unit.objects.filter(id=gen.unitId).exists() else p.unit_id

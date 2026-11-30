@@ -19,7 +19,7 @@ from core.schemas.ai import AiUnavailableError
 from core.schemas.api import ChatReq, ChatRes, CitationOut
 
 from . import prompts
-from .client import config_problem, get_ai_client
+from .client import config_problem, get_ai_client, unavailable_message
 
 
 def render_safe_html(text: str) -> str:
@@ -83,8 +83,8 @@ def problem_chat(request, problem_id):
             message=prompts.chat_message(req.action, req.message, req.stuckStep),
             context=context, action=req.action,
             attachments=None if conv else _problem_files(problem))
-    except AiUnavailableError:
-        raise ApiException("AI_UNAVAILABLE", "AI 暫時無法使用，請稍後重試") from None
+    except AiUnavailableError as e:
+        raise ApiException("AI_UNAVAILABLE", unavailable_message(e, "AI 暫時無法使用，請稍後重試")) from None
 
     if conv is None:
         conv = AiConversation.objects.create(student_id=user.id, problem_id=problem.id, mode=reply.mode)

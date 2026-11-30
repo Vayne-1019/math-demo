@@ -122,6 +122,8 @@ ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
 CLAUDE_MODEL = env("CLAUDE_MODEL", default="claude-sonnet-5-5")  # 可改 claude-opus-5-5、claude-haiku-5-5
 CLAUDE_EFFORT = env("CLAUDE_EFFORT", default="low")  # 聊天：low | medium | high，越高越貴越慢
 CLAUDE_EFFORT_CHECK = env("CLAUDE_EFFORT_CHECK", default="medium")  # 出同類題、評估說明
+# 面試展示／測試期間：每個帳號每天（台北時間）最多幾則 AI 回覆；0 或不設＝不限制
+AI_USER_DAILY_LIMIT = env.int("AI_USER_DAILY_LIMIT", default=0)
 AI_DAILY_CALL_LIMIT = env.int("AI_DAILY_CALL_LIMIT", default=300)
 WEBCHAT_EMBED_URL = env("WEBCHAT_EMBED_URL", default="")
 

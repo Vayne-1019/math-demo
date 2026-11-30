@@ -6,9 +6,9 @@ from django.test import Client
 @pytest.fixture
 def seeded_db(db):
     """載入 fixtures/seed-data.json 的展示資料。"""
-    from core.seed import load_seed
+    from core.seed import TEST_SEED_PATH, load_seed
 
-    return load_seed()
+    return load_seed(TEST_SEED_PATH)
 
 
 @pytest.fixture

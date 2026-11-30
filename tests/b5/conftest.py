@@ -56,7 +56,7 @@ def cq(seeded_db):
 
 @pytest.fixture
 def cq_t(transactional_db):
-    from core.seed import load_seed
+    from core.seed import TEST_SEED_PATH, load_seed
 
-    load_seed()
+    load_seed(TEST_SEED_PATH)
     return _make_cq()

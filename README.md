@@ -105,6 +105,11 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml exec web python m
 - `CLAUDE_MODEL`、`CLAUDE_EFFORT`、`CLAUDE_EFFORT_CHECK`：見「六、模擬模式／真實模式」。
 - `AI_DAILY_CALL_LIMIT`：每個人每天最多問 AI 幾次（預設 60），避免費用失控。
 - 想先不花錢測試：把 `AI_MODE` 改成 `mock`。
+- **面試展示期間**（`render.yaml` 目前的設定）：
+  - `SEED_DEMO=true`：每次部署自動建立展示帳號（student-a、teacher-1 等；已存在就略過，不會改掉密碼）。
+  - `SHOW_DEMO_ACCOUNTS=true`：首頁公開測試帳號表。
+  - `AI_USER_DAILY_LIMIT=10`：每個帳號每天（台北時間）最多 10 則 AI 回覆（提示、聊天、出題、評估都算）；`0` 或刪掉＝不限制。
+  - 面試結束、要開給真的學生前：把這三個改成 `false`／`false`／`0`（或你要的上限），並用 `create_account` 建正式帳號。
 
 ### 步驟 4：建立第一個老師與學生帳號
 Render 免費版沒有遠端命令列，所以**從你自己的電腦**連到 Neon 建帳號：
