@@ -50,10 +50,15 @@ class ClaudeAiClient:
         }
         t0 = time.monotonic()
         try:
+            resp = None
             if self.model in FALLBACK_MODELS:
-                resp = self.client.beta.messages.create(
-                    betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)
-            else:
+                try:
+                    resp = self.client.beta.messages.create(
+                        betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)
+                except anthropic.BadRequestError as e:
+                    # 帳號未開放 fallback beta 等情況：記錄後改用一般呼叫
+                    logger.warning("fallback beta 被拒，改用一般呼叫：%s", str(e.message)[:300])
+            if resp is None:
                 resp = self.client.messages.create(**kwargs)
         except anthropic.APITimeoutError:
             raise AiUnavailableError("TIMEOUT", "AI 回應逾時") from None
