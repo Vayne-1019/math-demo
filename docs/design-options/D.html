@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D 聯絡簿 v2</title><style>*{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer}textarea{font:inherit;width:100%;min-height:70px}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.top nav{display:flex;gap:4px;flex:1}.top nav a{padding:6px 12px;cursor:pointer}
+main{max-width:760px;margin:0 auto}.row,.chips{display:flex;gap:8px;flex-wrap:wrap}.msg{max-width:85%}.msg.me{margin-left:auto;width:fit-content}
+.answer{display:flex;gap:12px}.answer span{min-width:3em}.result{display:flex;gap:18px;align-items:center}.result p{margin:0}
+
+body{background:#eef1ec;color:#22313f;font-family:"Microsoft JhengHei",sans-serif;line-height:1.8}
+.top{padding:12px 32px;background:#22313f;color:#fff}.brand{font-family:"DFKai-SB","BiauKai","標楷體","Microsoft JhengHei",serif;font-size:22px;color:#fff;letter-spacing:.15em}
+.top nav a{color:#b8c4cf}.top nav a.on{color:#fff;border-bottom:2px solid #c9362b}
+.who button{color:#fff;border-color:#55677a;background:transparent}
+button{background:#fff;border:1px solid #b9c4bd;border-radius:6px;padding:6px 14px;color:#22313f}
+main{padding:28px 24px}section{background:#fff;border-radius:10px;padding:22px 26px;margin:0 0 18px;box-shadow:0 1px 0 #d6ddd5}
+.problem{background-color:#fffdf6;background-image:linear-gradient(#e1ecdf 1px,transparent 1px);background-size:100% 34px;border:1px solid #d9e4d6}
+.meta{font-size:14px;color:#5d6d7a}.tag{border:1px solid #c9362b;color:#c9362b;border-radius:4px;padding:0 6px;font-size:13px}
+.q{font-family:"DFKai-SB","BiauKai","標楷體","Microsoft JhengHei",serif;font-size:42px;font-weight:400;margin:4px 0}.wrong s{color:#c9362b}
+h2{font-size:19px;margin-top:0}.pill{font-size:12px;color:#5d6d7a;border:1px solid #b9c4bd;border-radius:4px;padding:1px 6px;font-weight:400}
+.chips .on{background:#22313f;color:#fff;border-color:#22313f}.msg{margin:12px 0;padding:10px 14px;border-radius:8px;background:#f1f4f0}
+.msg.me{background:#e4ebf2}mark{background:#fff2b3}
+textarea{border:1px solid #b9c4bd;border-radius:6px;padding:10px;margin:8px 0}button.primary{background:#22313f;color:#fff;border-color:#22313f}
+.q2{font-family:"DFKai-SB","BiauKai","標楷體","Microsoft JhengHei",serif;font-size:28px;margin:0 0 8px}.answer span{color:#5d6d7a}
+.result{margin-top:16px}.stamp{color:#c9362b;border:3px double #c9362b;padding:4px 10px;font-family:"DFKai-SB","BiauKai","標楷體","Microsoft JhengHei",serif;font-size:24px;font-weight:700;transform:rotate(-8deg);flex:none;letter-spacing:.2em}
+small{color:#5d6d7a}
+</style><body>
+<header class="top"><a class="brand">錯題本</a><nav><a class="on">錯題本</a><a>新增錯題</a><a>錯誤觀念歷史</a></nav><span class="who">王小明 <button>登出</button></span></header>
+<main>
+<section class="problem">
+  <div class="meta">整數的加減　<span class="tag">正負號規則錯誤</span></div>
+  <h1 class="q">計算 −3 ＋ 5</h1>
+  <p class="wrong">你當時寫：<s>−8</s></p>
+</section>
+<section class="ai">
+  <h2>問問 AI 小幫手 <span class="pill">模擬模式</span></h2>
+  <div class="chips"><button>看不懂題目</button><button class="on">符號判斷</button><button>數線方向</button><button>計算</button></div>
+  <div class="msg me">請給我提示</div>
+  <div class="msg bot">先想想：<mark>−3 和 5 的符號一樣嗎？</mark>符號不同時，結果的符號要看誰的絕對值比較大。</div>
+  <textarea placeholder="想問什麼？"></textarea>
+  <div class="row"><button class="primary">給我提示</button><button>看詳解</button><button>追問</button></div>
+</section>
+<section class="check">
+  <h2>同類題檢核</h2>
+  <p class="q2">計算 −4 ＋ 7</p>
+  <div class="answer"><span>答案</span><b>3</b></div>
+  <div class="answer"><span>說明</span><b>異號相加，用大的絕對值減小的，取 7 的符號</b></div>
+  <div class="result"><span class="stamp">通過</span><p>很好！異號相加時，結果符號跟著絕對值大的數。<br><small>已保存・提示後完成</small></p></div>
+</section>
+</main>
+</body></html>

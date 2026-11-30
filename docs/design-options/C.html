@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C 螢光筆筆記</title><style>*{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer}textarea{font:inherit;width:100%;min-height:70px}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.top nav{display:flex;gap:4px;flex:1}.top nav a{padding:6px 12px;cursor:pointer}
+main{max-width:760px;margin:0 auto}.row,.chips{display:flex;gap:8px;flex-wrap:wrap}.msg{max-width:85%}.msg.me{margin-left:auto;width:fit-content}
+.answer{display:flex;gap:12px}.answer span{min-width:3em}.result{display:flex;gap:18px;align-items:center}.result p{margin:0}
+
+body{background:#fbfbf8;color:#22252b;font-family:"DFKai-SB","BiauKai","標楷體","Microsoft JhengHei",serif;line-height:1.9;font-size:17px}
+.top{padding:14px 32px;border-bottom:2px solid #22252b}.brand{font-size:24px;font-weight:700;background:linear-gradient(transparent 55%,#ffe45c 55%)}
+.top nav a{color:#666}.top nav a.on{color:#22252b;background:linear-gradient(transparent 60%,#bfe9ff 60%)}
+button{background:#fff;border:1.5px solid #22252b;border-radius:4px;padding:5px 14px;color:#22252b}
+main{padding:28px 24px}section{margin:0 0 36px}
+.meta{font-size:15px;color:#666}.tag{color:#d0312d;border-bottom:2px solid #d0312d}
+.q{font-size:46px;margin:6px 0;font-weight:700}.wrong{font-size:18px}.wrong s{color:#d0312d;text-decoration-thickness:3px}
+h2{font-size:24px;display:inline-block;background:linear-gradient(transparent 60%,#ffe45c 60%);margin:0 0 12px}
+.pill{font-size:13px;font-family:"Microsoft JhengHei";border:1px dashed #999;padding:1px 8px;color:#666;vertical-align:middle;background:#fff}
+.chips button{font-size:15px;border-radius:999px;border-width:1px}.chips .on{background:#bfe9ff}
+.msg{margin:12px 0;padding:6px 0 6px 16px;border-left:3px solid #ccc}.msg.me{border:0;text-align:right;color:#666;padding:0}
+mark{background:linear-gradient(transparent 50%,#ffe45c 50%);color:inherit}
+textarea{border:0;border-bottom:1.5px solid #22252b;background:transparent;padding:6px 0;margin:8px 0}
+button.primary{background:#22252b;color:#fff}
+.q2{font-size:30px;margin:0 0 8px}.answer span{color:#666}
+.result{margin-top:16px}.stamp{color:#d0312d;border:3px solid #d0312d;border-radius:50%;padding:8px 14px;font-size:24px;font-weight:700;transform:rotate(-10deg);flex:none}
+small{font-family:"Microsoft JhengHei";color:#666}
+</style><body>
+<header class="top"><a class="brand">錯題本</a><nav><a class="on">錯題本</a><a>新增錯題</a><a>錯誤觀念歷史</a></nav><span class="who">王小明 <button>登出</button></span></header>
+<main>
+<section class="problem">
+  <div class="meta">整數的加減　<span class="tag">正負號規則錯誤</span></div>
+  <h1 class="q">計算 −3 ＋ 5</h1>
+  <p class="wrong">你當時寫：<s>−8</s></p>
+</section>
+<section class="ai">
+  <h2>問問 AI 小幫手 <span class="pill">模擬模式</span></h2>
+  <div class="chips"><button>看不懂題目</button><button class="on">符號判斷</button><button>數線方向</button><button>計算</button></div>
+  <div class="msg me">請給我提示</div>
+  <div class="msg bot">先想想：<mark>−3 和 5 的符號一樣嗎？</mark>符號不同時，結果的符號要看誰的絕對值比較大。</div>
+  <textarea placeholder="想問什麼？"></textarea>
+  <div class="row"><button class="primary">給我提示</button><button>看詳解</button><button>追問</button></div>
+</section>
+<section class="check">
+  <h2>同類題檢核</h2>
+  <p class="q2">計算 −4 ＋ 7</p>
+  <div class="answer"><span>答案</span><b>3</b></div>
+  <div class="answer"><span>說明</span><b>異號相加，用大的絕對值減小的，取 7 的符號</b></div>
+  <div class="result"><span class="stamp">通過</span><p>很好！異號相加時，結果符號跟著絕對值大的數。<br><small>已保存・提示後完成</small></p></div>
+</section>
+</main>
+</body></html>
