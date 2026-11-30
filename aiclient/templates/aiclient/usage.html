@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block title %}AI 用量{% endblock %}
+{% block content %}
+<h1>AI 用量</h1>
+<table>
+  <thead><tr><th>日期</th><th>用途</th><th>模式</th><th>結果</th><th>次數</th><th>輸入 tokens</th><th>輸出 tokens</th><th>點數</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.date }}</td><td>{{ r.purpose }}</td><td>{% if r.mode == "mock" %}模擬{% else %}真實{% endif %}</td>
+      <td>{% if r.ok %}成功{% else %}失敗{% endif %}</td><td>{{ r.count }}</td>
+      <td>{% if r.inputTokens is None %}未取得{% else %}{{ r.inputTokens }}{% endif %}</td>
+      <td>{% if r.outputTokens is None %}未取得{% else %}{{ r.outputTokens }}{% endif %}</td>
+      <td>{% if r.credits is None %}未取得{% else %}{{ r.credits }}{% endif %}</td>
+    </tr>
+  {% empty %}<tr><td colspan="8">沒有資料</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
