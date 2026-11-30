@@ -169,8 +169,8 @@ def _seed_activity(data: dict, users: dict, refresh: bool) -> None:
                 span = 11 * 60 if weekend else 6 * 60
                 minute = start + (k * 97 + i * 41) % span
                 when = datetime.combine(day, time(minute // 60, minute % 60), tzinfo=tz)
-                if when > now:  # 今天還沒到的時段：改成剛剛
-                    when = now - timedelta(minutes=7 * (i + 1))
+                if when > now:  # 今天還沒到的時段：往前錯開成不同時間（每位學生、每筆都不一樣），不擠在同一刻
+                    when = now - timedelta(minutes=1 + (k * 37 + i * 23 + ord(login[-1]) * 53 + 30 * i) % max(now.hour * 60 + now.minute - 2, 1))
                 avail = [p for p in probs if p.created_at <= when] or probs[:1]
                 prob = avail[(k * 3) % len(avail)]
                 stuck = None if action == "SOLUTION" else prof["stuck"][k % len(prof["stuck"])]
