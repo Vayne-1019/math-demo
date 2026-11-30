@@ -34,37 +34,32 @@ class MeView(APIView):
         return Response(services.auth.require_user(request).model_dump())
 
 
-ENTRY = {"student": ("STUDENT", "學生登入"), "teacher": ("TEACHER", "老師登入")}
+ENTRY = {"student": "STUDENT", "teacher": "TEACHER"}
 
 
 def _entry(request):
-    """入口：/login?as=student｜teacher。沒指定就是一般登入（管理者只能從這裡用帳密登入）。"""
+    """/login?as=student｜teacher（舊網址、下方按鈕）：只決定下方先展開哪一組展示帳號，不影響登入結果。"""
     as_ = request.GET.get("as") or request.POST.get("as") or ""
     return as_ if as_ in ENTRY else ""
 
 
-def _demo_users(entry: str):
-    """快速切換只列該入口的展示帳號；管理者不放在快速切換。"""
+def _demo_groups():
+    """下方「我是學生／我是老師」的展示帳號；管理者不放在快速切換（只能帳密登入）。"""
     from core.models import User
 
-    if not entry:
-        return []
-    return list(User.objects.filter(is_demo=True, role=ENTRY[entry][0]).order_by("login_id"))
+    users = list(User.objects.filter(is_demo=True, role__in=ENTRY.values()).order_by("login_id"))
+    return [{"key": k, "label": "我是學生" if k == "student" else "我是老師",
+             "users": [u for u in users if u.role == role]} for k, role in ENTRY.items()]
 
 
 def _render_login(request, error="", status=200):
-    entry = _entry(request)
-    ctx = {"error": error, "demo_users": _demo_users(entry), "entry": entry,
-           "heading": ENTRY[entry][1] if entry else "登入"}
+    ctx = {"error": error, "entry": _entry(request), "groups": _demo_groups(), "heading": "登入"}
     return render(request, "accounts/login.html", ctx, status=status)
 
 
-def _home_for(user, entry: str) -> str:
-    """走錯入口（例如學生帳號從老師入口登入）仍讓他登入，帶到自己的首頁並提示。"""
-    home = ROLE_HOME.get(user.role, "/")
-    if entry and ENTRY[entry][0] != user.role:
-        home += ("&" if "?" in home else "?") + "wrong_entry=1"
-    return home
+def _home_for(user) -> str:
+    """統一登入口：依帳號角色帶到各自首頁（學生／老師／管理者）。"""
+    return ROLE_HOME.get(user.role, "/")
 
 
 def login_page(request):
@@ -75,7 +70,7 @@ def login_page(request):
         except ApiException as e:
             code, msg = to_code_message(e)
             return _render_login(request, msg, 429 if code == "RATE_LIMITED" else 401)
-        resp = HttpResponseRedirect(_home_for(user, _entry(request)))
+        resp = HttpResponseRedirect(_home_for(user))
         services.set_session_cookie(resp, token)
         return resp
     return _render_login(request)
@@ -89,7 +84,7 @@ def demo_switch(request):
         user, token = services.login_demo(request.POST.get("loginId", ""))
     except ApiException:
         return _render_login(request, services.LOGIN_FAILED_MESSAGE, 401)
-    resp = HttpResponseRedirect(_home_for(user, _entry(request)))
+    resp = HttpResponseRedirect(_home_for(user))
     services.set_session_cookie(resp, token)
     return resp
 

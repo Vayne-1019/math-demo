@@ -1,31 +1,36 @@
 {% extends "core/base.html" %}
-{% block title %}{{ heading }}（展示）{% endblock %}
+{% block title %}登入（展示）{% endblock %}
 {% block content %}
-<style>.login{max-width:380px}.demo form{display:inline-block;margin:0 6px 8px 0}.demo button{font-size:.9rem}</style>
+<style>.login{max-width:420px}.demo form{display:inline-block;margin:0 6px 8px 0}.demo button{font-size:.9rem}
+.who details{margin:8px 0}.who summary{cursor:pointer;font-weight:600}</style>
 <div class="login">
-<h1>{{ heading }} <span class="badge">展示資料</span></h1>
+<h1>登入 <span class="badge">展示資料</span></h1>
+<p class="muted">學生、老師都從這裡登入，系統會依帳號帶你到對應的頁面。</p>
 {% if error %}<p role="alert" style="color:var(--mark)">{{ error }}</p>{% endif %}
-<form method="post" action="/login{% if entry %}?as={{ entry }}{% endif %}">
+<form method="post" action="/login">
   {% csrf_token %}
-  <p><label>帳號 <input name="loginId" autocomplete="username" required></label></p>
+  <p><label>帳號 <input name="loginId" autocomplete="username" required autofocus></label></p>
   <p><label>密碼 <input name="password" type="password" autocomplete="current-password" required></label></p>
   <button type="submit" class="primary">登入</button>
 </form>
-{% if entry == "student" %}<p class="muted">是老師嗎？請走 <a href="/login?as=teacher">老師登入</a>。</p>
-{% elif entry == "teacher" %}<p class="muted">是學生嗎？請走 <a href="/login?as=student">學生登入</a>。</p>{% endif %}
-{% if demo_users %}
 <hr>
-<h2>快速切換角色（展示） <span class="badge">展示資料</span></h2>
+<h2>快速進入（展示） <span class="badge">展示資料</span></h2>
 <p class="muted">以下為虛構的測試帳號，僅供展示，不需密碼。</p>
-<div class="demo">
-{% for u in demo_users %}
-<form method="post" action="/login/demo?as={{ entry }}">
-  {% csrf_token %}
-  <input type="hidden" name="loginId" value="{{ u.login_id }}">
-  <button type="submit">{{ u.display_name }}</button>
-</form>
-{% endfor %}
+<div class="who">
+{% for g in groups %}{% if g.users %}
+<details id="{{ g.key }}"{% if entry == g.key %} open{% endif %}>
+  <summary>{{ g.label }}</summary>
+  <div class="demo">
+  {% for u in g.users %}
+  <form method="post" action="/login/demo">
+    {% csrf_token %}
+    <input type="hidden" name="loginId" value="{{ u.login_id }}">
+    <button type="submit">{{ u.display_name }}</button>
+  </form>
+  {% endfor %}
+  </div>
+</details>
+{% endif %}{% endfor %}
 </div>
-{% endif %}
 </div>
 {% endblock %}

@@ -171,22 +171,34 @@ def test_html_logout_clears_session(seeded_db, client_as):
     assert c.get("/api/auth/me").status_code == 401
 
 
-def test_separate_student_and_teacher_entries(seeded_db):
-    s = Client().get("/login?as=student").content.decode()
-    t = Client().get("/login?as=teacher").content.decode()
-    plain = Client().get("/login").content.decode()
-    assert "學生登入" in s and 'value="student-a"' in s and 'value="teacher-1"' not in s
-    assert "老師登入" in t and 'value="teacher-1"' in t and 'value="student-a"' not in t
-    assert 'value="admin-1"' not in s + t + plain  # 管理者不放快速切換
-    # 學生從老師入口登入：仍可登入，帶到自己的首頁並提示走錯入口
-    c = Client()
-    r = c.post("/login?as=teacher", {"loginId": "student-a", "password": "demo-a-2026"})
-    assert r.status_code == 302 and r.url == "/student/problems?wrong_entry=1"
-    assert "你走錯入口了" in c.get(r.url).content.decode()
-    r = Client().post("/login/demo?as=student", {"loginId": "teacher-1"})
-    assert r.url == "/teacher?wrong_entry=1"
-    r = Client().post("/login/demo?as=teacher", {"loginId": "teacher-1"})
-    assert r.url == "/teacher"
-    # 管理者仍可用一般 /login 輸入帳密登入
-    r = Client().post("/login", {"loginId": "admin-1", "password": "demo-admin-2026"})
-    assert r.status_code == 302 and r.url == "/admin/usage"
+def test_unified_login_page_lists_both_groups(seeded_db):
+    for url in ("/login", "/login?as=student", "/login?as=teacher"):
+        html = Client().get(url).content.decode()
+        assert 'name="loginId"' in html and "我是學生" in html and "我是老師" in html
+        assert 'value="student-a"' in html and 'value="teacher-1"' in html
+        assert 'value="admin-1"' not in html  # 管理者不放快速切換
+        assert "走錯入口" not in html
+    assert '<details id="teacher" open>' in Client().get("/login?as=teacher").content.decode()
+
+
+@pytest.mark.parametrize("login_id,password,home", [
+    ("student-a", "demo-a-2026", "/student/problems"),
+    ("teacher-1", "demo-t-2026", "/teacher"),
+    ("admin-1", "demo-admin-2026", "/admin/usage"),
+])
+@pytest.mark.parametrize("url", ["/login", "/login?as=student", "/login?as=teacher"])
+def test_unified_login_redirects_by_role(seeded_db, login_id, password, home, url):
+    r = Client().post(url, {"loginId": login_id, "password": password})
+    assert r.status_code == 302 and r.url == home
+
+
+def test_unified_login_wrong_password(seeded_db):
+    for login_id in ("student-a", "teacher-1", "admin-1", "nobody"):
+        r = Client().post("/login", {"loginId": login_id, "password": "wrong"})
+        assert r.status_code == 401 and services.COOKIE_NAME not in r.cookies
+        assert 'name="loginId"' in r.content.decode()
+
+
+def test_demo_buttons_redirect_by_role(seeded_db):
+    assert Client().post("/login/demo?as=student", {"loginId": "teacher-1"}).url == "/teacher"
+    assert Client().post("/login/demo", {"loginId": "student-a"}).url == "/student/problems"

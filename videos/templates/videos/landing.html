@@ -22,7 +22,8 @@
   <details class="euler"><summary>這是什麼？</summary>這是歐拉恆等式，被稱為最美的數學公式，高中以後會學到。現在看不懂很正常，就像你的錯題，總有一天會懂。</details>
   <p>看不懂的公式總有一天會懂，錯過的題目也是。<br>翻開這本書，它不會告訴你答案，只會反問你一句：「你確定嗎？」<br>等你自己算出來，它才肯點頭。</p>
   <div class="entry">
-    <a class="btn primary" href="/login?as=student">我是學生</a>
+    <a class="btn primary" href="/login">登入</a>
+    <a class="btn" href="/login?as=student">我是學生</a>
     <a class="btn" href="/login?as=teacher">我是老師</a>
   </div>
 </section>
@@ -30,7 +31,7 @@
 {% if show_demo_accounts %}
 <section class="panel">
 <h2>測試帳號 <span class="badge">展示資料</span></h2>
-<h3>學生（從「我是學生」進入）</h3>
+<h3>學生（在登入頁輸入帳密，或按「我是學生」）</h3>
 <table class="accounts">
   <tr><th>角色</th><th>帳號</th><th>密碼</th></tr>
   <tr><td>王小明（展示）・七年級・進步中</td><td>student-a</td><td>demo-a-2026</td></tr>
@@ -39,7 +40,7 @@
   <tr><td>張家豪（展示）・八年級・常看詳解</td><td>student-d</td><td>demo-d-2026</td></tr>
   <tr><td>李佳穎（展示）・九年級・幾乎全對</td><td>student-e</td><td>demo-e-2026</td></tr>
 </table>
-<h3>老師（從「我是老師」進入）</h3>
+<h3>老師（在登入頁輸入帳密，或按「我是老師」）</h3>
 <table class="accounts">
   <tr><th>角色</th><th>帳號</th><th>密碼</th></tr>
   <tr><td>李老師（展示）・家教老師，看得到 3 個年級</td><td>teacher-1</td><td>demo-t-2026</td></tr>
