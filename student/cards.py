@@ -4,6 +4,7 @@
 我們在後端截斷長度、限制數量、驗證圖形參數，再由模板排成固定 720px 的卡片。
 AI 不產生 HTML 或 SVG：圖形由 render_figure() 依參數自己畫，參數不合法就改成一行文字。
 """
+import re
 import math
 from html import escape
 from typing import Optional
@@ -12,7 +13,7 @@ from typing import Optional
 MAX_SECTIONS = 6
 MAX_PITFALLS = 3
 LIMITS = {"title": 24, "subtitle": 40, "banner": 60, "heading": 30, "rule": 60, "example": 60, "tag": 12,
-          "expr": 60, "note": 50, "reason": 50, "caption": 50, "pitfall": 60, "footer": 60}
+          "expr": 60, "note": 50, "reason": 50, "caption": 80, "pitfall": 60, "footer": 60}
 FIG_W, FIG_H = 320, 220
 
 # ---------- 給 Claude 的 JSON schema（structured outputs 不支援 maxLength，所以長度在後端截） ----------
@@ -61,9 +62,49 @@ def _cut(text, key: str) -> str:
     if len(t) <= n:
         return t
     t = t[: n - 1]
+    cut = max(t.rfind(c) for c in "。！？；")  # 優先在句尾斷，不要切在句子中間
+    if cut >= n // 2:
+        return t[: cut + 1]
+    cut = max(t.rfind(c) for c in "，、")
+    if cut >= n // 2:
+        t = t[:cut]
     if t.count("$") % 2:  # 截斷在公式中間：整段沒收尾的公式拿掉，免得 KaTeX 顯示半截原始碼
         t = t[: t.rfind("$")].rstrip()
     return t + "…"
+
+
+_SUP = {"²": "2", "³": "3"}
+
+
+def _lbl(text) -> str:
+    """圖上標籤：英文字母斜體（像 KaTeX 變數）、² ³ 或 ^n 改成真正的上標，字型大小一致。"""
+    t = _cut(text, "tag")
+    for k, v in _SUP.items():
+        t = t.replace(k, "^" + v)
+    out = ""
+    for m in re.finditer(r"\^(\{[^}]*\}|-?\w)|[A-Za-z]+|[^A-Za-z^]+|\^", t):
+        g = m.group(0)
+        if g.startswith("^") and len(g) > 1:
+            sup = g[1:].strip("{}")
+            out += f'<tspan baseline-shift="super" font-size="70%">{escape(sup)}</tspan>'
+        elif g.isascii() and g.isalpha():
+            out += f'<tspan class="v">{escape(g)}</tspan>'
+        else:
+            out += escape(g)
+    return out
+
+
+def _clamp(x, y, text, anchor="start"):
+    w = len(str(text or "")) * 9
+    lo = 4 + (w / 2 if anchor == "middle" else 0)
+    hi = FIG_W - 4 - (w / 2 if anchor == "middle" else w)
+    return min(max(x, lo), max(lo, hi)), min(max(y, 18), FIG_H - 6)
+
+
+def _text(x, y, text, anchor="start") -> str:
+    x, y = _clamp(x, y, text, anchor)
+    mid = ' text-anchor="middle" dominant-baseline="central"' if anchor == "middle" else ""
+    return f'<text x="{x:.1f}" y="{y:.1f}" class="lbl"{mid}>{_lbl(text)}</text>'
 
 
 def _f(v) -> Optional[float]:
@@ -128,8 +169,8 @@ def _fig_function(f: dict) -> Optional[str]:
         px, py = _f(p.get("x")), _f(p.get("y"))
         if px is None or py is None or not (x0 <= px <= x1 and y0 <= py <= y1):
             continue
-        body += (f'<circle cx="{sx(px):.1f}" cy="{sy(py):.1f}" r="4" class="dot"/>'
-                 f'<text x="{sx(px) + 6:.1f}" y="{sy(py) - 6:.1f}" class="lbl">{escape(_cut(p.get("label"), "tag"))}</text>')
+        body += (f'<circle cx="{sx(px):.1f}" cy="{sy(py):.1f}" r="4" class="dot"/>' +
+                 _text(sx(px) + 6, sy(py) - 6, p.get("label")))
     return _svg(body)
 
 
@@ -160,9 +201,8 @@ def _fig_numberline(f: dict) -> Optional[str]:
         px = _f(p.get("x"))
         if px is None or not (lo <= px <= hi):
             continue
-        body += (f'<circle cx="{sx(px):.1f}" cy="{y}" r="5" class="dot"/>'
-                 f'<text x="{sx(px):.1f}" y="{y + 40}" class="lbl" text-anchor="middle">'
-                 f'{escape(_cut(p.get("label"), "tag"))}</text>')
+        body += (f'<circle cx="{sx(px):.1f}" cy="{y}" r="5" class="dot"/>' +
+                 _text(sx(px), y + 40, p.get("label"), "middle"))
     return _svg(body)
 
 
@@ -187,10 +227,10 @@ def _fig_geometry(f: dict) -> Optional[str]:
             x, y = P(c["x1"], c["y1"])
             body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" class="dot"/>'
             if e.get("text"):
-                body += f'<text x="{x + 6:.1f}" y="{y - 6:.1f}" class="lbl">{escape(_cut(e["text"], "tag"))}</text>'
+                body += _text(x + 6, y - 6, e["text"])
         elif e["type"] == "label":
             x, y = P(c["x1"], c["y1"])
-            body += f'<text x="{x:.1f}" y="{y:.1f}" class="lbl">{escape(_cut(e.get("text"), "tag"))}</text>'
+            body += _text(x, y, e.get("text"), "middle")
         elif e["type"] == "segment":
             (ax, ay), (bx, by) = P(c["x1"], c["y1"]), P(c["x2"], c["y2"])
             body += f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}" class="curve"/>'
@@ -208,7 +248,7 @@ def _fig_geometry(f: dict) -> Optional[str]:
             sweep = 1 if (a2 - a1) % (2 * math.pi) < math.pi else 0
             body += f'<path d="M{sx1:.1f},{sy1:.1f} A{r},{r} 0 0 {sweep} {sx2:.1f},{sy2:.1f}" class="arc"/>'
             if e.get("text"):
-                body += f'<text x="{vx + 22:.1f}" y="{vy - 8:.1f}" class="lbl">{escape(_cut(e["text"], "tag"))}</text>'
+                body += _text(vx + 22, vy - 8, e["text"])
     return _svg(body)
 
 

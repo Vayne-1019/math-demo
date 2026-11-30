@@ -34,7 +34,7 @@ def test_figures_whitelist_and_fallback():
     assert cards.render_figure({"kind": "function", "fn": "exp", "a": 1, "xmin": 0, "xmax": 1, "ymin": 0, "ymax": 1}) is None
     assert cards.render_figure({"kind": "function", "fn": "linear", "a": 1, "xmin": 5, "xmax": 1, "ymin": 0, "ymax": 1}) is None
     assert cards.render_figure({"kind": "numberline", "xmin": -8, "xmax": 4, "points": [{"x": -7, "label": "<b>x</b>"}],
-                                "arrows": [{"from": -7, "to": 2}]}).count("&lt;b&gt;") == 1  # 標籤會跳脫
+                                "arrows": [{"from": -7, "to": 2}]}).count("<b>") == 0  # 標籤會跳脫，不會變成真的標籤
     assert cards.render_figure({"kind": "numberline", "xmin": 0, "xmax": 1000}) is None
     geo = {"kind": "geometry", "elements": [{"type": "segment", "x1": 0, "y1": 0, "x2": 10, "y2": 0},
                                             {"type": "angle", "x1": 10, "y1": 0, "x2": 0, "y2": 0, "x3": 5, "y3": 8}]}

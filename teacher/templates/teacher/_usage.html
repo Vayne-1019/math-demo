@@ -64,8 +64,8 @@
     </tr>
     {% if r.recent %}
     <tr><td colspan="10"><details><summary>{{ r.name }} 最近 {{ r.recent|length }} 則提問</summary>
-      {% for q in r.recent %}<p class="q">{{ q.at|date:"n/j H:i" }}・{{ q.action }}・{{ q.problem }}<br>
-        {% if q.stuck %}我卡在：{{ q.stuck }}　{% endif %}問題：{{ q.message }}</p>{% endfor %}
+      {% for q in r.recent %}<p class="q">{{ q.at|date:"n/j H:i" }}・{{ q.action }}・<span class="mq">{{ q.problem }}</span><br>
+        {% if q.stuck %}<span class="mq">我卡在：{{ q.stuck }}</span>　{% endif %}問題：<span class="mq">{{ q.message }}</span></p>{% endfor %}
     </details></td></tr>
     {% endif %}
     {% endfor %}

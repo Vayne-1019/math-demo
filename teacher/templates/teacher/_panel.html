@@ -46,7 +46,7 @@
     <input type="hidden" name="classId" value="{{ classId }}">
     <input type="hidden" name="target" value="attempt"><input type="hidden" name="id" value="{{ a.attemptId }}">
     <input type="hidden" name="field" value="result">
-    <p><b>{{ a.studentName }}</b>：{{ a.questionText }}（{{ a.assistLabel }}）</p>
+    <p><b>{{ a.studentName }}</b>：<span class="mq">{{ a.questionText }}</span>（{{ a.assistLabel }}）</p>
     <p>同類題：{{ a.checkQuestionText }}</p>
     <p>學生答案：{{ a.studentAnswer }}　學生說明：{{ a.studentReasoning }}</p>
     <p>AI 回饋：{{ a.aiFeedback|default:"（無）" }}</p>
@@ -62,7 +62,7 @@
     <input type="hidden" name="classId" value="{{ classId }}">
     <input type="hidden" name="target" value="problem"><input type="hidden" name="id" value="{{ p.problemId }}">
     <input type="hidden" name="field" value="unitId">
-    <p><b>{{ p.studentName }}</b>：{{ p.questionText }}（{{ p.reason }}）</p>
+    <p><b>{{ p.studentName }}</b>：<span class="mq">{{ p.questionText }}</span>（{{ p.reason }}）</p>
     {% if p.attachments %}<p class="rv-files">{% for f in p.attachments %}<a href="{{ f.url }}" target="_blank" rel="noopener">{% if "image/" in f.mimeType %}<img src="{{ f.url }}" alt="{{ f.filename }}">{% else %}📄 {{ f.filename }}{% endif %}</a>{% endfor %}</p>{% endif %}
     {% if p.description %}<p>學生說卡在：{{ p.description }}</p>{% endif %}
     <select name="value" required>
