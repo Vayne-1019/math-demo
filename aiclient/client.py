@@ -46,7 +46,9 @@ NO_KEY_MESSAGE = "網站還沒設定 AI 金鑰，AI 目前無法使用（請管�
 
 def unavailable_message(e: AiUnavailableError, default: str) -> str:
     """給學生看的錯誤訊息：缺金鑰要講清楚（不能默默退回模擬），其他情況用一般說法。"""
-    return NO_KEY_MESSAGE if e.code == "NO_API_KEY" else default
+    if e.code == "NO_API_KEY":
+        return NO_KEY_MESSAGE
+    return f"{default}（錯誤代碼：{e.code}）"
 
 
 USER_LIMIT_MESSAGE = "目前為測試期間，您已達到回覆上限，明天再來試試吧。"

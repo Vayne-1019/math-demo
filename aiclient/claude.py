@@ -63,7 +63,7 @@ class ClaudeAiClient:
             raise AiUnavailableError("HTTP_401", "AI 金鑰無效") from None
         except anthropic.APIStatusError as e:
             code = "HTTP_5XX" if e.status_code >= 500 else f"HTTP_{e.status_code}"
-            logger.warning("Claude API status %s", e.status_code)
+            logger.warning("Claude API status %s: %s", e.status_code, str(e.message)[:300])
             raise AiUnavailableError(code, f"AI 服務回應錯誤（{e.status_code}）") from None
         except anthropic.APIConnectionError:
             raise AiUnavailableError("CONNECTION_ERROR", "無法連線到 AI 服務") from None

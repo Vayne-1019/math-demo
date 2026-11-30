@@ -63,3 +63,9 @@ th{color:var(--muted);font-weight:400}
 @media (max-width:520px){h1{font-size:1.9rem}.brand span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .site-footer{text-align:center;padding:0 16px 28px;color:var(--muted)}
+
+/* 錯題卡片整張可點：標題連結延伸蓋住卡片，按鈕浮在上層 */
+#list .card{position:relative;cursor:pointer;transition:border-color .15s}
+#list .card:hover{border-color:var(--accent)}
+#list .card a.stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
+#list .card button{position:relative;z-index:1}
