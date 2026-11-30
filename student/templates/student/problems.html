@@ -15,6 +15,6 @@
   <label><input type="checkbox" id="f-hide"> 隱藏已理解</label>
 </div>
 <div id="list" aria-live="polite">載入中…</div>
-<div id="videos"></div>
+<div id="videos" data-server="1">{% for r in videos %}{% include "videos/_recommend_card.html" with rec=r %}{% endfor %}</div>
 {% endblock %}
 {% block scripts %}<script src="{% static 'student/problems.js' %}"></script>{% endblock %}

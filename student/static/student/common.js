@@ -73,15 +73,15 @@
     try { return new Date(iso).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" }); } catch (e) { return iso || ""; }
   };
 
-  // 影片推薦卡：B6 的元件完成前，這裡只放佔位
+  // 影片推薦卡：整合後由伺服器端用 B6 元件（videos/_recommend_card.html）產生；這裡只在沒有伺服器卡片時退回簡易版
   B2.loadVideos = function (box) {
-    if (!box) return;
+    if (!box || box.dataset.server === "1") return;
     B2.api("/me/video-recommendations").then(function (res) {
       if (!res.ok || !res.data || !res.data.length) { box.innerHTML = ""; return; }
       box.innerHTML = res.data.map(function (v) {
         return '<div class="card"><strong>' + B2.esc(v.title) + '</strong>' +
           (v.isDemo ? ' <span class="badge">示範連結</span>' : "") +
-          '<div class="muted">' + B2.esc(v.reason) + "（影片推薦卡佔位，待 B6 元件）</div></div>";
+          '<div class="muted">' + B2.esc(v.reason) + "</div></div>";
       }).join("");
     }, function () { box.innerHTML = ""; });
   };

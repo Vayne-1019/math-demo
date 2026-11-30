@@ -69,3 +69,13 @@ def demo_switch(request):
     resp = HttpResponseRedirect(ROLE_HOME.get(user.role, "/"))
     services.set_session_cookie(resp, token)
     return resp
+
+
+def logout_page(request):
+    """HTML 登出（POST＋CSRF）：刪除伺服器端登入紀錄、清 cookie，回首頁。"""
+    if request.method != "POST":
+        return HttpResponseRedirect("/")
+    services.logout(request)
+    resp = HttpResponseRedirect("/")
+    services.clear_session_cookie(resp)
+    return resp

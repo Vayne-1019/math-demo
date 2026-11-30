@@ -33,22 +33,32 @@ def _post(c, url, body=None):
 
 
 @pytest.mark.parametrize("url", ["/student/problems", "/student/problems/new", "/student/problems/p1", "/student/history"])
-def test_pages_render(url):
-    r = Client().get(url)
+def test_pages_render(url, seeded_db, client_as):
+    r = client_as("student-a").get(url)
     assert r.status_code == 200
     assert b"b2-config" in r.content and "展示資料".encode() in r.content
 
 
-def test_pages_have_no_secrets_or_answers():
-    html = Client().get("/student/problems/p1").content.decode()
+def test_pages_have_no_secrets_or_answers(seeded_db, client_as):
+    html = client_as("student-a").get("/student/problems/p1").content.decode()
     for bad in ("MAIAGENT", "api_key", "chatbot", "Api-Key"):
         assert bad.lower() not in html.lower()
 
 
-def test_detail_has_required_controls():
-    html = Client().get("/student/problems/p1").content.decode()
+def test_detail_has_required_controls(seeded_db, client_as):
+    html = client_as("student-a").get("/student/problems/p1").content.decode()
     for s in ("給我提示", "看詳解", "追問", "出一題同類題", "看不懂題目", "數線方向", "用一句話說明你的想法"):
         assert s in html
+
+
+def test_pages_require_student_login(seeded_db, client_as):
+    assert Client().get("/student/problems").url == "/login"
+    assert client_as("teacher-1").get("/student/problems").url == "/login"
+
+
+def test_detail_passes_problem_id_to_js(seeded_db, client_as):
+    html = client_as("student-a").get("/student/problems/abc123").content.decode()
+    assert '"problemId": "abc123"' in html
 
 
 def test_no_fake_api_left():

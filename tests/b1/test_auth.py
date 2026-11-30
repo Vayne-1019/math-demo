@@ -161,3 +161,11 @@ def test_login_page_csrf_and_demo_switch(seeded_db):
 def test_no_demo_buttons_without_demo_users(db):
     r = Client().get("/login")
     assert r.status_code == 200 and "快速切換" not in r.content.decode()
+
+
+def test_html_logout_clears_session(seeded_db, client_as):
+    c = client_as("student-a")
+    assert "登出" in c.get("/student/problems").content.decode()
+    r = c.post("/logout")
+    assert r.status_code == 302 and r.url == "/"
+    assert c.get("/api/auth/me").status_code == 401

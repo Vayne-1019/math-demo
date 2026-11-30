@@ -28,6 +28,8 @@
     <span>
       {% include "core/_demo_badge.html" %}
       {% if IS_MOCK %}{% include "core/_mock_badge.html" %}{% endif %}
+      {% if CURRENT_USER %}<small>{{ CURRENT_USER.displayName }}</small>
+      <form method="post" action="/logout" style="display:inline">{% csrf_token %}<button type="submit">登出</button></form>{% endif %}
       <button type="button" id="theme-toggle" aria-label="切換深淺色">切換深淺色</button>
     </span>
   </header>
