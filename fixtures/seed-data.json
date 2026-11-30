@@ -518,7 +518,7 @@
  "problems": [
   {
    "student": "student-a",
-   "questionText": "計算 (−3)＋5",
+   "questionText": "計算 $(-3)+5$",
    "originalAnswer": "−8",
    "unitId": "7A-1-2",
    "tagIds": [
@@ -536,7 +536,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 (−4)＋7",
+     "questionText": "計算 $(-4)+7$",
      "correctAnswer": "3",
      "answer": "-11",
      "reasoning": "兩個加起來再加負號",
@@ -548,7 +548,7 @@
      "feedback": "−4 和 7 符號不同，不能直接加。"
     },
     {
-     "questionText": "計算 (−6)＋9",
+     "questionText": "計算 $(-6)+9$",
      "correctAnswer": "3",
      "answer": "3",
      "reasoning": "9 離 0 比較遠所以是正的，9−6＝3",
@@ -564,7 +564,7 @@
   },
   {
    "student": "student-a",
-   "questionText": "計算 (−6)＋2",
+   "questionText": "計算 $(-6)+2$",
    "originalAnswer": "4",
    "unitId": "7A-1-2",
    "tagIds": [
@@ -576,7 +576,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "計算 (−8)＋3",
+     "questionText": "計算 $(-8)+3$",
      "correctAnswer": "-5",
      "answer": "-5",
      "reasoning": "8 比 3 遠，取負號，8−3＝5",
@@ -592,7 +592,7 @@
   },
   {
    "student": "student-a",
-   "questionText": "在數線上，從 −2 往右移 5 單位是多少？",
+   "questionText": "在數線上，從 $-2$ 往右移 $5$ 單位是多少？",
    "originalAnswer": "−7",
    "unitId": "7A-1-1",
    "tagIds": [
@@ -610,7 +610,7 @@
    ],
    "checks": [
     {
-     "questionText": "在數線上，從 −4 往右移 6 單位是多少？",
+     "questionText": "在數線上，從 $-4$ 往右移 $6$ 單位是多少？",
      "correctAnswer": "2",
      "answer": "2",
      "reasoning": "往右是加，−4＋6＝2",
@@ -626,7 +626,7 @@
   },
   {
    "student": "student-a",
-   "questionText": "計算 2³ × 2⁴",
+   "questionText": "計算 $2^3 \\times  2^4$",
    "originalAnswer": "2¹²",
    "unitId": "7A-2-4",
    "tagIds": [],
@@ -642,7 +642,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 3² × 3³",
+     "questionText": "計算 $3^2 \\times  3^3$",
      "correctAnswer": "243",
      "answer": "243",
      "reasoning": "底數一樣，指數相加 2＋3＝5，3⁵＝243",
@@ -658,7 +658,7 @@
   },
   {
    "student": "student-a",
-   "questionText": "解 2x＋3＝11",
+   "questionText": "解 $2x+3=11$",
    "originalAnswer": "x＝7",
    "unitId": "7A-3-2",
    "tagIds": [
@@ -676,7 +676,7 @@
    ],
    "checks": [
     {
-     "questionText": "解 3x＋4＝19",
+     "questionText": "解 $3x+4=19$",
      "correctAnswer": "5",
      "answer": "5",
      "reasoning": "4 移過去變 −4，3x＝15，x＝5",
@@ -692,7 +692,7 @@
   },
   {
    "student": "student-a",
-   "questionText": "解 5x−2＝3x＋6",
+   "questionText": "解 $5x-2=3x+6$",
    "originalAnswer": "x＝2",
    "unitId": "7A-3-2",
    "tagIds": [
@@ -710,7 +710,7 @@
    ],
    "checks": [
     {
-     "questionText": "解 4x−1＝2x＋7",
+     "questionText": "解 $4x-1=2x+7$",
      "correctAnswer": "4",
      "answer": "3",
      "reasoning": "4x−2x＝2x，7−1＝6，x＝3",
@@ -726,7 +726,7 @@
   },
   {
    "student": "student-a",
-   "questionText": "計算 (−2)³",
+   "questionText": "計算 $(-2)^3$",
    "originalAnswer": "8",
    "unitId": "7A-1-4",
    "tagIds": [
@@ -741,7 +741,7 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 (−9)＋4",
+   "questionText": "計算 $(-9)+4$",
    "originalAnswer": "5",
    "unitId": "7A-1-2",
    "tagIds": [
@@ -764,7 +764,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 (−7)＋2",
+     "questionText": "計算 $(-7)+2$",
      "correctAnswer": "-5",
      "answer": "5",
      "reasoning": "7 減 2 等於 5",
@@ -776,7 +776,7 @@
      "feedback": "大小算對了，符號要跟著誰？"
     },
     {
-     "questionText": "計算 (−10)＋6",
+     "questionText": "計算 $(-10)+6$",
      "correctAnswer": "-4",
      "answer": "4",
      "reasoning": "10 減 6 是 4",
@@ -792,7 +792,7 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 3＋(−8)",
+   "questionText": "計算 $3+(-8)$",
    "originalAnswer": "5",
    "unitId": "7A-1-2",
    "tagIds": [
@@ -810,7 +810,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 4＋(−9)",
+     "questionText": "計算 $4+(-9)$",
      "correctAnswer": "-5",
      "answer": "5",
      "reasoning": "9 減 4",
@@ -826,7 +826,7 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 (−12)＋5",
+   "questionText": "計算 $(-12)+5$",
    "originalAnswer": "7",
    "unitId": "7A-1-2",
    "tagIds": [
@@ -849,7 +849,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 (−11)＋3",
+     "questionText": "計算 $(-11)+3$",
      "correctAnswer": "-8",
      "answer": "-8",
      "reasoning": "11 比較大所以是負的，11−3＝8",
@@ -865,7 +865,7 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 (−5)＋(−3)",
+   "questionText": "計算 $(-5)+(-3)$",
    "originalAnswer": "−2",
    "unitId": "7A-1-2",
    "tagIds": [
@@ -883,7 +883,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 (−6)＋(−2)",
+     "questionText": "計算 $(-6)+(-2)$",
      "correctAnswer": "-8",
      "answer": "-4",
      "reasoning": "6 減 2",
@@ -899,7 +899,7 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 7−(−3)",
+   "questionText": "計算 $7-(-3)$",
    "originalAnswer": "4",
    "unitId": "7A-1-2",
    "tagIds": [
@@ -914,7 +914,7 @@
   },
   {
    "student": "student-b",
-   "questionText": "解 x−5＝−2",
+   "questionText": "解 $x-5=-2$",
    "originalAnswer": "x＝−7",
    "unitId": "7A-3-2",
    "tagIds": [
@@ -932,7 +932,7 @@
    ],
    "checks": [
     {
-     "questionText": "解 x−4＝−1",
+     "questionText": "解 $x-4=-1$",
      "correctAnswer": "3",
      "answer": "-5",
      "reasoning": "−1 減 4",
@@ -948,7 +948,7 @@
   },
   {
    "student": "student-b",
-   "questionText": "化簡 −3x＋5x",
+   "questionText": "化簡 $-3x+5x$",
    "originalAnswer": "−8x",
    "unitId": "7A-3-1",
    "tagIds": [
@@ -963,7 +963,7 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 (−15)＋9",
+   "questionText": "計算 $(-15)+9$",
    "originalAnswer": "6",
    "unitId": "7A-1-2",
    "tagIds": [
@@ -978,7 +978,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "展開 (x＋3)²",
+   "questionText": "展開 $(x+3)^2$",
    "originalAnswer": "x²＋9",
    "unitId": "8A-1-1",
    "tagIds": [],
@@ -988,7 +988,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "展開 (x＋2)² 後，x 項的係數是多少？",
+     "questionText": "展開 $(x+2)^2$ 後，$x$ 項的係數是多少？",
      "correctAnswer": "4",
      "answer": "4",
      "reasoning": "就是 4",
@@ -1004,7 +1004,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "計算 99²",
+   "questionText": "計算 $99^2$",
    "originalAnswer": "9810",
    "unitId": "8A-1-1",
    "tagIds": [],
@@ -1017,7 +1017,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "直角三角形兩股長 6 和 8，斜邊多長？",
+   "questionText": "直角三角形兩股長 $6$ 和 $8$，斜邊多長？",
    "originalAnswer": "14",
    "unitId": "8A-2-3",
    "tagIds": [],
@@ -1027,7 +1027,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "直角三角形兩股長 5 和 12，斜邊多長？",
+     "questionText": "直角三角形兩股長 $5$ 和 $12$，斜邊多長？",
      "correctAnswer": "13",
      "answer": "13",
      "reasoning": "算出來的",
@@ -1043,7 +1043,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "直角三角形斜邊 10、一股 6，另一股多長？",
+   "questionText": "直角三角形斜邊 $10$、一股 $6$，另一股多長？",
    "originalAnswer": "4",
    "unitId": "8A-2-3",
    "tagIds": [],
@@ -1056,7 +1056,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "直線 y＝2x−3 通過點 (k, 5)，k 是多少？",
+   "questionText": "直線 $y=2x-3$ 通過點 $(k, 5)$，$k$ 是多少？",
    "originalAnswer": "1",
    "unitId": "8B-2-1",
    "tagIds": [],
@@ -1066,7 +1066,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "直線 y＝3x＋1 通過點 (k, 7)，k 是多少？",
+     "questionText": "直線 $y=3x+1$ 通過點 $(k, 7)$，$k$ 是多少？",
      "correctAnswer": "2",
      "answer": "2",
      "reasoning": "猜的",
@@ -1082,7 +1082,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "直線 y＝−x＋4 和 x 軸交點的 x 坐標是多少？",
+   "questionText": "直線 $y=-x+4$ 和 $x$ 軸交點的 $x$ 坐標是多少？",
    "originalAnswer": "−4",
    "unitId": "8B-2-1",
    "tagIds": [],
@@ -1095,7 +1095,7 @@
   },
   {
    "student": "student-d",
-   "questionText": "展開 (x−4)²",
+   "questionText": "展開 $(x-4)^2$",
    "originalAnswer": "x²−16",
    "unitId": "8A-1-1",
    "tagIds": [],
@@ -1116,7 +1116,7 @@
    ],
    "checks": [
     {
-     "questionText": "展開 (x−5)² 後，常數項是多少？",
+     "questionText": "展開 $(x-5)^2$ 後，常數項是多少？",
      "correctAnswer": "25",
      "answer": "25",
      "reasoning": "(−5)×(−5)＝25，中間還有 −10x",
@@ -1132,7 +1132,7 @@
   },
   {
    "student": "student-d",
-   "questionText": "計算 (x＋3)(x−3)",
+   "questionText": "計算 $(x+3)(x-3)$",
    "originalAnswer": "x²＋9",
    "unitId": "8A-1-1",
    "tagIds": [
@@ -1155,7 +1155,7 @@
    ],
    "checks": [
     {
-     "questionText": "(x＋4)(x−4) 展開後的常數項是多少？",
+     "questionText": "$(x+4)(x-4)$ 展開後的常數項是多少？",
      "correctAnswer": "-16",
      "answer": "-16",
      "reasoning": "平方差，4×(−4)＝−16",
@@ -1171,7 +1171,7 @@
   },
   {
    "student": "student-d",
-   "questionText": "直角三角形兩股長 9 和 12，斜邊多長？",
+   "questionText": "直角三角形兩股長 $9$ 和 $12$，斜邊多長？",
    "originalAnswer": "21",
    "unitId": "8A-2-3",
    "tagIds": [],
@@ -1197,7 +1197,7 @@
    ],
    "checks": [
     {
-     "questionText": "直角三角形兩股長 8 和 15，斜邊多長？",
+     "questionText": "直角三角形兩股長 $8$ 和 $15$，斜邊多長？",
      "correctAnswer": "17",
      "answer": "17",
      "reasoning": "8²＋15²＝289，開根號是 17",
@@ -1213,7 +1213,7 @@
   },
   {
    "student": "student-d",
-   "questionText": "坐標平面上 A(1, 1)、B(4, 5) 的距離是多少？",
+   "questionText": "坐標平面上 $A(1, 1)$、$B(4, 5)$ 的距離是多少？",
    "originalAnswer": "7",
    "unitId": "8A-2-3",
    "tagIds": [],
@@ -1234,7 +1234,7 @@
    ],
    "checks": [
     {
-     "questionText": "坐標平面上 O(0, 0)、P(5, 12) 的距離是多少？",
+     "questionText": "坐標平面上 $O(0, 0)$、$P(5, 12)$ 的距離是多少？",
      "correctAnswer": "13",
      "answer": "13",
      "reasoning": "5²＋12²＝169，開根號 13",
@@ -1250,7 +1250,7 @@
   },
   {
    "student": "student-d",
-   "questionText": "直線 y＝2x＋1 和 y 軸交點的 y 坐標是多少？",
+   "questionText": "直線 $y=2x+1$ 和 $y$ 軸交點的 $y$ 坐標是多少？",
    "originalAnswer": "−1/2",
    "unitId": "8B-2-1",
    "tagIds": [],
@@ -1271,7 +1271,7 @@
    ],
    "checks": [
     {
-     "questionText": "直線 y＝−3x＋6 和 y 軸交點的 y 坐標是多少？",
+     "questionText": "直線 $y=-3x+6$ 和 $y$ 軸交點的 $y$ 坐標是多少？",
      "correctAnswer": "6",
      "answer": "6",
      "reasoning": "和 y 軸相交時 x＝0，代進去 y＝6",
@@ -1287,7 +1287,7 @@
   },
   {
    "student": "student-d",
-   "questionText": "直線 y＝−2x＋4，x 增加 1 時，y 增加多少？",
+   "questionText": "直線 $y=-2x+4$，$x$ 增加 $1$ 時，$y$ 增加多少？",
    "originalAnswer": "2",
    "unitId": "8B-2-1",
    "tagIds": [
@@ -1313,7 +1313,7 @@
   },
   {
    "student": "student-d",
-   "questionText": "展開 (2x＋1)²",
+   "questionText": "展開 $(2x+1)^2$",
    "originalAnswer": "4x²＋1",
    "unitId": "8A-1-1",
    "tagIds": [],
@@ -1337,7 +1337,7 @@
   },
   {
    "student": "student-e",
-   "questionText": "△ABC∼△DEF，AB＝4、DE＝6、BC＝5，EF 是多少？",
+   "questionText": "$\\triangle ABC\\sim \\triangle DEF$，$AB=4$、$DE=6$、$BC=5$，$EF$ 是多少？",
    "originalAnswer": "7",
    "unitId": "9A-1-3",
    "tagIds": [
@@ -1349,7 +1349,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "兩個相似三角形的相似比是 2:3，小三角形一邊長 6，對應邊多長？",
+     "questionText": "兩個相似三角形的相似比是 $2:3$，小三角形一邊長 $6$，對應邊多長？",
      "correctAnswer": "9",
      "answer": "9",
      "reasoning": "6×3/2＝9",
@@ -1365,7 +1365,7 @@
   },
   {
    "student": "student-e",
-   "questionText": "一段弧所對的圓心角是 100°，它所對的圓周角是幾度？",
+   "questionText": "一段弧所對的圓心角是 $100^\\circ$，它所對的圓周角是幾度？",
    "originalAnswer": "100",
    "unitId": "9A-2-2",
    "tagIds": [
@@ -1377,7 +1377,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "圓心角是 140°，同弧所對的圓周角是幾度？",
+     "questionText": "圓心角是 $140^\\circ$，同弧所對的圓周角是幾度？",
      "correctAnswer": "70",
      "answer": "70",
      "reasoning": "圓周角是圓心角的一半",
@@ -1393,7 +1393,7 @@
   },
   {
    "student": "student-e",
-   "questionText": "y＝(x−2)²＋3 的最小值是多少？",
+   "questionText": "$y=(x-2)^2+3$ 的最小值是多少？",
    "originalAnswer": "2",
    "unitId": "9B-1-2",
    "tagIds": [
@@ -1405,7 +1405,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "y＝(x＋1)²−4 的最小值是多少？",
+     "questionText": "$y=(x+1)^2-4$ 的最小值是多少？",
      "correctAnswer": "-4",
      "answer": "-4",
      "reasoning": "頂點 (−1, −4)，開口向上，最小值是 −4",
@@ -1421,7 +1421,7 @@
   },
   {
    "student": "student-e",
-   "questionText": "y＝−(x−1)²＋5 的頂點坐標是什麼？",
+   "questionText": "$y=-(x-1)^2+5$ 的頂點坐標是什麼？",
    "originalAnswer": "(−1, 5)",
    "unitId": "9B-1-1",
    "tagIds": [
@@ -1433,7 +1433,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "y＝−(x−3)²＋2 的頂點 x 坐標是多少？",
+     "questionText": "$y=-(x-3)^2+2$ 的頂點 $x$ 坐標是多少？",
      "correctAnswer": "3",
      "answer": "3",
      "reasoning": "(x−3) 代表往右移 3",
@@ -1449,7 +1449,7 @@
   },
   {
    "student": "student-e",
-   "questionText": "半徑 5 的圓，弦長 8，圓心到弦的距離是多少？",
+   "questionText": "半徑 $5$ 的圓，弦長 $8$，圓心到弦的距離是多少？",
    "originalAnswer": "9",
    "unitId": "9A-2-1",
    "tagIds": [
@@ -1461,7 +1461,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "半徑 13 的圓，弦長 24，圓心到弦的距離是多少？",
+     "questionText": "半徑 $13$ 的圓，弦長 $24$，圓心到弦的距離是多少？",
      "correctAnswer": "5",
      "answer": "5",
      "reasoning": "13²−12²＝25，開根號是 5",

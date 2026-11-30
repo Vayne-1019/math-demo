@@ -176,7 +176,7 @@ def test_seed_upgrades_old_demo_data_but_never_touches_real_accounts(db):
     old_a = set(Problem.objects.filter(student__login_id="student-a").values_list("question_text", flat=True))
     call_command("seed_demo")
     new_a = set(Problem.objects.filter(student__login_id="student-a").values_list("question_text", flat=True))
-    assert new_a != old_a and "解 2x＋3＝11" in new_a  # 展示帳號換成新版內容
+    assert new_a != old_a and "解 $2x+3=11$" in new_a  # 展示帳號換成新版內容
     assert Problem.objects.filter(id=real_p.id).exists()  # 真實帳號的資料完全沒動
     assert ClassTeacher.objects.filter(teacher=real, klass_id="class-7a").exists()
     assert Class.objects.filter(id="class-7a").exists()  # 還有真實老師在，舊班級不刪

@@ -116,7 +116,7 @@ def test_prompt_uses_students_own_mistakes(db):
     sb = User.objects.get(login_id="student-b")
     assert cards.pick_unit(sb.id) == "7A-1-2"
     p = cards.build_prompt(sb.id, "7A-1-2")
-    assert "計算 (−9)＋4" in p and "符號判斷" in p and "他問過的問題" in p
+    assert "計算 $(-9)+4$" in p and "符號判斷" in p and "他問過的問題" in p
     asked = p.split("他問過的問題：")[1].split("請做一張")[0].strip().splitlines()
     assert len(asked) == len(set(asked))  # 同一個問題不重複列
 

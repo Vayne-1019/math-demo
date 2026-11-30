@@ -1,5 +1,6 @@
 <style>
-.usage-tabs{display:flex;gap:8px;margin:0 0 12px}
+.usage-tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.usage-tabs button{white-space:nowrap}
 .usage-tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .usage-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
 .usage-top div{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px}
@@ -19,7 +20,10 @@
 .bars .we span.b{opacity:.55}
 .bars .td span.b{background:var(--ok);opacity:1}
 .bars em{font-style:normal;color:var(--fg);font-size:.7rem}
-@media (max-width:620px){.trend{grid-template-columns:1fr}}
+.trend>div,.usage-top>div{min-width:0}
+.bars div{min-width:0;overflow:hidden;white-space:nowrap}
+@media (max-width:620px){.trend{grid-template-columns:minmax(0,1fr)}.bars{gap:2px}
+  .bars div{font-size:.6rem}.bars div:nth-child(even):not(.td){color:transparent}.bars div:nth-child(even):not(.td) em{color:var(--fg)}}
 </style>
 <section class="usage">
   <h2>學生提問與使用狀況 <span class="badge">{{ periodLabel }}</span></h2>

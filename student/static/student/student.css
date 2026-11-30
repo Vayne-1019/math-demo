@@ -43,3 +43,10 @@
 /* 卡片層級：題目（500 粗）＞資訊列（小、灰）＞標籤（更小） */
 #list .card .muted{font-size:.85rem;margin-top:4px}
 @media (max-width:520px){#list .card .row.between{flex-direction:column;align-items:flex-start}#list .card button{font-size:.85rem;padding:4px 12px}}
+
+@media (pointer:coarse){
+  .nav{gap:4px 14px}.nav a{display:inline-flex;align-items:center;min-height:44px}
+  .chips button{min-height:40px;padding:6px 14px}
+  .card a.stretch{display:inline-block;min-height:28px}
+}
+@media (max-width:480px){.nav{margin-bottom:8px}.nav a{font-size:.95rem}}
