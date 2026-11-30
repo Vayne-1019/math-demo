@@ -71,6 +71,8 @@ class ClaudeAiClient:
             err_type = ((e.body or {}).get("error") or {}).get("type") if isinstance(e.body, dict) else None
             if err_type:  # 例如 HTTP_400_invalid_request_error、HTTP_404_not_found_error，方便在用量頁看出原因
                 code = f"{code}_{err_type}"[:50]
+            if "usage limit" in str(e.message).lower():  # Anthropic Console 設的花費上限到了
+                raise AiUnavailableError("USAGE_LIMIT", "AI 帳號的用量上限已到") from None
             logger.warning("Claude API status %s: %s", e.status_code, str(e.message)[:300])
             raise AiUnavailableError(code, f"AI 服務回應錯誤（{e.status_code}）") from None
         except anthropic.APIConnectionError:

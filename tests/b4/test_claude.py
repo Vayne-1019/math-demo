@@ -167,3 +167,14 @@ def test_admin_usage_lists_recent_failures(seeded_db, client_as):
     UsageLog.objects.create(user=None, purpose="chat", mode="real", ok=False, error_code="HTTP_404_not_found_error")
     html = client_as("admin-1").get("/admin/usage").content.decode()
     assert "HTTP_404_not_found_error" in html
+
+
+def test_usage_limit_has_clear_code(student):
+    req = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    err = anthropic.BadRequestError(
+        "Error code: 400 - You have reached your specified API usage limits.", response=httpx.Response(400, request=req),
+        body={"type": "error", "error": {"type": "invalid_request_error",
+                                         "message": "You have reached your specified API usage limits."}})
+    with pytest.raises(AiUnavailableError) as e:
+        ClaudeAiClient(client=FakeSDK([err])).chat(student_id=student.id, conversation_id=None, message="hi")
+    assert e.value.code == "USAGE_LIMIT"
