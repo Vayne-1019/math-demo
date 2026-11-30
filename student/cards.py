@@ -73,14 +73,14 @@ def _cut(text, key: str) -> str:
     return t + "…"
 
 
-_SUP = {"²": "2", "³": "3"}
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ", "0123456789+-=()ni")
+_SUP_RE = re.compile("[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ]+")
 
 
 def _lbl(text) -> str:
     """圖上標籤：英文字母斜體（像 KaTeX 變數）、² ³ 或 ^n 改成真正的上標，字型大小一致。"""
     t = _cut(text, "tag")
-    for k, v in _SUP.items():
-        t = t.replace(k, "^" + v)
+    t = _SUP_RE.sub(lambda m: "^{" + m.group(0).translate(_SUP) + "}", t)
     out = ""
     for m in re.finditer(r"\^(\{[^}]*\}|-?\w)|[A-Za-z]+|[^A-Za-z^]+|\^", t):
         g = m.group(0)

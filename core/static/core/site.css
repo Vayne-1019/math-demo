@@ -1,8 +1,9 @@
 /* 全站外觀（主幹維護）：方案 B「夜讀」。深色＝深夜書桌＋檯燈琥珀；淺色＝白天書桌（同一套結構，換亮底）。
-   字體：全站統一，英文數字 Times New Roman、中文標楷體，數學式用 KaTeX。 */
+   字體：內文 Noto Sans TC（中英同一套字，手機好讀）；品牌與大標 Noto Serif TC（書本感）；數學式 KaTeX 自帶字型。 */
 :root{
-  --kai:"Times New Roman","Times","DFKai-SB","BiauKai","標楷體","TW-Kai","Kaiti TC","STKaiti",serif;
-  --sans:var(--kai);
+  --serif:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;
+  --kai:var(--serif);  /* 舊名稱保留，改指向書本風襯線體 */
+  --sans:"Noto Sans TC","Microsoft JhengHei","微軟正黑體","PingFang TC",system-ui,sans-serif;
   --r:14px;
 }
 :root[data-theme="dark"]{
@@ -16,15 +17,17 @@
   --lamp:rgba(255,190,92,.22);--card:var(--surface);
 }
 *{box-sizing:border-box}
-html{font-size:16px}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-feature-settings:"palt" 0}
+.katex{font-size:1.08em}
 body{
   margin:0;color:var(--fg);font-family:var(--sans);line-height:1.8;background:var(--bg);
   background-image:radial-gradient(ellipse 70% 420px at 50% 0,var(--lamp),transparent);background-repeat:no-repeat;
   min-height:100vh;
 }
 h1,h2,h3{line-height:1.35;margin:1.2em 0 .5em;color:var(--strong)}
-h1{font-family:var(--kai);font-weight:400;font-size:2.4rem;letter-spacing:.04em}
-h2{font-size:1.15rem;font-weight:600}
+h1{font-family:var(--serif);font-weight:700;font-size:2.2rem;letter-spacing:.06em}
+h2{font-size:1.15rem;font-weight:700}
 h3{font-size:1rem}
 p{max-width:40em}
 a{color:var(--accent);text-underline-offset:3px}
@@ -33,7 +36,7 @@ hr{border:0;border-top:1px solid var(--border);margin:2rem 0}
 
 .site-header{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px clamp(16px,4vw,40px)}
 .brand{text-decoration:none;display:flex;align-items:baseline;gap:10px}
-.brand b{font-family:var(--kai);font-weight:400;font-size:1.45rem;color:var(--accent);letter-spacing:.1em}
+.brand b{font-family:var(--serif);font-weight:700;font-size:1.4rem;color:var(--accent);letter-spacing:.1em}
 .brand span{font-size:.8rem;color:var(--muted)}
 .header-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .header-tools small{color:var(--fg)}
@@ -57,10 +60,10 @@ th{color:var(--muted);font-weight:400}
 
 /* 檢核結果：淡綠圓章（未通過用珊瑚色） */
 .stamp{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;
-  border:2px solid var(--ok);color:var(--ok);font-family:var(--kai);font-size:1.2rem;flex:none}
+  border:2px solid var(--ok);color:var(--ok);font-family:var(--serif);font-weight:700;font-size:1.2rem;flex:none}
 .stamp.fail{border-color:var(--mark);color:var(--mark)}
 
-@media (max-width:520px){h1{font-size:1.9rem}.brand span{display:none}}
+@media (max-width:520px){h1{font-size:1.75rem}.brand span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .site-footer{text-align:center;padding:0 16px 28px;color:var(--muted)}
 

@@ -6,8 +6,9 @@
     if (t.indexOf("$") >= 0) return esc(t);
     t = t.replace(/[０-９Ａ-Ｚａ-ｚ＋＝－（）／＜＞]/g, function (c) {
       return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
-    }).replace(/[−–]/g, "-").replace(/²/g, "^2").replace(/³/g, "^3");
-    var out = "", re = /[A-Za-z0-9+\-=()^×÷*\/.<>≤≥√π ,]+/g, last = 0, m;
+    }).replace(/[−–]/g, "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ]+/g, function (r) { return "^{" + r.replace(/./g, function (c) { return "0123456789+-=()ni".charAt("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ".indexOf(c)); }) + "}"; })
+      .replace(/[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₓ]+/g, function (r) { return "_{" + r.replace(/./g, function (c) { return "0123456789+-=()aex".charAt("₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₓ".indexOf(c)); }) + "}"; });
+    var out = "", re = /[A-Za-z0-9+\-=()^_{}×÷*\/.<>≤≥√π ,]+/g, last = 0, m;
     while ((m = re.exec(t))) {
       var raw = m[0], core = raw.replace(/^[\s,.]+|[\s,.]+$/g, "");
       if (!/[A-Za-z0-9]/.test(core)) continue;

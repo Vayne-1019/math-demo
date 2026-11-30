@@ -5,12 +5,12 @@
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin:18px 0}
 .card h2{margin-top:0}
 .card.understood{opacity:.55}
-.card a{color:var(--strong);text-decoration:none;font-family:var(--sans);font-size:1.25rem}
+.card a{color:var(--strong);text-decoration:none;font-family:var(--sans);font-size:1.15rem;font-weight:500;line-height:1.6}
 .card a:hover{color:var(--accent)}
 /* 錯題詳情的題目卡：大字置中，像攤在桌上的那一題 */
 #top.card{background:transparent;border:0;padding:32px 0 12px}#problem{text-align:center}
 #problem h2{font-size:.9rem;color:var(--muted);font-weight:400}
-#problem p.q{max-width:none;font-family:var(--sans);font-size:clamp(1.8rem,6vw,2.8rem);color:var(--strong);margin:.2em 0}
+#problem p.q{max-width:none;font-family:var(--sans);font-weight:500;font-size:clamp(1.6rem,5.5vw,2.4rem);color:var(--strong);margin:.2em 0}
 #problem .row{justify-content:center}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.between{justify-content:space-between}
@@ -39,3 +39,7 @@
 .attach a{display:block;border:1px solid var(--border);border-radius:12px;padding:6px;font-family:var(--sans);font-size:.85rem;color:var(--fg)}
 .attach img{width:100%;height:110px;object-fit:cover;border-radius:8px;display:block}
 .desc{white-space:pre-wrap;text-align:left;max-width:36em;margin:12px auto;padding:12px 16px;border-left:3px solid var(--accent);background:var(--surface2);border-radius:8px;font-size:.95rem}
+
+/* 卡片層級：題目（500 粗）＞資訊列（小、灰）＞標籤（更小） */
+#list .card .muted{font-size:.85rem;margin-top:4px}
+@media (max-width:520px){#list .card .row.between{flex-direction:column;align-items:flex-start}#list .card button{font-size:.85rem;padding:4px 12px}}
