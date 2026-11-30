@@ -76,14 +76,16 @@
     if (stuck) body.stuckStep = stuck.slice(0, 100);
     addMsg(text, true);
     ["b-hint", "b-sol", "b-ask"].forEach(function (i) { $(i).disabled = true; });
-    var done = function () { ["b-hint", "b-sol", "b-ask"].forEach(function (i) { $(i).disabled = false; }); };
-    B2.api("/problems/" + encodeURIComponent(pid) + "/chat", { method: "POST", body: body, timeoutMs: 30000 })
+    var enable = function () { ["b-hint", "b-sol", "b-ask"].forEach(function (i) { $(i).disabled = false; }); };
+    var wait = B2.thinking($("chat"), { onGiveUp: function () { enable(); $("chat-err").textContent = B2.GIVE_UP_MSG; } });
+    var done = function () { var ok = wait.stop(); if (ok) enable(); return ok; };
+    B2.api("/problems/" + encodeURIComponent(pid) + "/chat", { method: "POST", body: body, timeoutMs: 60000 })
       .then(function (res) {
-        done();
+        if (!done()) return;
         if (!res.ok) { $("chat-err").textContent = B2.errMsg(res) + "（可以再按一次重試）"; return; }
         addMsg(res.data.html, false);
         if (res.data.mode === "mock") $("chat-err").textContent = "";
-      }, function () { done(); $("chat-err").textContent = "網路不穩，AI 沒有回應，可以再按一次重試。"; });
+      }, function () { if (done()) $("chat-err").textContent = "網路不穩，AI 沒有回應，可以再按一次重試。"; });
   }
   $("b-hint").onclick = function () { chat("HINT", "請給我提示"); };
   $("b-sol").onclick = function () { chat("SOLUTION", "請給我詳解"); };
@@ -96,8 +98,12 @@
   // ---------- 同類題檢核 ----------
   $("b-new").onclick = function () {
     $("b-new").disabled = true;
-    B2.api("/problems/" + encodeURIComponent(pid) + "/check-question", { method: "POST", body: {}, timeoutMs: 30000 })
+    $("result").innerHTML = "";
+    var wait = B2.thinking($("result"), { label: "助理正在出題", onGiveUp: function () {
+      $("b-new").disabled = false; $("result").innerHTML = '<span class="err">' + B2.GIVE_UP_MSG + "</span>"; } });
+    B2.api("/problems/" + encodeURIComponent(pid) + "/check-question", { method: "POST", body: {}, timeoutMs: 60000 })
       .then(function (res) {
+        if (!wait.stop()) return;
         $("b-new").disabled = false;
         if (!res.ok) { $("result").innerHTML = '<span class="err">' + B2.esc(B2.errMsg(res)) + "（可以再試一次）</span>"; return; }
         currentCq = res.data.checkQuestionId;
@@ -105,7 +111,7 @@
         $("cq").hidden = false; $("result").innerHTML = ""; $("save").hidden = true;
         $("ans").value = ""; $("why").value = "";
         B2.renderMath($("cq-text"));
-      }, function () { $("b-new").disabled = false; $("result").innerHTML = '<span class="err">網路不穩，請再試一次。</span>'; });
+      }, function () { if (!wait.stop()) return; $("b-new").disabled = false; $("result").innerHTML = '<span class="err">網路不穩，請再試一次。</span>'; });
   };
 
   function validate() {

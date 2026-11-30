@@ -10,6 +10,7 @@
 </nav>
 {% block page %}{% endblock %}
 {{ b2_config|json_script:"b2-config" }}
+<script src="{% static 'student/quotes.js' %}"></script>
 <script src="{% static 'student/common.js' %}"></script>
 {% block scripts %}{% endblock %}
 {% endblock %}
