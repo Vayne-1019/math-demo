@@ -6,7 +6,7 @@ from rest_framework.response import Response
 
 from core.auth import auth
 from core.auth_api import ApiException
-from core.models import CheckAttempt, CheckQuestion, Problem, SelfMarkLog, Unit
+from core.models import Attachment, CheckAttempt, CheckQuestion, Problem, SelfMarkLog, Unit
 from core.schemas.ai import AiUnavailableError
 from core.schemas.api import (
     CheckQuestionRes,
@@ -17,6 +17,7 @@ from core.schemas.api import (
     SubmitAttemptReq,
 )
 from core.tags import TAG_VERSION
+from student.uploads import attachment_out
 
 from . import services
 from .answer import normalize_answer
@@ -30,7 +31,8 @@ def _me(request):
 def _summary(p: Problem) -> dict:
     last = p.attempts.order_by("-created_at").first()
     return ProblemSummary(
-        id=p.id, questionText=p.question_text, unitId=p.unit_id,
+        id=p.id, questionText=p.question_text, description=p.description,
+        attachments=[attachment_out(a) for a in p.files.order_by("created_at")], unitId=p.unit_id,
         unitTitle=p.unit.title if p.unit_id else None, tagIds=list(p.tag_ids or []),
         status=p.status, lastResult=last.result if last else None,
         createdAt=p.created_at.isoformat(), selfUnderstood=p.self_understood_at is not None,
@@ -53,12 +55,20 @@ def problems(request):
     user = _me(request)
     if request.method == "POST":
         req = CreateProblemReq.model_validate(request.data)
-        text = (req.confirmedOcrText or req.questionText).strip()
-        p = Problem.objects.create(
-            student_id=user.id, question_text=text, original_answer=req.originalAnswer,
-            confirmed_ocr_text=req.confirmedOcrText, attachment_id=req.attachmentId,
-            tag_ids=[], tag_version=TAG_VERSION,  # 錯因待判定
-        )
+        text = (req.confirmedOcrText or req.questionText).strip() or "（題目在附件中）"
+        ids = list(dict.fromkeys(req.attachmentIds + ([req.attachmentId] if req.attachmentId else [])))
+        # 只能掛自己上傳、還沒掛到別題的檔案
+        files = list(Attachment.objects.filter(id__in=ids, owner_id=user.id, problem__isnull=True))
+        if len(files) != len(ids):
+            raise ApiException("VALIDATION", "附件不存在或不能使用，請重新上傳")
+        with transaction.atomic():
+            p = Problem.objects.create(
+                student_id=user.id, question_text=text, original_answer=req.originalAnswer,
+                description=(req.description or "").strip() or None,
+                confirmed_ocr_text=req.confirmedOcrText, attachment_id=files[0].id if files else None,
+                tag_ids=[], tag_version=TAG_VERSION,  # 錯因待判定
+            )
+            Attachment.objects.filter(id__in=[f.id for f in files]).update(problem=p)
         return Response(_summary(p), status=201)
     qs = Problem.objects.filter(student_id=user.id).select_related("unit").order_by("-created_at")
     q = request.query_params

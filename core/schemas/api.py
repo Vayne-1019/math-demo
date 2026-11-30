@@ -7,7 +7,7 @@ JSON 欄位名稱維持 camelCase，與 v2 相同。DRF view 用法：
 from typing import Any, Literal, Optional
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
 from core.tags import ERROR_TAG_IDS
 
@@ -63,9 +63,19 @@ class SessionUser(S):
 
 # ---------- 錯題 ----------
 # GET /api/problems?unitId=&tagId=&status=   （只回本人）
+class AttachmentOut(S):
+    id: str
+    filename: str
+    mimeType: str
+    sizeBytes: int
+    url: str  # /api/attachments/<id>，讀取時後端再檢查權限
+
+
 class ProblemSummary(S):
     id: str
     questionText: str
+    description: Optional[str] = None  # 問題闡述
+    attachments: list[AttachmentOut] = []
     unitId: Optional[str]
     unitTitle: Optional[str]
     tagIds: list[str]
@@ -83,10 +93,18 @@ class SelfMarkReq(S):
 
 # POST /api/problems
 class CreateProblemReq(S):
-    questionText: str = Field(min_length=1, max_length=500)
+    questionText: str = Field(default="", max_length=500)  # 可空白，但此時必須有附件
+    description: Optional[str] = Field(default=None, max_length=2000)  # 問題闡述
     originalAnswer: Optional[str] = Field(default=None, max_length=200)
-    attachmentId: Optional[str] = None
+    attachmentId: Optional[str] = None  # 舊欄位，保留相容
+    attachmentIds: list[str] = Field(default=[], max_length=30)  # 先用 POST /api/uploads 上傳取得
     confirmedOcrText: Optional[str] = Field(default=None, max_length=500)
+
+    @model_validator(mode="after")
+    def _text_or_files(self):
+        if not self.questionText.strip() and not (self.confirmedOcrText or "").strip() and not self.attachmentIds and not self.attachmentId:
+            raise ValueError("請輸入題目，或上傳題目照片／PDF")
+        return self
 
 
 # ---------- 對話 ----------

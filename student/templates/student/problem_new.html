@@ -1,24 +1,28 @@
 {% extends "student/_student_base.html" %}
 {% load static %}
-{% block title %}新增錯題{% endblock %}
+{% block title %}我有問題{% endblock %}
 {% block page %}
-<h1>新增錯題</h1>
+<h1>我有問題</h1>
+<p class="muted">哪一題卡住都可以問，寫到一半也沒關係。拍照上傳或直接打字都可以。</p>
 <form id="f" class="card" novalidate>
-  <label for="q">題目</label>
-  <textarea id="q" rows="3" maxlength="500" required></textarea>
-  <label for="oa">原本的作答（選填）</label>
-  <textarea id="oa" rows="2" maxlength="200"></textarea>
-  <label for="photo">題目照片（選填）</label>
-  <input type="file" id="photo" accept="image/*">
-  <p class="muted">第一版尚未串接文字辨識：照片只在你的瀏覽器預覽，辨識結果為空，請手動輸入。</p>
-  <div id="preview"></div>
-  <div id="confirm" class="card" hidden>
-    <strong>辨識結果確認卡</strong>
-    <p class="muted">辨識結果：（空）。請在下方確認或自行輸入題目文字，確認後才會建立錯題。</p>
-    <label for="ocr">確認後的題目文字</label>
-    <textarea id="ocr" rows="3" maxlength="500"></textarea>
+  <label>題目照片或 PDF</label>
+  <div id="drop" class="drop" tabindex="0" role="button" aria-label="選擇或拖曳檔案">
+    <strong>把照片或 PDF 拖到這裡</strong>
+    <span class="muted">或點一下選擇檔案，可以一次選很多張</span>
+    <input type="file" id="files" accept="image/*,application/pdf" multiple hidden>
   </div>
-  <div class="row"><button type="submit" class="primary" id="go">確認並建立錯題</button></div>
+  <ul id="filelist" class="filelist"></ul>
+
+  <label for="q">題目（有上傳照片可以不打）</label>
+  <textarea id="q" rows="2" maxlength="500" placeholder="例如：計算 −3 ＋ 5"></textarea>
+
+  <label for="desc">我卡在哪裡？</label>
+  <textarea id="desc" rows="4" maxlength="2000" placeholder="說說你想到哪裡、哪一步不確定。例如：不知道正負號要怎麼決定。"></textarea>
+
+  <label for="oa">我當時寫的答案（選填）</label>
+  <input id="oa" maxlength="200" placeholder="例如：−8">
+
+  <div class="row" style="margin-top:16px"><button type="submit" class="primary" id="go">送出問題</button></div>
   <div id="msg" class="status" hidden aria-live="polite"></div>
 </form>
 {% endblock %}

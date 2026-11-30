@@ -37,18 +37,14 @@
     var headers = { Accept: "application/json" };
     var method = opts.method || "GET";
     if (method !== "GET") {
-      headers["Content-Type"] = "application/json";
+      if (!opts.form) headers["Content-Type"] = "application/json";  // 上傳檔案時交給瀏覽器設定 multipart
       headers["X-CSRFToken"] = B2.csrf();
     }
-    try {
-      var u = localStorage.getItem("b2.demoUser");
-      if (u) headers["X-Demo-User"] = u;
-    } catch (e) {}
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || 10000);
     return fetch(cfg.apiBase + path, {
       method: method, headers: headers, credentials: "same-origin", signal: ctrl.signal,
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      body: opts.form || (opts.body ? JSON.stringify(opts.body) : undefined),
     }).then(function (r) {
       clearTimeout(timer);
       return r.json().catch(function () { return null; }).then(function (data) {

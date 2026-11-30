@@ -88,3 +88,8 @@ MAIAGENT_CHATBOT_ID = env("MAIAGENT_CHATBOT_ID", default="")
 MAIAGENT_BASE_URL = env("MAIAGENT_BASE_URL", default="https://api.maiagent.ai/api/v1")
 AI_DAILY_CALL_LIMIT = env.int("AI_DAILY_CALL_LIMIT", default=300)
 WEBCHAT_EMBED_URL = env("WEBCHAT_EMBED_URL", default="")
+
+# 學生上傳的照片／PDF：存在不公開的資料夾，只透過 /api/attachments/<id> 經權限檢查後讀取
+PRIVATE_UPLOAD_DIR = Path(env("PRIVATE_UPLOAD_DIR", default=str(BASE_DIR / "uploads")))
+UPLOAD_MAX_BYTES = env.int("UPLOAD_MAX_BYTES", default=20 * 1024 * 1024)  # 每個檔案 20 MB
+DATA_UPLOAD_MAX_MEMORY_SIZE = UPLOAD_MAX_BYTES + 1024 * 1024

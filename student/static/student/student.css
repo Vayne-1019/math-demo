@@ -26,3 +26,16 @@
 #result p{margin:4px 0}
 .qlist{margin:8px 0 0;padding-left:1.2em}.qlist li{margin:4px 0}.qlist a{font-size:1.1rem}
 @media (max-width:480px){.card{padding:16px}.msg{max-width:100%}}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:28px 16px;border:1.5px dashed var(--border);border-radius:var(--r);cursor:pointer;text-align:center}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--surface2)}
+.filelist{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.filelist li{position:relative;border:1px solid var(--border);border-radius:12px;padding:6px;font-size:.8rem;overflow:hidden}
+.filelist img{width:100%;height:90px;object-fit:cover;border-radius:8px;display:block}
+.filelist .pdf{height:90px;display:grid;place-items:center;background:var(--surface2);border-radius:8px;font-weight:700;color:var(--mark)}
+.filelist .name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.filelist button{position:absolute;top:4px;right:4px;padding:0 8px;font-size:.8rem;background:var(--bg)}
+.filelist .st{color:var(--muted)}.filelist .st.err{color:var(--mark)}
+.attach{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0;text-align:left}
+.attach a{display:block;border:1px solid var(--border);border-radius:12px;padding:6px;font-family:var(--sans);font-size:.85rem;color:var(--fg)}
+.attach img{width:100%;height:110px;object-fit:cover;border-radius:8px;display:block}
+.desc{white-space:pre-wrap;text-align:left;max-width:36em;margin:12px auto;padding:12px 16px;border-left:3px solid var(--accent);background:var(--surface2);border-radius:8px;font-size:.95rem}

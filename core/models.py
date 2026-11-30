@@ -125,14 +125,18 @@ class Attachment(models.Model):
     mime_type = models.CharField(max_length=100)
     size_bytes = models.IntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
+    original_name = models.CharField(max_length=255, blank=True, default="")  # 學生上傳時的檔名（只顯示用）
+    # 一題可掛多個附件；上傳後、送出問題前為 null
+    problem = models.ForeignKey("Problem", null=True, blank=True, on_delete=models.CASCADE, related_name="files")
 
 
 class Problem(models.Model):
     id = IdField()
     student = models.ForeignKey(User, on_delete=models.PROTECT, related_name="problems")
     question_text = models.TextField()
-    attachment = models.ForeignKey(Attachment, null=True, blank=True, on_delete=models.SET_NULL)
+    attachment = models.ForeignKey(Attachment, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")  # 舊欄位：單一附件；新版用 Attachment.problem（可多個）
     original_answer = models.CharField(max_length=200, null=True, blank=True)  # 學生原題作答
+    description = models.TextField(null=True, blank=True)  # 問題闡述：學生自己說卡在哪、怎麼想
     confirmed_ocr_text = models.TextField(null=True, blank=True)  # 學生確認過的辨識內容
     unit = models.ForeignKey(Unit, null=True, blank=True, on_delete=models.PROTECT, related_name="problems")  # null = 單元待確認
     tag_ids = models.JSONField(default=list, blank=True)  # list[str]；空 = 錯因待判定。T10：原 ArrayField，為相容 SQLite 改 JSONField

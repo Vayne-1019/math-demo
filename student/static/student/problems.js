@@ -64,7 +64,7 @@
     var shown = items.filter(function (p) { return matches(p) && !(hide && p.selfUnderstood); });
     if (!shown.length) {
       list.innerHTML = '<div class="card">' + (items.length ? "沒有符合條件的錯題。" :
-        '目前還沒有錯題。<a href="/student/problems/new">新增第一題</a>') + "</div>";
+        '目前還沒有問題紀錄。<a href="/student/problems/new">有不會的題目？來問</a>') + "</div>";
       return;
     }
     list.innerHTML = shown.map(card).join("");

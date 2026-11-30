@@ -16,6 +16,11 @@
       (P.selfUnderstood ? ' <span class="badge">已理解・曾錯過</span>' : "") + " " +
       P.tagIds.map(function (t) { return '<span class="badge">' + B2.esc(B2.tagLabel(t)) + "</span>"; }).join(" ") + "</div>" +
       '<p class="q">' + B2.esc(P.questionText) + "</p>" +
+      (P.attachments && P.attachments.length ? '<div class="attach">' + P.attachments.map(function (a) {
+        var img = /^image\//.test(a.mimeType) ? '<img alt="" src="' + B2.esc(a.url) + '">' : "";
+        return '<a href="' + B2.esc(a.url) + '" target="_blank" rel="noopener">' + img + B2.esc(a.filename) + "</a>";
+      }).join("") + "</div>" : "") +
+      (P.description ? '<div class="desc">我卡在：' + B2.esc(P.description) + "</div>" : "") +
       '<div class="row"><button type="button" id="b-und">' + (P.selfUnderstood ? "取消標記" : "我已理解這個觀念") + "</button></div>";
     $("attempts").textContent = P.lastResult
       ? "最近一次檢核結果：" + B2.resultLabel[P.lastResult] + "（歷次明細待後端詳情 API，待確認）"
