@@ -101,3 +101,14 @@ def test_other_student_cannot_touch_problem(seeded_db, client_as):
     r = _post(client_as("student-b"), f"/api/problems/{p.id}/understood", {"understood": True})
     assert r.status_code in (403, 404)
     assert _post(Client(), f"/api/problems/{p.id}/understood", {"understood": True}).status_code == 401
+
+
+def test_units_from_bank_in_page_config(seeded_db, client_as):
+    import re
+
+    html = client_as("student-a").get("/student/problems").content.decode()
+    cfg = json.loads(re.search(r'<script id="b2-config" type="application/json">(.*?)</script>', html, re.DOTALL).group(1))
+    ids = [u["id"] for u in cfg["units"]]
+    assert ids[:2] == ["7A-1-1", "7A-1-2"] and "9B-1-1" in ids
+    assert [g["label"] for g in cfg["grades"]] == ["一上", "一下", "二上", "二下", "三上", "三下"]
+    assert 'id="f-grade"' in html

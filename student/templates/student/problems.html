@@ -4,7 +4,8 @@
 {% block page %}
 <h1>我的錯題本</h1>
 <div class="card row">
-  <label>單元 <select id="f-unit"><option value="">全部</option></select></label>
+  <label>年級 <select id="f-grade"><option value="">全部</option></select></label>
+  <label>單元 <select id="f-unit"><option value="">全部單元</option></select></label>
   <label>標籤
     <select id="f-tag"><option value="">全部</option>
       {% for t in tags %}<option value="{{ t.id }}">{{ t.label }}</option>{% endfor %}

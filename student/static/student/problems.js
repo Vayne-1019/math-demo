@@ -3,13 +3,47 @@
   var list = document.getElementById("list");
   var items = [];
 
-  function qs() {
-    var p = [];
-    ["unit", "tag", "status"].forEach(function (k) {
-      var v = document.getElementById("f-" + k).value;
-      if (v) p.push((k === "unit" ? "unitId" : k === "tag" ? "tagId" : "status") + "=" + encodeURIComponent(v));
+  var cfg = B2.cfg;
+  var units = cfg.units || [];
+  var unitById = {};
+  units.forEach(function (u) { unitById[u.id] = u; });
+  function $(id) { return document.getElementById(id); }
+
+  // 篩選全部在瀏覽器做：一次載入自己的錯題，選單後面的（數字）才算得出來
+  function matches(p, skip) {
+    var g = $("f-grade").value, u = $("f-unit").value, t = $("f-tag").value, st = $("f-status").value;
+    if (skip !== "grade" && g && (p.unitId || "").slice(0, 2) !== g) return false;
+    if (skip !== "unit" && skip !== "grade" && u && p.unitId !== u) return false;
+    if (t && p.tagIds.indexOf(t) < 0) return false;
+    if (st && p.status !== st) return false;
+    return true;
+  }
+  function countBy(keyFn, skip) {
+    var c = {};
+    items.forEach(function (p) { if (matches(p, skip)) { var k = keyFn(p); c[k] = (c[k] || 0) + 1; } });
+    return c;
+  }
+
+  function fillFilters() {
+    var gSel = $("f-grade"), uSel = $("f-unit"), g = gSel.value, u = uSel.value;
+    var gc = countBy(function (p) { return (p.unitId || "").slice(0, 2); }, "grade");
+    var total = 0; Object.keys(gc).forEach(function (k) { total += gc[k]; });
+    gSel.innerHTML = '<option value="">全部（' + total + "）</option>" + (cfg.grades || []).map(function (x) {
+      return '<option value="' + x.id + '">' + x.label + "（" + (gc[x.id] || 0) + "）</option>";
+    }).join("");
+    gSel.value = g;
+    // 單元：依章分組，只列所選年級；顯示本人在該單元的錯題數
+    var uc = countBy(function (p) { return p.unitId || ""; }, "unit");
+    var html = '<option value="">全部單元</option>', chapter = null;
+    units.forEach(function (x) {
+      if (g && x.grade !== g) return;
+      var label = (cfg.grades || []).filter(function (y) { return y.id === x.grade; })[0];
+      var head = (g ? "" : (label ? label.label + " " : "")) + x.chapter;
+      if (head !== chapter) { html += (chapter ? "</optgroup>" : "") + '<optgroup label="' + B2.esc(head) + '">'; chapter = head; }
+      html += '<option value="' + x.id + '">' + B2.esc(x.section + " " + x.title) + "（" + (uc[x.id] || 0) + "）</option>";
     });
-    return p.length ? "?" + p.join("&") : "";
+    uSel.innerHTML = html + (chapter ? "</optgroup>" : "");
+    uSel.value = (u && (!g || u.slice(0, 2) === g)) ? u : "";
   }
 
   function card(p) {
@@ -26,7 +60,8 @@
 
   function render() {
     var hide = document.getElementById("f-hide").checked;
-    var shown = items.filter(function (p) { return !(hide && p.selfUnderstood); });
+    fillFilters();
+    var shown = items.filter(function (p) { return matches(p) && !(hide && p.selfUnderstood); });
     if (!shown.length) {
       list.innerHTML = '<div class="card">' + (items.length ? "沒有符合條件的錯題。" :
         '目前還沒有錯題。<a href="/student/problems/new">新增第一題</a>') + "</div>";
@@ -36,23 +71,10 @@
     B2.renderMath(list);
   }
 
-  function fillUnits() {
-    var sel = document.getElementById("f-unit");
-    if (sel.options.length > 1) return;
-    var seen = {};
-    items.forEach(function (p) {
-      if (p.unitId && !seen[p.unitId]) {
-        seen[p.unitId] = 1;
-        var o = document.createElement("option");
-        o.value = p.unitId; o.textContent = p.unitTitle || p.unitId; sel.appendChild(o);
-      }
-    });
-  }
-
   function load() {
-    return B2.api("/problems" + qs()).then(function (res) {
+    return B2.api("/problems").then(function (res) {
       if (!res.ok) { list.innerHTML = '<div class="card err">' + B2.esc(B2.errMsg(res)) + "</div>"; return; }
-      items = res.data; fillUnits(); render();
+      items = res.data; render();
     }, function () { list.innerHTML = '<div class="card err">網路不穩，請重新整理。</div>'; });
   }
 
@@ -73,7 +95,7 @@
       }, function () { alert("網路不穩，尚未更新。"); btn.disabled = false; });
   });
 
-  ["unit", "tag", "status"].forEach(function (k) { document.getElementById("f-" + k).addEventListener("change", load); });
+  ["grade", "unit", "tag", "status"].forEach(function (k) { $("f-" + k).addEventListener("change", render); });
   document.getElementById("f-hide").addEventListener("change", render);
   load();
   B2.loadVideos(document.getElementById("videos"));
