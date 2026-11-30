@@ -17,6 +17,7 @@ from core.models import (
     ClassTeacher,
     ErrorTag,
     Problem,
+    StudentQuestion,
     Unit,
     UnitVideo,
     User,
@@ -58,6 +59,35 @@ def _seed_history(prob, p: dict) -> None:
         CheckAttempt.objects.filter(id=at.id).update(created_at=when)
 
 
+def _seed_questions(data: dict, users: dict, refresh: bool) -> None:
+    """展示學生的提問紀錄（老師端「學生提問與使用狀況」用）。
+    已經有就略過；refresh=True 時只刪掉展示學生的提問紀錄，依「現在」重新計時再建一次，讓「本週」永遠有內容。"""
+    demo_ids = [u.id for u in users.values() if u.is_demo and u.role == "STUDENT"]
+    existing = StudentQuestion.objects.filter(student_id__in=demo_ids)
+    if existing.exists() and not refresh:
+        return
+    existing.delete()
+    probs = {(p.student_id, p.question_text): p for p in Problem.objects.filter(student_id__in=demo_ids)}
+    for p in data.get("problems", []):
+        student = users.get(p["student"])
+        prob = probs.get((student.id, p["questionText"])) if student else None
+        if prob is None:
+            continue
+        for i, q in enumerate(p.get("questions", [])):
+            row = StudentQuestion.objects.create(student=student, problem=prob, action=q["action"],
+                                                 stuck_step=q.get("stuckStep"), message=q["message"])
+            StudentQuestion.objects.filter(id=row.id).update(created_at=_ago(q["daysAgo"], 19) + timedelta(minutes=i))
+    now = timezone.now()
+    for q in data.get("recentQuestions", []):
+        student = users.get(q["student"])
+        prob = probs.get((student.id, q["problem"])) if student else None
+        if prob is None:
+            continue
+        row = StudentQuestion.objects.create(student=student, problem=prob, action=q["action"],
+                                             stuck_step=q.get("stuckStep"), message=q["message"])
+        StudentQuestion.objects.filter(id=row.id).update(created_at=now - timedelta(minutes=q["minutesAgo"]))
+
+
 @transaction.atomic
 def load_catalog(path: Path = SEED_PATH) -> dict:
     """只載入單元目錄與錯因標籤（正式環境用，不建立任何展示帳號）。可重複執行。"""
@@ -74,7 +104,7 @@ def load_catalog(path: Path = SEED_PATH) -> dict:
 
 
 @transaction.atomic
-def load_seed(path: Path = SEED_PATH, reset_passwords: bool = False) -> dict:
+def load_seed(path: Path = SEED_PATH, reset_passwords: bool = False, refresh_activity: bool = False) -> dict:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     for t in ERROR_TAGS:
         ErrorTag.objects.update_or_create(
@@ -121,6 +151,7 @@ def load_seed(path: Path = SEED_PATH, reset_passwords: bool = False) -> dict:
         )
         if created:
             _seed_history(prob, p)
+    _seed_questions(data, users, refresh_activity)
     return {
         "users": User.objects.count(),
         "classes": Class.objects.count(),

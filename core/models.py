@@ -243,6 +243,22 @@ class AiMessage(models.Model):
         indexes = [models.Index(fields=["student", "thread_key", "created_at"])]
 
 
+class StudentQuestion(models.Model):
+    """學生每次問 AI 的紀錄（老師端「學生提問與使用狀況」用）。只存學生寫的內容，不存 AI 回覆。
+    AI 成功回覆後才寫入，所以被上限擋下或失敗的不算一次使用。"""
+
+    id = IdField()
+    student = models.ForeignKey(User, on_delete=models.CASCADE, related_name="questions")
+    problem = models.ForeignKey(Problem, null=True, blank=True, on_delete=models.CASCADE, related_name="questions")
+    action = models.CharField(max_length=20)  # ASK | HINT | SOLUTION | FOLLOW_UP
+    stuck_step = models.CharField(max_length=100, null=True, blank=True)  # 學生選的「我卡在…」
+    message = models.CharField(max_length=1000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["student", "created_at"])]
+
+
 class UsageLog(models.Model):
     id = IdField()
     user = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL)
@@ -255,6 +271,7 @@ class UsageLog(models.Model):
     model = models.CharField(max_length=100, null=True, blank=True)
     ok = models.BooleanField()
     error_code = models.CharField(max_length=50, null=True, blank=True)
+    error_detail = models.CharField(max_length=300, null=True, blank=True)  # 錯誤細節（例如 usage limits），不含金鑰
     created_at = models.DateTimeField(auto_now_add=True)
 
 

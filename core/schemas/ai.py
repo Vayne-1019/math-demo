@@ -78,6 +78,7 @@ class AiClient(Protocol):
 class AiUnavailableError(Exception):
     """AI 失敗時丟出，呼叫端依 D4 處理（待覆核），不得假裝成功。"""
 
-    def __init__(self, code: str, message: str):
+    def __init__(self, code: str, message: str, detail: Optional[str] = None):
         super().__init__(message)
         self.code = code  # 例：TIMEOUT、HTTP_5XX、BAD_OUTPUT、NO_API_KEY
+        self.detail = detail  # 平台回的錯誤原文（例如 usage limits），只寫進管理者用量紀錄，不給學生看

@@ -1,0 +1,93 @@
+"""老師端「學生提問與使用狀況」：權限、期間切換、內容（只顯示學生寫的）、展示資料可重跑。"""
+import json
+from datetime import timedelta
+
+from django.core.management import call_command
+from django.test import Client
+from django.utils import timezone
+
+from accounts import services as acc
+from core.models import AiMessage, Problem, StudentQuestion, User
+
+
+def _as(login):
+    c = Client()
+    c.cookies[acc.COOKIE_NAME] = acc._create_session(User.objects.get(login_id=login))
+    return c
+
+
+def test_only_own_class(seeded_db):
+    assert _as("teacher-1").get("/teacher/classes/class-7a/usage").status_code == 200
+    assert _as("teacher-1").get("/teacher/classes/class-7b/usage").status_code == 403  # 他班
+    assert _as("student-a").get("/teacher/classes/class-7a/usage").status_code == 403  # 學生不能看
+    assert Client().get("/teacher/classes/class-7a/usage").status_code == 401
+    assert _as("admin-1").get("/teacher/classes/class-7b/usage").status_code == 200
+
+
+def test_chat_is_recorded_and_shown_without_ai_reply(seeded_db, client_as):
+    p = Problem.objects.filter(student__login_id="student-a").first()
+    r = client_as("student-a").post(f"/api/problems/{p.id}/chat", content_type="application/json",
+                                    data=json.dumps({"message": "為什麼不是 −8", "action": "FOLLOW_UP",
+                                                     "stuckStep": "符號判斷"}))
+    assert r.status_code == 200
+    q = StudentQuestion.objects.get()
+    assert (q.action, q.stuck_step, q.message) == ("FOLLOW_UP", "符號判斷", "為什麼不是 −8")
+    html = _as("teacher-1").get("/teacher/classes/class-7a/usage").content.decode()
+    assert "學生提問與使用狀況" in html and "為什麼不是 −8" in html and "我卡在：符號判斷" in html
+    assert "模擬回覆" not in html  # 不顯示 AI 回覆
+    AiMessage.objects.all().delete()
+
+
+def test_period_week_vs_30_days_and_counts(seeded_db):
+    from teacher import services
+
+    sa = User.objects.get(login_id="student-a")
+    p = Problem.objects.filter(student=sa).first()
+    for action, days in [("HINT", 0), ("SOLUTION", 0), ("FOLLOW_UP", 0), ("HINT", 20)]:
+        q = StudentQuestion.objects.create(student=sa, problem=p, action=action, stuck_step="符號判斷", message="m")
+        StudentQuestion.objects.filter(id=q.id).update(created_at=timezone.now() - timedelta(days=days))
+    week = services.class_usage(list(services.class_students("class-7a")), "week")
+    row = next(r for r in week["rows"] if r["id"] == sa.id)
+    assert (row["hint"], row["solution"], row["followUp"]) == (1, 1, 1)
+    assert row["topStuck"] == [("符號判斷", 3)] and row["lastUsed"] is not None
+    month = services.class_usage(list(services.class_students("class-7a")), "30d")
+    assert next(r for r in month["rows"] if r["id"] == sa.id)["hint"] == 2
+    html = _as("teacher-1").get("/teacher/classes/class-7a/usage?period=30d").content.decode()
+    assert 'aria-pressed="true">近 30 天' in html
+    assert _as("teacher-1").get("/teacher/classes/class-7a/usage?period=bogus").status_code == 200
+
+
+def test_demo_seed_fills_usage_and_refresh_is_idempotent(db):
+    from teacher import services
+
+    call_command("seed_demo")
+    n = StudentQuestion.objects.count()
+    assert n >= 30
+    call_command("seed_demo")
+    assert StudentQuestion.objects.count() == n  # 已存在就略過
+    call_command("seed_demo", "--refresh-activity")
+    assert StudentQuestion.objects.count() == n  # 重新計時，不會變多
+    klass = "class-7a"
+    data = services.class_usage(list(services.class_students(klass)), "week")
+    assert data["totalQuestions"] > 0 and data["topStuck"]  # 本週一定有內容
+    data30 = services.class_usage(list(services.class_students(klass)), "30d")
+    assert data30["topStuck"][0][0] == "符號判斷" and data30["topUnits"] and len(data30["rows"]) == 5
+    assert all(len(r["recent"]) <= 5 for r in data30["rows"])
+
+
+def test_admin_usage_has_label_and_error_detail(seeded_db):
+    from core.models import UsageLog
+
+    UsageLog.objects.create(purpose="chat", mode="real", ok=False, error_code="USAGE_LIMIT",
+                            error_detail="You have reached your specified API usage limits.")
+    html = _as("admin-1").get("/admin/usage").content.decode()
+    assert "系統用量（管理者用）" in html and "usage limits" in html
+
+
+def test_pending_checks_do_not_count_as_failed(db):
+    from teacher import services
+
+    call_command("seed_demo")
+    rows = services.class_usage(list(services.class_students("class-7a")), "30d")["rows"]
+    c = next(r for r in rows if r["name"].startswith("林小芳"))
+    assert c["passRate"] is None and c["pendingChecks"] == 2

@@ -542,7 +542,21 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "符號判斷",
+     "message": "請給我提示",
+     "daysAgo": 13
+    },
+    {
+     "action": "FOLLOW_UP",
+     "stuckStep": "符號判斷",
+     "message": "為什麼不是 −8？兩個數加起來不是 8 嗎？",
+     "daysAgo": 12
+    }
+   ]
   },
   {
    "student": "student-a",
@@ -571,7 +585,8 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": []
   },
   {
    "student": "student-a",
@@ -606,7 +621,15 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "數線方向",
+     "message": "請給我提示",
+     "daysAgo": 10
+    }
+   ]
   },
   {
    "student": "student-a",
@@ -639,7 +662,15 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "不知道用哪個規則",
+     "message": "請給我提示",
+     "daysAgo": 5
+    }
+   ]
   },
   {
    "student": "student-a",
@@ -655,7 +686,8 @@
    "assists": [],
    "checks": [],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": []
   },
   {
    "student": "student-b",
@@ -707,7 +739,33 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "符號判斷",
+     "message": "請給我提示",
+     "daysAgo": 12
+    },
+    {
+     "action": "HINT",
+     "stuckStep": "符號判斷",
+     "message": "請給我提示",
+     "daysAgo": 12
+    },
+    {
+     "action": "FOLLOW_UP",
+     "stuckStep": "符號判斷",
+     "message": "我還是不懂答案的正負號要跟誰",
+     "daysAgo": 11
+    },
+    {
+     "action": "FOLLOW_UP",
+     "stuckStep": "符號判斷",
+     "message": "是看哪個數比較大嗎？",
+     "daysAgo": 8
+    }
+   ]
   },
   {
    "student": "student-b",
@@ -742,7 +800,15 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "符號判斷",
+     "message": "請給我提示",
+     "daysAgo": 10
+    }
+   ]
   },
   {
    "student": "student-b",
@@ -782,7 +848,21 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "符號判斷",
+     "message": "請給我提示",
+     "daysAgo": 7
+    },
+    {
+     "action": "SOLUTION",
+     "stuckStep": null,
+     "message": "我還是不會，請給我詳解",
+     "daysAgo": 6
+    }
+   ]
   },
   {
    "student": "student-b",
@@ -817,7 +897,21 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "不知道用哪個規則",
+     "message": "請給我提示",
+     "daysAgo": 5
+    },
+    {
+     "action": "FOLLOW_UP",
+     "stuckStep": "不知道用哪個規則",
+     "message": "兩個都是負的也要相減嗎",
+     "daysAgo": 4
+    }
+   ]
   },
   {
    "student": "student-b",
@@ -833,7 +927,8 @@
    "assists": [],
    "checks": [],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": []
   },
   {
    "student": "student-b",
@@ -849,7 +944,8 @@
    "assists": [],
    "checks": [],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": []
   },
   {
    "student": "student-c",
@@ -876,7 +972,15 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "ASK",
+     "stuckStep": null,
+     "message": "答案是多少",
+     "daysAgo": 10
+    }
+   ]
   },
   {
    "student": "student-c",
@@ -890,7 +994,8 @@
    "assists": [],
    "checks": [],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": []
   },
   {
    "student": "student-c",
@@ -917,7 +1022,8 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": []
   },
   {
    "student": "student-c",
@@ -931,7 +1037,8 @@
    "assists": [],
    "checks": [],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": []
   },
   {
    "student": "student-d",
@@ -976,7 +1083,27 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "不知道用哪個規則",
+     "message": "請給我提示",
+     "daysAgo": 13
+    },
+    {
+     "action": "HINT",
+     "stuckStep": "符號判斷",
+     "message": "請給我提示",
+     "daysAgo": 13
+    },
+    {
+     "action": "SOLUTION",
+     "stuckStep": null,
+     "message": "我還是不會，請給我詳解",
+     "daysAgo": 13
+    }
+   ]
   },
   {
    "student": "student-d",
@@ -1016,7 +1143,21 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "不知道用哪個規則",
+     "message": "請給我提示",
+     "daysAgo": 10
+    },
+    {
+     "action": "SOLUTION",
+     "stuckStep": null,
+     "message": "我還是不會，請給我詳解",
+     "daysAgo": 10
+    }
+   ]
   },
   {
    "student": "student-d",
@@ -1061,7 +1202,33 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "看不懂題目",
+     "message": "請給我提示",
+     "daysAgo": 7
+    },
+    {
+     "action": "HINT",
+     "stuckStep": "符號判斷",
+     "message": "請給我提示",
+     "daysAgo": 7
+    },
+    {
+     "action": "SOLUTION",
+     "stuckStep": null,
+     "message": "我還是不會，請給我詳解",
+     "daysAgo": 7
+    },
+    {
+     "action": "FOLLOW_UP",
+     "stuckStep": "看不懂題目",
+     "message": "(−2)⁴ 跟 −2⁴ 有什麼不一樣？",
+     "daysAgo": 7
+    }
+   ]
   },
   {
    "student": "student-d",
@@ -1099,7 +1266,27 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "不知道用哪個規則",
+     "message": "請給我提示",
+     "daysAgo": 4
+    },
+    {
+     "action": "SOLUTION",
+     "stuckStep": null,
+     "message": "我還是不會，請給我詳解",
+     "daysAgo": 4
+    },
+    {
+     "action": "FOLLOW_UP",
+     "stuckStep": "不知道用哪個規則",
+     "message": "指數相除是相減還是相除？",
+     "daysAgo": 4
+    }
+   ]
   },
   {
    "student": "student-d",
@@ -1126,7 +1313,21 @@
    ],
    "checks": [],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": [
+    {
+     "action": "HINT",
+     "stuckStep": "計算",
+     "message": "請給我提示",
+     "daysAgo": 2
+    },
+    {
+     "action": "SOLUTION",
+     "stuckStep": null,
+     "message": "我還是不會，請給我詳解",
+     "daysAgo": 2
+    }
+   ]
   },
   {
    "student": "student-e",
@@ -1155,7 +1356,8 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": []
   },
   {
    "student": "student-e",
@@ -1184,7 +1386,8 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": 4
+   "understoodDaysAgo": 4,
+   "questions": []
   },
   {
    "student": "student-e",
@@ -1213,7 +1416,98 @@
     }
    ],
    "description": null,
-   "understoodDaysAgo": null
+   "understoodDaysAgo": null,
+   "questions": []
+  }
+ ],
+ "recentQuestions": [
+  {
+   "student": "student-b",
+   "problem": "計算 (−15)＋9",
+   "action": "HINT",
+   "stuckStep": "符號判斷",
+   "message": "請給我提示",
+   "minutesAgo": 25
+  },
+  {
+   "student": "student-b",
+   "problem": "計算 (−15)＋9",
+   "action": "FOLLOW_UP",
+   "stuckStep": "符號判斷",
+   "message": "所以答案是負的嗎？為什麼？",
+   "minutesAgo": 22
+  },
+  {
+   "student": "student-b",
+   "problem": "計算 7−(−3)",
+   "action": "HINT",
+   "stuckStep": "不知道用哪個規則",
+   "message": "請給我提示",
+   "minutesAgo": 90
+  },
+  {
+   "student": "student-a",
+   "problem": "計算 (−2)³",
+   "action": "HINT",
+   "stuckStep": "符號判斷",
+   "message": "請給我提示",
+   "minutesAgo": 45
+  },
+  {
+   "student": "student-a",
+   "problem": "計算 (−2)³",
+   "action": "FOLLOW_UP",
+   "stuckStep": "符號判斷",
+   "message": "負數乘三次是正的還是負的？",
+   "minutesAgo": 40
+  },
+  {
+   "student": "student-d",
+   "problem": "計算 (−36)÷(−4)×(−2)",
+   "action": "HINT",
+   "stuckStep": "計算",
+   "message": "請給我提示",
+   "minutesAgo": 130
+  },
+  {
+   "student": "student-d",
+   "problem": "計算 (−36)÷(−4)×(−2)",
+   "action": "SOLUTION",
+   "stuckStep": null,
+   "message": "我還是不會，請給我詳解",
+   "minutesAgo": 120
+  },
+  {
+   "student": "student-d",
+   "problem": "計算 (−36)÷(−4)×(−2)",
+   "action": "FOLLOW_UP",
+   "stuckStep": "計算",
+   "message": "乘除要從左邊先算嗎？",
+   "minutesAgo": 115
+  },
+  {
+   "student": "student-c",
+   "problem": "計算 5² − 3²",
+   "action": "ASK",
+   "stuckStep": null,
+   "message": "直接告訴我答案",
+   "minutesAgo": 60
+  },
+  {
+   "student": "student-c",
+   "problem": "計算 5² − 3²",
+   "action": "HINT",
+   "stuckStep": "看不懂題目",
+   "message": "請給我提示",
+   "minutesAgo": 58
+  },
+  {
+   "student": "student-e",
+   "problem": "計算 (−1)¹⁰¹",
+   "action": "FOLLOW_UP",
+   "stuckStep": null,
+   "message": "奇數次方都是負的嗎？想確認一下",
+   "minutesAgo": 200
   }
  ]
 }

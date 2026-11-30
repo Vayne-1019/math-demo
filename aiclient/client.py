@@ -98,7 +98,7 @@ class LoggedAiClient:
         except AiUnavailableError as e:
             UsageLog.objects.create(user_id=user_id, purpose=purpose, mode=self.mode,
                                     latency_ms=int((time.monotonic() - t0) * 1000), ok=False,
-                                    error_code=e.code[:50])
+                                    error_code=e.code[:50], error_detail=(e.detail or str(e))[:300])
             raise
         reply: AiReply = result[1] if isinstance(result, tuple) else result
         u = reply.usage

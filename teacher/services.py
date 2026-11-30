@@ -327,3 +327,68 @@ def render_parent_pdf(student_id: str) -> bytes:
     footer()
     c.save()
     return buf.getvalue()
+
+
+# ---------- 學生提問與使用狀況（老師看自己班） ----------
+ACTION_LABEL = {"HINT": "提示", "SOLUTION": "看詳解", "FOLLOW_UP": "追問", "ASK": "追問"}
+PERIODS = {"week": "本週", "30d": "近 30 天"}
+
+
+def period_start(period: str):
+    """本週＝台北時間這週一 00:00；近 30 天＝現在往前 30 天。"""
+    from datetime import datetime, time, timedelta
+
+    from django.utils import timezone
+
+    now = timezone.localtime()
+    if period == "30d":
+        return now - timedelta(days=30)
+    monday = now.date() - timedelta(days=now.weekday())
+    return datetime.combine(monday, time.min, tzinfo=now.tzinfo)
+
+
+def class_usage(students: list, period: str = "week") -> dict:
+    """students：已通過權限檢查的本班學生。只讀學生寫的內容（我卡在…、問題文字），不含 AI 回覆。"""
+    from collections import Counter
+
+    from core.models import StudentQuestion
+
+    start = period_start(period)
+    ids = [s.id for s in students]
+    qs = list(StudentQuestion.objects.filter(student_id__in=ids, created_at__gte=start)
+              .select_related("problem__unit").order_by("-created_at"))
+    probs = list(Problem.objects.filter(student_id__in=ids, created_at__gte=start).select_related("unit"))
+    atts = list(CheckAttempt.objects.filter(problem__student_id__in=ids, created_at__gte=start)
+                .select_related("problem"))
+    rows = []
+    for s in students:
+        mine = [q for q in qs if q.student_id == s.id]
+        acts = Counter(ACTION_LABEL.get(q.action, "追問") for q in mine)
+        my_atts = [a for a in atts if a.problem.student_id == s.id]
+        passed = sum(1 for a in my_atts if a.result == CheckResult.PASSED)
+        decided = sum(1 for a in my_atts if a.result in (CheckResult.PASSED, CheckResult.FAILED))
+        pending = sum(1 for a in my_atts if a.result == CheckResult.PENDING_REVIEW)
+        rows.append({
+            "id": s.id, "name": s.display_name,
+            "hint": acts.get("提示", 0), "solution": acts.get("看詳解", 0), "followUp": acts.get("追問", 0),
+            "problems": sum(1 for p in probs if p.student_id == s.id),
+            # 通過率只算已判定（通過／未通過）的檢核；待覆核另外列，不當成沒過
+            "passRate": round(passed * 100 / decided) if decided else None,
+            "checks": decided, "pendingChecks": pending,
+            "topStuck": Counter(q.stuck_step for q in mine if q.stuck_step).most_common(3),
+            "lastUsed": mine[0].created_at if mine else None,
+            "recent": [{"action": ACTION_LABEL.get(q.action, "追問"), "stuck": q.stuck_step, "message": q.message,
+                        "problem": q.problem.question_text if q.problem_id else "", "at": q.created_at}
+                       for q in mine[:5]],
+        })
+    rows.sort(key=lambda r: r["hint"] + r["solution"] + r["followUp"], reverse=True)
+    tag_counter = Counter(t for p in probs for t in (p.tag_ids or []))
+    unit_counter = Counter(q.problem.unit.title for q in qs if q.problem_id and q.problem.unit_id)
+    return {
+        "period": period, "periodLabel": PERIODS.get(period, "本週"), "start": start,
+        "rows": rows,
+        "topStuck": Counter(q.stuck_step for q in qs if q.stuck_step).most_common(5),
+        "topTags": [(TAG_LABELS.get(t, t), n) for t, n in tag_counter.most_common(5)],
+        "topUnits": unit_counter.most_common(5),
+        "totalQuestions": len(qs),
+    }

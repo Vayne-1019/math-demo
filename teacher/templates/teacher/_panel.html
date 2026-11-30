@@ -6,6 +6,7 @@
 .rv select{width:auto;max-width:100%}
 .rv-files{display:flex;gap:8px;flex-wrap:wrap}.rv-files img{height:110px;border-radius:8px;border:1px solid var(--border)}
 </style>
+<div id="usage" hx-get="/teacher/classes/{{ classId }}/usage" hx-trigger="load" hx-swap="innerHTML"><p class="muted">載入學生提問與使用狀況…</p></div>
 <section>
   <h2>班級摘要 <span class="badge">展示資料</span></h2>
   <div class="tcard"><b>{{ summary.problemCount }}</b>錯題數</div>

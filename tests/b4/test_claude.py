@@ -178,3 +178,20 @@ def test_usage_limit_has_clear_code(student):
     with pytest.raises(AiUnavailableError) as e:
         ClaudeAiClient(client=FakeSDK([err])).chat(student_id=student.id, conversation_id=None, message="hi")
     assert e.value.code == "USAGE_LIMIT"
+
+
+def test_usage_limit_detail_is_logged_for_admin(settings, seeded_db, client_as, monkeypatch):
+    settings.AI_MODE, settings.ANTHROPIC_API_KEY = "claude", "test-key-not-real"
+    req = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    msg = "You have reached your specified API usage limits."
+    err = anthropic.BadRequestError(msg, response=httpx.Response(400, request=req),
+                                    body={"type": "error", "error": {"type": "invalid_request_error", "message": msg}})
+    monkeypatch.setattr("aiclient.claude.anthropic.Anthropic", lambda **kw: FakeSDK([err]))
+    from core.models import Problem
+
+    p = Problem.objects.filter(student__login_id="student-a").first()
+    r = client_as("student-a").post(f"/api/problems/{p.id}/chat", content_type="application/json",
+                                    data=json.dumps({"message": "hi", "action": "HINT"}))
+    assert r.status_code == 503 and "額度" in r.json()["error"]["message"]
+    log = UsageLog.objects.get(ok=False)
+    assert log.error_code == "USAGE_LIMIT" and "usage limits" in log.error_detail

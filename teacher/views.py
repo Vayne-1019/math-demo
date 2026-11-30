@@ -101,6 +101,18 @@ def class_panel(request, class_id):
 
 
 @_guard
+def class_usage(request, class_id):
+    """學生提問與使用狀況（HTMX 片段）。後端檢查：老師只能看自己被授權的班級。"""
+    user = auth.require_role(request, ROLES)
+    auth.assert_can_access_class(user, class_id)
+    period = request.GET.get("period", "week")
+    if period not in services.PERIODS:
+        period = "week"
+    ctx = services.class_usage(list(services.class_students(class_id)), period)
+    return render(request, "teacher/_usage.html", {**ctx, "classId": class_id, "periods": services.PERIODS})
+
+
+@_guard
 @require_http_methods(["POST"])
 def review_submit(request):
     """表單送出覆核；成功後回傳更新後的班級面板。"""

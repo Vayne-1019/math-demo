@@ -14,7 +14,7 @@ from rest_framework.response import Response
 
 from core.auth import auth
 from core.auth_api import ApiException
-from core.models import AiConversation, AssistEvent, Problem, UsageLog
+from core.models import AiConversation, AssistEvent, Problem, StudentQuestion, UsageLog
 from core.schemas.ai import AiUnavailableError
 from core.schemas.api import ChatReq, ChatRes, CitationOut
 
@@ -91,6 +91,9 @@ def problem_chat(request, problem_id):
     if reply.conversation_id and conv.maiagent_conversation_id != reply.conversation_id:
         conv.maiagent_conversation_id = reply.conversation_id
         conv.save(update_fields=["maiagent_conversation_id"])
+    # 老師端「學生提問與使用狀況」：只存學生寫的內容（不存 AI 回覆），AI 成功回覆後才記一次
+    StudentQuestion.objects.create(student_id=user.id, problem_id=problem.id, action=req.action,
+                                   stuck_step=req.stuckStep, message=req.message[:1000])
     if req.action in ("HINT", "SOLUTION"):
         AssistEvent.objects.create(
             problem_id=problem.id, stuck_step=req.stuckStep,

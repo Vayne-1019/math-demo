@@ -1,7 +1,7 @@
 """B6：影片推薦與網址驗證。只讀取本人資料。"""
 import csv
-import random
 import io
+import random
 from urllib.parse import urlparse
 
 from django.db.models import Count

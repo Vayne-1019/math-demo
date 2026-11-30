@@ -2,6 +2,7 @@
 {% block title %}AI 用量{% endblock %}
 {% block content %}
 <h1>AI 用量</h1>
+<p class="muted">系統用量（管理者用）：看整個網站的 AI 呼叫次數、tokens 與錯誤。老師要看學生的學習情況，請到教師端的「學生提問與使用狀況」。</p>
 <table>
   <thead><tr><th>日期</th><th>用途</th><th>模式</th><th>結果</th><th>次數</th><th>輸入 tokens</th><th>輸出 tokens</th><th>點數</th></tr></thead>
   <tbody>
@@ -18,10 +19,10 @@
 </table>
 <h2>最近失敗的 AI 呼叫</h2>
 <table>
-  <thead><tr><th>時間</th><th>用途</th><th>錯誤代碼</th><th>模型</th></tr></thead>
+  <thead><tr><th>時間</th><th>用途</th><th>錯誤代碼</th><th>細節</th><th>模型</th></tr></thead>
   <tbody>
-  {% for f in failures %}<tr><td>{{ f.created_at|date:"m/d H:i" }}</td><td>{{ f.purpose }}</td><td>{{ f.error_code }}</td><td>{{ f.model|default:"" }}</td></tr>
-  {% empty %}<tr><td colspan="4">沒有失敗紀錄</td></tr>{% endfor %}
+  {% for f in failures %}<tr><td>{{ f.created_at|date:"m/d H:i" }}</td><td>{{ f.purpose }}</td><td>{{ f.error_code }}</td><td>{{ f.error_detail|default:"" }}</td><td>{{ f.model|default:"" }}</td></tr>
+  {% empty %}<tr><td colspan="5">沒有失敗紀錄</td></tr>{% endfor %}
   </tbody>
 </table>
 {% endblock %}

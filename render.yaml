@@ -12,7 +12,7 @@ services:
       .venv/bin/python manage.py collectstatic --noinput &&
       .venv/bin/python manage.py migrate --noinput &&
       .venv/bin/python manage.py load_catalog &&
-      if [ "$SEED_DEMO" = "true" ]; then .venv/bin/python manage.py seed_demo; fi
+      if [ "$SEED_DEMO" = "true" ]; then .venv/bin/python manage.py seed_demo --refresh-activity; fi
     # Claude 回覆可能要幾十秒，timeout 放寬到 120 秒
     startCommand: .venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120
     healthCheckPath: /
