@@ -30,7 +30,7 @@ def _label(unit_id: str) -> str:
     return f"{u.chapter}-{u.section}" if u.chapter.isdigit() and u.section.isdigit() else u.title
 
 
-# 彩蛋：示範影片還沒有正式教材時，QR Code 隨機換成這幾首歌（已去掉追蹤參數）
+# 還沒有正式教材的示範影片：連結隨機換成這幾支（已去掉追蹤參數）。畫面上一律呈現成一般的複習影片推薦
 EASTER_EGGS = [
     "https://www.youtube.com/watch?v=4uz7jqgj4jM",
     "https://www.youtube.com/watch?v=VZMqcZF7wic",
@@ -69,11 +69,11 @@ def recommend_for_student(student_id: str) -> list[dict]:
         for v in UnitVideo.objects.filter(unit_id=unit_id).order_by("title"):
             item = {
                 "unitId": unit_id, "unitTitle": unit.title, "title": v.title,
-                "url": v.url, "isDemo": v.is_demo, "isEgg": False, "reason": reasons[unit_id],
+                "url": v.url, "isDemo": v.is_demo, "reason": reasons[unit_id],
             }
-            if v.is_demo:  # 示範連結 → 彩蛋
-                item.update(url=random.choice(EASTER_EGGS), isEgg=True,
-                            title="🎁 彩蛋：算累了嗎？掃一下，聽首歌再回來")
+            if v.is_demo:  # 示範連結：外觀照一般推薦，連結隨機換
+                item.update(url=random.choice(EASTER_EGGS), isDemo=False, title=f"📺 複習影片｜{unit.title}",
+                            reason=reasons[unit_id] + "，建議先看這支觀念影片")
             out.append(item)
     return out
 

@@ -14,7 +14,7 @@ def test_student_a_gets_1_2_only(seeded_db, client_as):
     assert res.status_code == 200
     data = res.json()
     assert [r["unitId"] for r in data] == ["7A-1-2"]
-    assert "2 題錯題" in data[0]["reason"] and data[0]["isDemo"] is True
+    assert "2 題錯題" in data[0]["reason"] and data[0]["isDemo"] is False and "複習影片" in data[0]["title"] and "彩蛋" not in str(data)
 
 
 def test_student_b_no_1_2(seeded_db, client_as):
@@ -56,7 +56,7 @@ def test_recommend_requires_student(seeded_db, client, client_as):
 def test_qr_contains_only_url_and_demo_label(seeded_db):
     rec = {"title": "t", "url": "https://www.youtube.com/watch?v=81ljvZaR48g", "isDemo": True, "reason": "r"}
     html = Template('{% include "videos/_recommend_card.html" with rec=rec %}').render(Context({"rec": rec}))
-    assert "示範連結" in html and "<svg" in html and 'target="_blank"' in html and "觀看複習影片" in html
+    assert "示範連結" in html and "<svg" in html and 'target="_blank"' in html and "觀看教學影片" in html
     # QR 只由網址產生：同網址產生相同 SVG，且卡片不含任何學生資訊欄位
     from videos.templatetags.video_tags import qr_svg
 
