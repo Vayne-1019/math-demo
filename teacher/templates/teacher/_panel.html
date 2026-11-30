@@ -1,0 +1,84 @@
+<style>
+.tcard{display:inline-block;min-width:150px;margin:4px;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px;vertical-align:top}
+.tcard b{font-size:24px;display:block}
+.bar{background:var(--accent);height:14px;border-radius:3px}
+table.t{border-collapse:collapse;width:100%}table.t td,table.t th{border-bottom:1px solid var(--border);padding:4px 8px;text-align:left}
+.rv{border:1px solid var(--border);border-radius:8px;padding:10px;margin:8px 0;background:var(--card)}
+</style>
+<section>
+  <h2>班級摘要 <span class="badge">展示資料</span></h2>
+  <div class="tcard"><b>{{ summary.problemCount }}</b>錯題數</div>
+  <div class="tcard"><b>{{ summary.pendingReviewCount }}</b>待覆核數</div>
+  <div class="tcard">本週前三大錯誤觀念
+    <ol>{% for t in top_week %}<li>{{ t.label }}（{{ t.count }}）</li>{% empty %}<li>本週沒有錯題</li>{% endfor %}</ol>
+  </div>
+</section>
+<section>
+  <h2>錯誤標籤分布</h2>
+  {% for b in tag_bars %}
+  <div style="display:flex;gap:8px;align-items:center;margin:4px 0">
+    <span style="width:160px">{{ b.label }}</span>
+    <div style="flex:1"><div class="bar" style="width:{{ b.pct }}%"></div></div>
+    <span>{{ b.count }}</span>
+  </div>
+  {% empty %}<p>尚無已判定的標籤。</p>{% endfor %}
+</section>
+<section>
+  <h2>重複錯誤清單</h2>
+  <ul>{% for r in repeated %}<li>{{ r.name }}：{{ r.label }}，累計 {{ r.count }} 次</li>{% empty %}<li>目前沒有重複出現的錯誤觀念。</li>{% endfor %}</ul>
+</section>
+<section>
+  <h2>檢核結果（依協助程度）</h2>
+  <table class="t"><tr><th>協助程度</th><th>結果</th><th>次數</th></tr>
+  {% for r in assist_rows %}<tr><td>{{ r.assist }}</td><td>{{ r.result }}</td><td>{{ r.count }}</td></tr>
+  {% empty %}<tr><td colspan="3">尚無檢核紀錄。</td></tr>{% endfor %}</table>
+</section>
+<section>
+  <h2>自評已理解，但未通過檢核</h2>
+  <ul>{% for r in self_marked %}<li>{{ r.name }}（{{ r.markedAt }} 標記）</li>{% empty %}<li>沒有。</li>{% endfor %}</ul>
+</section>
+<section>
+  <h2>待覆核</h2>
+  {% for a in pending.attempts %}
+  <form class="rv" hx-post="/teacher/reviews/submit" hx-target="#panel" hx-swap="innerHTML">
+    {% csrf_token %}
+    <input type="hidden" name="classId" value="{{ classId }}">
+    <input type="hidden" name="target" value="attempt"><input type="hidden" name="id" value="{{ a.attemptId }}">
+    <input type="hidden" name="field" value="result">
+    <p><b>{{ a.studentName }}</b>：{{ a.questionText }}（{{ a.assistLabel }}）</p>
+    <p>學生答案：{{ a.studentAnswer }}　學生說明：{{ a.studentReasoning }}</p>
+    <p>AI 回饋：{{ a.aiFeedback|default:"（無）" }}</p>
+    <label><input type="radio" name="value" value="PASSED" required> 改為通過</label>
+    <label><input type="radio" name="value" value="FAILED"> 改為未通過</label>
+    <input name="note" maxlength="200" placeholder="備註（選填）">
+    <button type="submit">送出覆核</button>
+  </form>
+  {% endfor %}
+  {% for p in pending.problems %}
+  <form class="rv" hx-post="/teacher/reviews/submit" hx-target="#panel" hx-swap="innerHTML">
+    {% csrf_token %}
+    <input type="hidden" name="classId" value="{{ classId }}">
+    <input type="hidden" name="target" value="problem"><input type="hidden" name="id" value="{{ p.problemId }}">
+    <input type="hidden" name="field" value="unitId">
+    <p><b>{{ p.studentName }}</b>：{{ p.questionText }}（{{ p.reason }}）</p>
+    <select name="value" required>
+      <option value="">選擇單元…</option>
+      {% for u in units %}<option value="{{ u.id }}">{{ u.title }}</option>{% endfor %}
+    </select>
+    <button type="submit">更新單元</button>
+  </form>
+  <form class="rv" hx-post="/teacher/reviews/submit" hx-target="#panel" hx-swap="innerHTML">
+    {% csrf_token %}
+    <input type="hidden" name="classId" value="{{ classId }}">
+    <input type="hidden" name="target" value="problem"><input type="hidden" name="id" value="{{ p.problemId }}">
+    <input type="hidden" name="field" value="tagIds">
+    {% for t in tags %}<label><input type="checkbox" name="value" value="{{ t.id }}"> {{ t.label }}</label> {% endfor %}
+    <button type="submit">更新標籤</button>
+  </form>
+  {% endfor %}
+  {% if not pending.attempts and not pending.problems %}<p>沒有待覆核項目。</p>{% endif %}
+</section>
+<section>
+  <h2>學生家長摘要</h2>
+  <ul>{% for s in students %}<li>{{ s.display_name }} — <a href="/api/teacher/students/{{ s.id }}/parent-summary.pdf" target="_blank">匯出家長摘要</a></li>{% endfor %}</ul>
+</section>

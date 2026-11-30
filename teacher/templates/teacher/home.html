@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block title %}教師端（展示）{% endblock %}
+{% block content %}
+<h1>教師端 <span class="badge">展示資料</span></h1>
+<p>選擇班級：</p>
+<p>
+{% for c in classes %}
+  <button hx-get="/teacher/classes/{{ c.id }}/panel" hx-target="#panel" hx-swap="innerHTML">{{ c.name }}</button>
+{% empty %}
+  <span>沒有授權給你的班級。</span>
+{% endfor %}
+</p>
+<div id="panel"></div>
+{% endblock %}

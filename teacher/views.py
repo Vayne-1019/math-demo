@@ -1,0 +1,103 @@
+"""B3 教師端頁面（templates + HTMX）。資料權限與 API 相同，一律走 core.auth。"""
+import functools
+
+from django.shortcuts import render
+from django.views.decorators.http import require_http_methods
+from pydantic import ValidationError
+
+from core.api_error import json_error, to_code_message
+from core.auth import auth
+from core.auth_api import ApiException
+from core.models import Unit
+from core.schemas.api import ReviewReq
+from core.tags import ERROR_TAGS
+
+from . import services
+from .api import ROLES
+
+ASSIST = {"INDEPENDENT": "獨立完成", "AFTER_HINT": "提示後", "AFTER_SOLUTION": "看詳解後"}
+RESULT = {"PASSED": "通過", "FAILED": "未通過", "UNDETERMINED": "無法判定", "PENDING_REVIEW": "待覆核"}
+
+
+def _guard(fn):
+    @functools.wraps(fn)
+    def wrapper(request, *a, **kw):
+        try:
+            return fn(request, *a, **kw)
+        except (ApiException, ValidationError) as e:
+            code, msg = to_code_message(e)
+            return json_error(code, msg)
+
+    return wrapper
+
+
+def _panel_context(class_id):
+    summary = services.class_summary(class_id)
+    students = services.class_students(class_id)
+    names = {s.id: s.display_name for s in students}
+    labels = services.TAG_LABELS
+    mx = max([t["count"] for t in summary["tagCounts"]] or [1])
+    pending = services.pending_reviews([s.id for s in students])
+    for a in pending["attempts"]:
+        a["studentName"] = names.get(a["studentId"], "")
+        a["assistLabel"] = ASSIST.get(a["assistLevel"], a["assistLevel"])
+    for p in pending["problems"]:
+        p["studentName"] = names.get(p["studentId"], "")
+    return {
+        "classId": class_id,
+        "summary": summary,
+        "students": students,
+        "pending": pending,
+        "tag_bars": [
+            {"label": labels.get(t["tagId"], t["tagId"]), "count": t["count"], "pct": round(t["count"] * 100 / mx)}
+            for t in summary["tagCounts"]
+        ],
+        "top_week": [
+            {"label": labels.get(t["tagId"], t["tagId"]), "count": t["count"]} for t in summary["topTagsThisWeek"]
+        ],
+        "repeated": [
+            {"name": names.get(r["studentId"], r["studentId"]), "label": labels.get(r["tagId"], r["tagId"]),
+             "count": r["count"]}
+            for r in summary["repeatedErrors"]
+        ],
+        "assist_rows": [
+            {"assist": ASSIST.get(r["assistLevel"]), "result": RESULT.get(r["result"]), "count": r["count"]}
+            for r in summary["resultsByAssist"]
+        ],
+        "self_marked": [
+            {"name": names.get(r["studentId"], r["studentId"]), "markedAt": r["markedAt"][:10]}
+            for r in summary["selfMarkedWithoutPass"]
+        ],
+        "units": list(Unit.objects.order_by("id")),
+        "tags": ERROR_TAGS,
+    }
+
+
+@_guard
+def teacher_home(request):
+    user = auth.require_role(request, ROLES)
+    return render(request, "teacher/home.html", {"classes": services.list_classes(user.id, user.role == "ADMIN")})
+
+
+@_guard
+def class_panel(request, class_id):
+    user = auth.require_role(request, ROLES)
+    auth.assert_can_access_class(user, class_id)
+    return render(request, "teacher/_panel.html", _panel_context(class_id))
+
+
+@_guard
+@require_http_methods(["POST"])
+def review_submit(request):
+    """表單送出覆核；成功後回傳更新後的班級面板。"""
+    user = auth.require_role(request, ROLES)
+    class_id = request.POST.get("classId", "")
+    auth.assert_can_access_class(user, class_id)
+    field = request.POST.get("field", "")
+    value = request.POST.getlist("value") if field == "tagIds" else (request.POST.get("value") or None)
+    req = ReviewReq.model_validate({
+        "target": request.POST.get("target"), "id": request.POST.get("id"), "field": field,
+        "value": value, "note": request.POST.get("note") or None,
+    })
+    services.apply_review(user.id, req, lambda sid: auth.assert_can_access_student(user, sid))
+    return render(request, "teacher/_panel.html", _panel_context(class_id))
