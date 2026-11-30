@@ -518,13 +518,13 @@
  "problems": [
   {
    "student": "student-a",
-   "questionText": "計算 $(-3)+5$",
+   "questionText": "某地清晨氣溫 $-3^\\circ\\text{C}$，到中午上升了 $5^\\circ\\text{C}$，中午氣溫是幾度？",
    "originalAnswer": "−8",
    "unitId": "7A-1-2",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "把異號相加當成同號相加",
+   "errorEvidence": "把「上升 5 度」和 −3 當成同號相加，算成 −8",
    "daysAgo": 27,
    "status": "PASSED_ONCE",
    "assists": [
@@ -536,7 +536,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 $(-4)+7$",
+     "questionText": "潛水員在海平面下 $4$ 公尺（記為 $-4$），往上游 $7$ 公尺後位置記為多少？",
      "correctAnswer": "3",
      "answer": "-11",
      "reasoning": "兩個加起來再加負號",
@@ -548,7 +548,7 @@
      "feedback": "−4 和 7 符號不同，不能直接加。"
     },
     {
-     "questionText": "計算 $(-6)+9$",
+     "questionText": "冷凍庫原本 $-6^\\circ\\text{C}$，退冰時升高 $9^\\circ\\text{C}$，現在是幾度？",
      "correctAnswer": "3",
      "answer": "3",
      "reasoning": "9 離 0 比較遠所以是正的，9−6＝3",
@@ -564,19 +564,19 @@
   },
   {
    "student": "student-a",
-   "questionText": "計算 $(-6)+2$",
+   "questionText": "小明的零用錢帳戶欠 $6$ 元（記為 $-6$），存入 $2$ 元後，帳戶餘額記為多少？",
    "originalAnswer": "4",
    "unitId": "7A-1-2",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "結果符號取了絕對值較小的數",
+   "errorEvidence": "算出 6−2＝4，但符號取了絕對值較小的 2",
    "daysAgo": 24,
    "status": "PASSED_ONCE",
    "assists": [],
    "checks": [
     {
-     "questionText": "計算 $(-8)+3$",
+     "questionText": "電梯在地下 $8$ 樓（記為 $-8$），往上 $3$ 層後在幾樓？用正負數表示。",
      "correctAnswer": "-5",
      "answer": "-5",
      "reasoning": "8 比 3 遠，取負號，8−3＝5",
@@ -592,13 +592,13 @@
   },
   {
    "student": "student-a",
-   "questionText": "在數線上，從 $-2$ 往右移 $5$ 單位是多少？",
+   "questionText": "數線上 $A$ 點的坐標是 $-2$，$B$ 點在 $A$ 點右邊 $5$ 個單位，$B$ 點的坐標是多少？",
    "originalAnswer": "−7",
    "unitId": "7A-1-1",
    "tagIds": [
     "NUMBER_LINE_DIR"
    ],
-   "errorEvidence": "往右移動卻做了減法",
+   "errorEvidence": "往右移動卻往左數，做成 −2−5",
    "daysAgo": 21,
    "status": "PASSED_ONCE",
    "assists": [
@@ -610,9 +610,9 @@
    ],
    "checks": [
     {
-     "questionText": "在數線上，從 $-4$ 往右移 $6$ 單位是多少？",
-     "correctAnswer": "2",
-     "answer": "2",
+     "questionText": "數線上有一點在原點左邊，和 $4$ 的距離是 $13$，這個點的坐標是多少？",
+     "correctAnswer": "-9",
+     "answer": "-9",
      "reasoning": "往右是加，−4＋6＝2",
      "verdict": "SOUND",
      "result": "PASSED",
@@ -626,11 +626,11 @@
   },
   {
    "student": "student-a",
-   "questionText": "計算 $2^3 \\times  2^4$",
-   "originalAnswer": "2¹²",
+   "questionText": "小華說「$2^3\\times 2^4=2^{12}$，因為 $3\\times 4=12$」。他說得對嗎？$2^3\\times 2^4$ 的正確值是多少？",
+   "originalAnswer": "對，2¹²",
    "unitId": "7A-2-4",
    "tagIds": [],
-   "errorEvidence": "把指數相乘，應該相加",
+   "errorEvidence": "同意小華的說法，把指數相乘；同底數相乘應該指數相加",
    "daysAgo": 15,
    "status": "PASSED_ONCE",
    "assists": [
@@ -642,9 +642,9 @@
    ],
    "checks": [
     {
-     "questionText": "計算 $3^2 \\times  3^3$",
-     "correctAnswer": "243",
-     "answer": "243",
+     "questionText": "$3^2\\times 3^3$ 可以寫成 $3$ 的幾次方？",
+     "correctAnswer": "5",
+     "answer": "5",
      "reasoning": "底數一樣，指數相加 2＋3＝5，3⁵＝243",
      "verdict": "SOUND",
      "result": "PASSED",
@@ -658,13 +658,13 @@
   },
   {
    "student": "student-a",
-   "questionText": "解 $2x+3=11$",
-   "originalAnswer": "x＝7",
+   "questionText": "爸爸今年 $38$ 歲，小明今年 $10$ 歲。幾年後，爸爸的年齡會是小明的 $2$ 倍？",
+   "originalAnswer": "58 年後",
    "unitId": "7A-3-2",
    "tagIds": [
     "SUB_AS_ADD_OPP"
    ],
-   "errorEvidence": "移項時 3 沒有變號，寫成 2x＝14",
+   "errorEvidence": "列出 $38+x=2(10+x)$ 正確，移項時 20 沒有變號，算成 $x=38+20$",
    "daysAgo": 11,
    "status": "PASSED_ONCE",
    "assists": [
@@ -676,9 +676,9 @@
    ],
    "checks": [
     {
-     "questionText": "解 $3x+4=19$",
-     "correctAnswer": "5",
-     "answer": "5",
+     "questionText": "媽媽今年 $35$ 歲，女兒今年 $9$ 歲。幾年後媽媽的年齡會是女兒的 $3$ 倍？",
+     "correctAnswer": "4",
+     "answer": "4",
      "reasoning": "4 移過去變 −4，3x＝15，x＝5",
      "verdict": "SOUND",
      "result": "PASSED",
@@ -692,13 +692,13 @@
   },
   {
    "student": "student-a",
-   "questionText": "解 $5x-2=3x+6$",
-   "originalAnswer": "x＝2",
+   "questionText": "買 $5$ 本筆記本並使用 $2$ 元折價券，和買 $3$ 本筆記本再加 $6$ 元運費，付的錢一樣多。一本筆記本幾元？",
+   "originalAnswer": "2 元",
    "unitId": "7A-3-2",
    "tagIds": [
     "SUB_AS_ADD_OPP"
    ],
-   "errorEvidence": "−2 移到右邊沒變號，算成 6−2",
+   "errorEvidence": "列出 $5x-2=3x+6$ 正確，−2 移到右邊沒變號，算成 $2x=4$",
    "daysAgo": 6,
    "status": "OPEN",
    "assists": [
@@ -710,10 +710,10 @@
    ],
    "checks": [
     {
-     "questionText": "解 $4x-1=2x+7$",
+     "questionText": "買 $4$ 枝筆用 $1$ 元折價券，和買 $2$ 枝筆再付 $7$ 元包裝費一樣多。一枝筆幾元？",
      "correctAnswer": "4",
      "answer": "3",
-     "reasoning": "4x−2x＝2x，7−1＝6，x＝3",
+     "reasoning": "4x−2x＝7−1",
      "verdict": "FLAWED",
      "result": "FAILED",
      "assistLevel": "AFTER_HINT",
@@ -726,13 +726,13 @@
   },
   {
    "student": "student-a",
-   "questionText": "計算 $(-2)^3$",
-   "originalAnswer": "8",
+   "questionText": "下列哪一個值最大？(A) $(-2)^3$　(B) $-2^2$　(C) $(-2)^2$　(D) $-(-2)^3$",
+   "originalAnswer": "(A)",
    "unitId": "7A-1-4",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "負數的奇數次方，符號寫成正的",
+   "errorEvidence": "以為 $(-2)^3=8$，負數的奇數次方符號寫成正的",
    "daysAgo": 2,
    "status": "OPEN",
    "assists": [],
@@ -792,13 +792,13 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 $3+(-8)$",
+   "questionText": "早上氣溫 $3^\\circ\\text{C}$，到了晚上下降 $8^\\circ\\text{C}$，晚上氣溫是幾度？",
    "originalAnswer": "5",
    "unitId": "7A-1-2",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "取了 8−3，符號沒有跟著 −8",
+   "errorEvidence": "算出 8−3，符號沒有跟著 −8",
    "daysAgo": 23,
    "status": "OPEN",
    "assists": [
@@ -810,7 +810,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 $4+(-9)$",
+     "questionText": "錢包有 $4$ 元，買東西花掉 $9$ 元（不夠的先欠著），餘額記為多少？",
      "correctAnswer": "-5",
      "answer": "5",
      "reasoning": "9 減 4",
@@ -826,13 +826,13 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 $(-12)+5$",
+   "questionText": "電梯從地下 $12$ 樓（記為 $-12$）往上 $5$ 層，到了幾樓？用正負數表示。",
    "originalAnswer": "7",
    "unitId": "7A-1-2",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "符號取了較小絕對值的 5",
+   "errorEvidence": "算出 12−5，符號取了絕對值較小的 5",
    "daysAgo": 17,
    "status": "PASSED_ONCE",
    "assists": [
@@ -849,7 +849,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 $(-11)+3$",
+     "questionText": "電梯從地下 $11$ 樓往上 $3$ 層，到了幾樓？用正負數表示。",
      "correctAnswer": "-8",
      "answer": "-8",
      "reasoning": "11 比較大所以是負的，11−3＝8",
@@ -865,13 +865,13 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 $(-5)+(-3)$",
+   "questionText": "潛水艇在海面下 $5$ 公尺（記為 $-5$），再往下潛 $3$ 公尺，位置記為多少？",
    "originalAnswer": "−2",
    "unitId": "7A-1-2",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "同號相加卻做了相減",
+   "errorEvidence": "兩個都是往下，同號相加卻做了相減",
    "daysAgo": 13,
    "status": "OPEN",
    "assists": [
@@ -883,7 +883,7 @@
    ],
    "checks": [
     {
-     "questionText": "計算 $(-6)+(-2)$",
+     "questionText": "冷凍庫是 $-6^\\circ\\text{C}$，再調低 $2^\\circ\\text{C}$，變成幾度？",
      "correctAnswer": "-8",
      "answer": "-4",
      "reasoning": "6 減 2",
@@ -899,13 +899,13 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 $7-(-3)$",
+   "questionText": "某天最高氣溫 $7^\\circ\\text{C}$、最低氣溫 $-3^\\circ\\text{C}$，這天的溫差是幾度？",
    "originalAnswer": "4",
    "unitId": "7A-1-2",
    "tagIds": [
     "SUB_AS_ADD_OPP"
    ],
-   "errorEvidence": "減去負數沒有變成加正數",
+   "errorEvidence": "列出 $7-(-3)$，減去負數沒有變成加正數",
    "daysAgo": 10,
    "status": "OPEN",
    "assists": [],
@@ -914,13 +914,13 @@
   },
   {
    "student": "student-b",
-   "questionText": "解 $x-5=-2$",
-   "originalAnswer": "x＝−7",
+   "questionText": "某數減去 $5$ 之後等於 $-2$，某數是多少？",
+   "originalAnswer": "−7",
    "unitId": "7A-3-2",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "移項後 −2＋5 算成 −7",
+   "errorEvidence": "列出 $x-5=-2$，移項後 $-2+5$ 算成 −7",
    "daysAgo": 8,
    "status": "OPEN",
    "assists": [
@@ -932,7 +932,7 @@
    ],
    "checks": [
     {
-     "questionText": "解 $x-4=-1$",
+     "questionText": "某數減去 $4$ 之後等於 $-1$，某數是多少？",
      "correctAnswer": "3",
      "answer": "-5",
      "reasoning": "−1 減 4",
@@ -963,13 +963,13 @@
   },
   {
    "student": "student-b",
-   "questionText": "計算 $(-15)+9$",
+   "questionText": "某支股票第一天跌了 $15$ 元，第二天漲了 $9$ 元，兩天合起來是漲還是跌？用正負數表示。",
    "originalAnswer": "6",
    "unitId": "7A-1-2",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "取了 15−9，符號寫成正的",
+   "errorEvidence": "列出 $(-15)+9$，算出 15−9，符號寫成正的",
    "daysAgo": 1,
    "status": "OPEN",
    "assists": [],
@@ -978,7 +978,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "展開 $(x+3)^2$",
+   "questionText": "一塊正方形花圃邊長 $x$ 公尺，四周各加寬，邊長變成 $(x+3)$ 公尺。新花圃的面積用 $x$ 表示是多少？",
    "originalAnswer": "x²＋9",
    "unitId": "8A-1-1",
    "tagIds": [],
@@ -988,7 +988,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "展開 $(x+2)^2$ 後，$x$ 項的係數是多少？",
+     "questionText": "邊長 $(x+2)$ 的正方形，面積展開後 $x$ 項的係數是多少？",
      "correctAnswer": "4",
      "answer": "4",
      "reasoning": "就是 4",
@@ -1004,7 +1004,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "計算 $99^2$",
+   "questionText": "不用計算機，利用 $99=100-1$ 和乘法公式算出 $99^2$。",
    "originalAnswer": "9810",
    "unitId": "8A-1-1",
    "tagIds": [],
@@ -1017,7 +1017,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "直角三角形兩股長 $6$ 和 $8$，斜邊多長？",
+   "questionText": "一把梯子斜靠在牆上，梯腳離牆 $6$ 公尺，梯頂離地 $8$ 公尺，梯子長多少公尺？",
    "originalAnswer": "14",
    "unitId": "8A-2-3",
    "tagIds": [],
@@ -1027,7 +1027,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "直角三角形兩股長 $5$ 和 $12$，斜邊多長？",
+     "questionText": "梯腳離牆 $5$ 公尺，梯頂離地 $12$ 公尺，梯子長多少公尺？",
      "correctAnswer": "13",
      "answer": "13",
      "reasoning": "算出來的",
@@ -1043,7 +1043,7 @@
   },
   {
    "student": "student-c",
-   "questionText": "直角三角形斜邊 $10$、一股 $6$，另一股多長？",
+   "questionText": "一台長方形螢幕的對角線長 $10$ 吋、寬 $6$ 吋，它的高是幾吋？",
    "originalAnswer": "4",
    "unitId": "8A-2-3",
    "tagIds": [],
@@ -1056,8 +1056,8 @@
   },
   {
    "student": "student-c",
-   "questionText": "直線 $y=2x-3$ 通過點 $(k, 5)$，$k$ 是多少？",
-   "originalAnswer": "1",
+   "questionText": "計程車車資 $y$ 元和里程 $x$ 公里的關係是 $y=20x+70$。某次付了 $250$ 元，坐了幾公里？",
+   "originalAnswer": "16",
    "unitId": "8B-2-1",
    "tagIds": [],
    "errorEvidence": null,
@@ -1066,7 +1066,7 @@
    "assists": [],
    "checks": [
     {
-     "questionText": "直線 $y=3x+1$ 通過點 $(k, 7)$，$k$ 是多少？",
+     "questionText": "彈簧長度 $y$ 公分和掛重 $x$ 公斤的關係是 $y=3x+1$。彈簧長 $7$ 公分時，掛了幾公斤？",
      "correctAnswer": "2",
      "answer": "2",
      "reasoning": "猜的",
@@ -1082,8 +1082,8 @@
   },
   {
    "student": "student-c",
-   "questionText": "直線 $y=-x+4$ 和 $x$ 軸交點的 $x$ 坐標是多少？",
-   "originalAnswer": "−4",
+   "questionText": "直線 $y=-x+4$ 和 $x$ 軸、$y$ 軸圍成一個三角形，這個三角形的面積是多少？",
+   "originalAnswer": "16",
    "unitId": "8B-2-1",
    "tagIds": [],
    "errorEvidence": null,
@@ -1095,11 +1095,11 @@
   },
   {
    "student": "student-d",
-   "questionText": "展開 $(x-4)^2$",
+   "questionText": "小芳說 $(x-4)^2=x^2-16$。她哪裡錯了？寫出正確的展開式。",
    "originalAnswer": "x²−16",
    "unitId": "8A-1-1",
    "tagIds": [],
-   "errorEvidence": "漏了中間項 −8x",
+   "errorEvidence": "漏了中間項 $-8x$，正確是 $x^2-8x+16$",
    "daysAgo": 29,
    "status": "PASSED_ONCE",
    "assists": [
@@ -1116,7 +1116,7 @@
    ],
    "checks": [
     {
-     "questionText": "展開 $(x-5)^2$ 後，常數項是多少？",
+     "questionText": "$(x-5)^2$ 展開後的常數項是多少？",
      "correctAnswer": "25",
      "answer": "25",
      "reasoning": "(−5)×(−5)＝25，中間還有 −10x",
@@ -1132,13 +1132,13 @@
   },
   {
    "student": "student-d",
-   "questionText": "計算 $(x+3)(x-3)$",
-   "originalAnswer": "x²＋9",
+   "questionText": "利用 $(a+b)(a-b)=a^2-b^2$ 速算 $103\\times 97$。",
+   "originalAnswer": "10009",
    "unitId": "8A-1-1",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "3×(−3) 的符號寫成正的",
+   "errorEvidence": "把 $3\\times(-3)$ 的符號寫成正的，算成 $10000+9$",
    "daysAgo": 25,
    "status": "PASSED_ONCE",
    "assists": [
@@ -1155,9 +1155,9 @@
    ],
    "checks": [
     {
-     "questionText": "$(x+4)(x-4)$ 展開後的常數項是多少？",
-     "correctAnswer": "-16",
-     "answer": "-16",
+     "questionText": "利用乘法公式速算 $54\\times 46$。",
+     "correctAnswer": "2484",
+     "answer": "2484",
      "reasoning": "平方差，4×(−4)＝−16",
      "verdict": "SOUND",
      "result": "PASSED",
@@ -1171,11 +1171,11 @@
   },
   {
    "student": "student-d",
-   "questionText": "直角三角形兩股長 $9$ 和 $12$，斜邊多長？",
+   "questionText": "小明從家出發，往東走 $9$ 公里，再往北走 $12$ 公里。他離家的直線距離是多少公里？",
    "originalAnswer": "21",
    "unitId": "8A-2-3",
    "tagIds": [],
-   "errorEvidence": "把兩股直接相加",
+   "errorEvidence": "把兩段路直接相加，沒有用畢氏定理",
    "daysAgo": 19,
    "status": "PASSED_ONCE",
    "assists": [
@@ -1197,7 +1197,7 @@
    ],
    "checks": [
     {
-     "questionText": "直角三角形兩股長 $8$ 和 $15$，斜邊多長？",
+     "questionText": "一艘船往南開 $8$ 公里，再往西開 $15$ 公里，離出發點的直線距離是多少公里？",
      "correctAnswer": "17",
      "answer": "17",
      "reasoning": "8²＋15²＝289，開根號是 17",
@@ -1213,7 +1213,7 @@
   },
   {
    "student": "student-d",
-   "questionText": "坐標平面上 $A(1, 1)$、$B(4, 5)$ 的距離是多少？",
+   "questionText": "坐標平面上 $A(1, 1)$、$B(4, 5)$，$A$、$B$ 兩點的距離是多少？",
    "originalAnswer": "7",
    "unitId": "8A-2-3",
    "tagIds": [],
@@ -1250,11 +1250,11 @@
   },
   {
    "student": "student-d",
-   "questionText": "直線 $y=2x+1$ 和 $y$ 軸交點的 $y$ 坐標是多少？",
-   "originalAnswer": "−1/2",
+   "questionText": "一根蠟燭點燃後，長度 $y$ 公分和燃燒時間 $x$ 小時的關係是 $y=-2x+12$。蠟燭原本多長？",
+   "originalAnswer": "6",
    "unitId": "8B-2-1",
    "tagIds": [],
-   "errorEvidence": "x 截距和 y 截距搞混",
+   "errorEvidence": "把 $x$ 截距（燒完的時間）當成原本長度，$x$ 截距和 $y$ 截距搞混",
    "daysAgo": 9,
    "status": "PASSED_ONCE",
    "assists": [
@@ -1271,7 +1271,7 @@
    ],
    "checks": [
     {
-     "questionText": "直線 $y=-3x+6$ 和 $y$ 軸交點的 $y$ 坐標是多少？",
+     "questionText": "水桶的水量 $y$ 公升和時間 $x$ 分鐘的關係是 $y=-3x+6$。一開始有多少公升水？",
      "correctAnswer": "6",
      "answer": "6",
      "reasoning": "和 y 軸相交時 x＝0，代進去 y＝6",
@@ -1287,13 +1287,13 @@
   },
   {
    "student": "student-d",
-   "questionText": "直線 $y=-2x+4$，$x$ 增加 $1$ 時，$y$ 增加多少？",
-   "originalAnswer": "2",
+   "questionText": "直線 $y=-2x+4$ 上，$x$ 每增加 $1$，$y$ 會怎麼變化？",
+   "originalAnswer": "增加 2",
    "unitId": "8B-2-1",
    "tagIds": [
     "SIGN_RULE"
    ],
-   "errorEvidence": "斜率是負的卻看成正的",
+   "errorEvidence": "斜率是負的卻看成正的，應該是減少 2",
    "daysAgo": 5,
    "status": "OPEN",
    "assists": [
@@ -1313,11 +1313,11 @@
   },
   {
    "student": "student-d",
-   "questionText": "展開 $(2x+1)^2$",
+   "questionText": "一個正方形的邊長是 $(2x+1)$ 公分，它的面積展開後是多少？",
    "originalAnswer": "4x²＋1",
    "unitId": "8A-1-1",
    "tagIds": [],
-   "errorEvidence": "漏了中間項 4x",
+   "errorEvidence": "漏了中間項 $4x$，正確是 $4x^2+4x+1$",
    "daysAgo": 2,
    "status": "OPEN",
    "assists": [
@@ -1337,19 +1337,19 @@
   },
   {
    "student": "student-e",
-   "questionText": "$\\triangle ABC\\sim \\triangle DEF$，$AB=4$、$DE=6$、$BC=5$，$EF$ 是多少？",
-   "originalAnswer": "7",
+   "questionText": "同一時間，高 $1.6$ 公尺的竹竿影長 $2$ 公尺，旗桿的影長 $15$ 公尺。旗桿高幾公尺？",
+   "originalAnswer": "10",
    "unitId": "9A-1-3",
    "tagIds": [
     "CARELESS"
    ],
-   "errorEvidence": "比例 3/2 找對，5×1.5 算成 7",
+   "errorEvidence": "比例 $1.6:2$ 找對，$0.8\\times 15$ 算成 10",
    "daysAgo": 24,
    "status": "PASSED_ONCE",
    "assists": [],
    "checks": [
     {
-     "questionText": "兩個相似三角形的相似比是 $2:3$，小三角形一邊長 $6$，對應邊多長？",
+     "questionText": "兩個相似三角形的相似比是 $2:3$，小三角形一邊長 $6$，對應邊長多少？",
      "correctAnswer": "9",
      "answer": "9",
      "reasoning": "6×3/2＝9",
@@ -1365,13 +1365,13 @@
   },
   {
    "student": "student-e",
-   "questionText": "一段弧所對的圓心角是 $100^\\circ$，它所對的圓周角是幾度？",
+   "questionText": "圓 $O$ 上有 $A$、$B$ 兩點，$\\angle AOB=100^\\circ$，$P$ 在優弧 $AB$ 上，$\\angle APB$ 是幾度？",
    "originalAnswer": "100",
    "unitId": "9A-2-2",
    "tagIds": [
     "CARELESS"
    ],
-   "errorEvidence": "記得圓周角是一半，寫的時候漏除以 2",
+   "errorEvidence": "記得圓周角是圓心角的一半，寫的時候漏了除以 2",
    "daysAgo": 18,
    "status": "PASSED_ONCE",
    "assists": [],
@@ -1393,13 +1393,13 @@
   },
   {
    "student": "student-e",
-   "questionText": "$y=(x-2)^2+3$ 的最小值是多少？",
+   "questionText": "把球往上丟，高度 $h$ 公尺和時間 $t$ 秒的關係是 $h=-(t-2)^2+20$。球最高到幾公尺？",
    "originalAnswer": "2",
    "unitId": "9B-1-2",
    "tagIds": [
     "CARELESS"
    ],
-   "errorEvidence": "頂點 (2, 3) 找對，最小值寫成 x 坐標",
+   "errorEvidence": "頂點 $(2, 20)$ 找對，最大值寫成 $t$ 坐標",
    "daysAgo": 12,
    "status": "PASSED_ONCE",
    "assists": [],
@@ -1449,13 +1449,13 @@
   },
   {
    "student": "student-e",
-   "questionText": "半徑 $5$ 的圓，弦長 $8$，圓心到弦的距離是多少？",
+   "questionText": "圓形水管的截面半徑 $5$ 公分，水面寬 $8$ 公分。水面到圓心的距離是幾公分？",
    "originalAnswer": "9",
    "unitId": "9A-2-1",
    "tagIds": [
     "CARELESS"
    ],
-   "errorEvidence": "5²−4²＝9 算對，忘了開根號",
+   "errorEvidence": "$5^2-4^2=9$ 算對，忘了開根號",
    "daysAgo": 2,
    "status": "PASSED_ONCE",
    "assists": [],
@@ -1490,7 +1490,7 @@
    "followUps": [
     "為什麼不是 −8？兩個數加起來不是 8 嗎？",
     "移項的時候符號一定要變嗎？",
-    "所以 −3 往右走 5 格會到 2？",
+    "所以 −2 往右走 5 格會到 3？",
     "指數相乘是相加還是相乘？",
     "這題我這樣想對嗎：先看誰離 0 比較遠"
    ]
@@ -1554,8 +1554,8 @@
    ],
    "followUps": [
     "想確認一下：圓周角是圓心角的一半對嗎？",
-    "最小值是看 y 坐標對吧",
-    "相似比 3:2 要乘 1.5 對嗎",
+    "最高點是看 h 坐標不是 t 坐標對吧",
+    "影長的比例是竿高除以影長，再乘旗桿影長對嗎",
     "弦心距要記得開根號對嗎"
    ]
   }
