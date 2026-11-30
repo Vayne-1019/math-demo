@@ -1,0 +1,75 @@
+/* 全站外觀（主幹維護）。深色＝黑板，淺色＝方格作業簿。字體：標楷體，沒有時用微軟正黑體。 */
+:root{
+  --kai:"DFKai-SB","BiauKai","標楷體","TW-Kai","AR PL UKai TW","Kaiti TC","STKaiti","Microsoft JhengHei","微軟正黑體","PingFang TC",serif;
+  --sans:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+  --r:6px;
+}
+:root[data-theme="dark"]{
+  --bg:#1c2a24;--surface:#233630;--surface2:#2a3f38;--fg:#ecebe4;--muted:#9fb3a9;
+  --accent:#f1d36a;--mark:#ff8f7e;--ok:#9fe0b0;--border:#3a5249;--grid:rgba(236,235,228,.035);
+  --card:var(--surface);
+}
+:root[data-theme="light"]{
+  --bg:#f5f8fb;--surface:#ffffff;--surface2:#eef3f8;--fg:#1d2b47;--muted:#5a6880;
+  --accent:#1f4fa3;--mark:#c42b2b;--ok:#1f7a45;--border:#cfdae6;--grid:#e1e9f2;
+  --card:var(--surface);
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{
+  margin:0;color:var(--fg);font-family:var(--kai);line-height:1.75;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+h1,h2,h3{font-family:var(--kai);font-weight:700;line-height:1.3;margin:1.2em 0 .5em}
+h1{font-size:2.1rem;letter-spacing:.06em}
+h2{font-size:1.4rem;letter-spacing:.04em}
+h3{font-size:1.15rem}
+p{max-width:38em}
+a{color:var(--accent);text-underline-offset:3px}
+small,.muted{color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--border);margin:2rem 0}
+
+/* 頁首：像作業簿封面上的名條 */
+.site-header{
+  display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:14px clamp(16px,4vw,40px);background:var(--surface);border-bottom:2px solid var(--fg);
+}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--fg)}
+.brand b{font-size:1.45rem;letter-spacing:.12em}
+.brand span{font-size:.85rem;color:var(--muted)}
+.header-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.header-tools small{font-size:.9rem;color:var(--fg)}
+main{max-width:920px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(16px,4vw,40px) 64px}
+
+/* 標記 */
+.badge{display:inline-block;font-family:var(--sans);font-size:.72rem;font-weight:400;padding:1px 8px;border-radius:999px;
+  border:1px solid var(--border);color:var(--muted);vertical-align:middle;letter-spacing:0;background:var(--surface)}
+
+/* 按鈕與輸入 */
+button,.btn{
+  font:inherit;font-size:.95rem;background:var(--surface);color:var(--fg);
+  border:1.5px solid var(--fg);border-radius:var(--r);padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-block;
+}
+button:hover,.btn:hover{background:var(--surface2)}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+:root[data-theme="light"] button.primary,:root[data-theme="light"] .btn.primary{color:#fff}
+button[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+input,textarea,select{
+  font:inherit;width:100%;background:var(--surface);color:var(--fg);
+  border:1px solid var(--border);border-bottom:2px solid var(--fg);border-radius:var(--r) var(--r) 0 0;padding:8px 10px;
+}
+label{display:block;margin:10px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+th{font-weight:700;border-bottom:2px solid var(--fg)}
+
+/* 紅筆批改章：檢核結果 */
+.stamp{display:inline-block;font-family:var(--kai);font-weight:700;color:var(--mark);border:2.5px solid var(--mark);
+  border-radius:50%;padding:6px 14px;transform:rotate(-8deg);letter-spacing:.15em;font-size:1.2rem}
+
+@media (max-width:520px){html{font-size:16px}h1{font-size:1.7rem}.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+input[type=checkbox],input[type=radio]{width:auto;border:1px solid var(--border)}

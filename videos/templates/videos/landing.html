@@ -1,9 +1,27 @@
 {% extends "core/base.html" %}
 {% block content %}
-<h1>國中數學錯題複習（展示）</h1>
-<p>學生把錯題整理起來，由 AI 助理引導思考，再用同類題檢核確認是否真的理解；教師可看到全班常見錯誤。</p>
+<style>
+.hero{padding:24px 0 8px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:0 0 .3em;letter-spacing:.1em}
+.hero .eq{font-size:clamp(1.4rem,4vw,2rem);margin:0 0 16px}
+.hero .eq s{color:var(--mark);text-decoration-thickness:2px}
+.hero .eq ins{text-decoration:none;color:var(--mark);border:2px solid var(--mark);border-radius:50%;padding:0 10px;margin-left:6px}
+.entry{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+.accounts td:nth-child(2),.accounts td:nth-child(3){font-family:var(--sans);font-size:.9rem}
+.webchat{border:1.5px dashed var(--border);border-radius:var(--r);padding:20px;color:var(--muted)}
+</style>
+<section class="hero">
+  <h1>錯題本</h1>
+  <p class="eq">−3 ＋ 5 ＝ <s>−8</s><ins>2</ins></p>
+  <p>把寫錯的題目留下來。AI 助理先給提示、不直接給答案；再用一題同類題確認是不是真的懂了。老師看得到全班最常錯在哪裡。</p>
+  <div class="entry">
+    <a class="btn primary" href="/student">我是學生</a>
+    <a class="btn" href="/teacher">我是老師</a>
+  </div>
+</section>
+
 <h2>測試帳號 <span class="badge">展示資料</span></h2>
-<table cellpadding="6">
+<table class="accounts">
   <tr><th>角色</th><th>帳號</th><th>密碼</th></tr>
   <tr><td>學生 王小明（展示）</td><td>student-a</td><td>demo-a-2026</td></tr>
   <tr><td>學生 陳小華（展示）</td><td>student-b</td><td>demo-b-2026</td></tr>
@@ -11,12 +29,11 @@
   <tr><td>教師 李老師（展示）</td><td>teacher-1</td><td>demo-t-2026</td></tr>
   <tr><td>管理者（展示）</td><td>admin-1</td><td>demo-admin-2026</td></tr>
 </table>
-<p><a href="/student"><button type="button">進入學生端</button></a>
-   <a href="/teacher"><button type="button">進入教師端</button></a></p>
+
 <h2>MaiAgent WebChat</h2>
 {% if webchat_url %}
-<iframe src="{{ webchat_url }}" title="MaiAgent WebChat" style="width:100%;height:560px;border:1px solid var(--border);border-radius:8px" allow="clipboard-write"></iframe>
+<iframe src="{{ webchat_url }}" title="MaiAgent WebChat" style="width:100%;height:560px;border:1px solid var(--border);border-radius:6px" allow="clipboard-write"></iframe>
 {% else %}
-<p class="badge">WebChat 尚未開放</p>
+<p class="webchat">WebChat 尚未開放：驗收通過後才會在這裡嵌入 MaiAgent 助理。</p>
 {% endif %}
 {% endblock %}

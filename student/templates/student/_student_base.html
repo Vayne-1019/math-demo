@@ -3,9 +3,9 @@
 {% block head %}<link rel="stylesheet" href="{% static 'student/student.css' %}">{% endblock %}
 {% block content %}
 <nav class="nav">
-  <a href="/student/problems">錯題本</a>
-  <a href="/student/problems/new">新增錯題</a>
-  <a href="/student/history">錯誤觀念歷史</a>
+  <a href="/student/problems"{% if request.path == "/student/problems" %} aria-current="page"{% endif %}>錯題本</a>
+  <a href="/student/problems/new"{% if request.path == "/student/problems/new" %} aria-current="page"{% endif %}>新增錯題</a>
+  <a href="/student/history"{% if request.path == "/student/history" %} aria-current="page"{% endif %}>錯誤觀念歷史</a>
 </nav>
 {% block page %}{% endblock %}
 {{ b2_config|json_script:"b2-config" }}

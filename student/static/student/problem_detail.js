@@ -128,8 +128,8 @@
 
   function showResult(r) {
     var h = "";
-    if (r.result === "PASSED") h = '<p class="ok"><strong>通過</strong></p>';
-    else if (r.result === "FAILED") h = '<p class="err"><strong>未通過</strong></p>';
+    if (r.result === "PASSED") h = '<p><span class="stamp">通過</span></p>';
+    else if (r.result === "FAILED") h = '<p><span class="stamp">再練習</span></p>';
     else if (r.result === "PENDING_REVIEW") h = "<p><strong>待覆核</strong>：老師會再幫你看一下。</p>";
     else h = "<p><strong>無法判定</strong></p>";
     if (r.feedback) h += "<p>" + B2.esc(r.feedback) + "</p>";

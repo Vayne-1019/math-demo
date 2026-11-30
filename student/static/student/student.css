@@ -1,17 +1,21 @@
-.nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0}
-.card.understood{filter:grayscale(1);opacity:.65}
+/* B2 學生端（整合時由主幹重新設計，沿用 core/site.css 的色票） */
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 24px;border-bottom:2px solid var(--fg)}
+.nav a{padding:8px 16px;text-decoration:none;color:var(--muted);border:1px solid transparent;border-bottom:0;border-radius:var(--r) var(--r) 0 0;margin-bottom:-2px}
+.nav a[aria-current=page],.nav a:hover{color:var(--fg);background:var(--surface);border-color:var(--fg);border-bottom:2px solid var(--surface)}
+.card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--fg);border-radius:var(--r);padding:16px 20px;margin:14px 0}
+.card h2{margin-top:0}
+.card.understood{border-left-color:var(--border);opacity:.6}
+.card a{font-size:1.15rem;font-weight:700;color:var(--fg)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.between{justify-content:space-between}
-.muted{color:var(--muted);font-size:14px}
-.err{color:#e5484d}.ok{color:#2e9e5b}
-input[type=text],textarea,select{width:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:8px;font:inherit}
-label{display:block;margin:8px 0 4px}
-.chat{max-height:320px;overflow:auto}
-.msg{margin:6px 0;padding:8px;border-radius:8px;border:1px solid var(--border)}
-.msg.me{background:var(--bg)}
-.status{padding:8px;border-radius:6px;border:1px solid var(--border);margin-top:8px}
-button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-button[disabled]{opacity:.5;cursor:not-allowed}
-.chips button.on{border-color:var(--accent);color:var(--accent)}
-@media (max-width:480px){main{padding:10px}.card{padding:10px}button{padding:8px 12px}}
+.muted{color:var(--muted);font-size:.9rem}
+.err{color:var(--mark)}.ok{color:var(--ok)}
+.chat{max-height:360px;overflow:auto;margin:10px 0}
+.msg{margin:8px 0;padding:10px 14px;border-radius:var(--r);background:var(--surface2);max-width:85%}
+.msg.me{margin-left:auto;background:transparent;border:1px dashed var(--border);font-family:var(--sans);font-size:.92rem}
+.status{padding:8px 12px;border-left:3px solid var(--fg);margin-top:10px;background:var(--surface2)}
+.chips{gap:6px}
+.chips button{font-size:.85rem;padding:3px 12px;border-radius:999px;border-width:1px;border-color:var(--border)}
+.chips button.on{border-color:var(--mark);color:var(--mark);background:transparent}
+#result{margin-top:12px}
+@media (max-width:480px){.card{padding:12px 14px}.msg{max-width:100%}}
