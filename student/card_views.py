@@ -32,7 +32,8 @@ def generate_card(request):
         raise ApiException("AI_UNAVAILABLE", "AI 這次整理得不完整，請再按一次")
     card, _ = StudyCard.objects.update_or_create(
         student_id=user.id, unit_id=unit_id,
-        defaults={"data": data, "source": "mock" if reply.mode == "mock" else "claude",
+        defaults={"data": data, "source": "mock" if reply.mode == "mock" else
+                  ("maiagent" if (reply.usage.model or "").startswith("maiagent") else "claude"),
                   "model": reply.usage.model or ""})
     return Response({"id": card.id, "url": f"/cards/{card.id}"}, status=201)
 

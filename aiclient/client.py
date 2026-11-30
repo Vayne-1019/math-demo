@@ -122,7 +122,10 @@ class LoggedAiClient:
             context=context, action=action, attachments=attachments))
 
     def make_card(self, *, student_id, prompt):
-        return self._run("study_card", student_id, lambda c: c.make_card(student_id=student_id, prompt=prompt))
+        from . import maiagent_card  # CARD_MODE=maiagent 時改送重點卡助理
+
+        return self._run("study_card", student_id,
+                         lambda c: maiagent_card.make_card(c, student_id=student_id, prompt=prompt))
 
     def generate_check_question(self, *, student_id, problem_text, unit_id):
         return self._run("generate_check", student_id, lambda c: c.generate_check_question(

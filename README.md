@@ -66,7 +66,12 @@ uv run pytest
   - **出同類題、評估學生說明仍用 Claude**：這一步需要固定格式的 JSON（含不給學生看的正確答案），
     MaiAgent 助理是對話用、回覆受平台角色設定影響，尚未驗證能穩定只輸出合格 JSON；答案錯了會誤判學生。
     所以有 `ANTHROPIC_API_KEY` 時這一步交給 Claude；沒有才改用 MaiAgent，且輸出一定先驗證，不合格就報錯。
-  - **重點卡仍用 Claude**（`CARD_MODEL`）。
+  - **重點卡**由 `CARD_MODE` 決定（和 `AI_MODE` 分開）：
+    - `CARD_MODE=maiagent`：送到 MaiAgent 上的第二個助理「重點卡助理」（`MAIAGENT_CARD_CHATBOT_ID`，共用同一把金鑰）。
+      平台設定與要貼的角色指令見 [docs/maiagent_card_agent_prompt.md](docs/maiagent_card_agent_prompt.md)。
+      回覆會先去掉 ``` 包裝、檢查結構，不合格重試 1 次，仍失敗顯示 `BAD_OUTPUT`；長度、格數、圖形參數照舊由網站把關。
+      失敗時預設**不**改用 Claude；要改用就設 `CARD_FALLBACK_CLAUDE=true`。
+    - `CARD_MODE=claude`（預設）：照舊用 Claude（`CARD_MODEL`）。
   - 回覆文字取 `content` 欄位；題目照片／PDF 在第一次提問時先上傳到 MaiAgent（`/attachments-upload/`），
     再把平台回傳的附件物件放進訊息。上傳失敗會顯示錯誤代碼 `ATTACHMENT_UPLOAD_FAILED`，不會假裝成功。
     格式依 MaiAgent 後台 API 文件，**尚未用真實金鑰實際呼叫過**。

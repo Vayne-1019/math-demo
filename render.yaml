@@ -35,6 +35,12 @@ services:
         sync: false
       - key: MAIAGENT_CHATBOT_ID     # MaiAgent AI 助理 ID：依專案規則只放 Render 後台，不 commit
         sync: false
+      - key: CARD_MODE               # 重點卡給誰做：maiagent（重點卡助理，省 Claude 額度）或 claude
+        value: maiagent
+      - key: MAIAGENT_CARD_CHATBOT_ID  # 第二個 MaiAgent 助理「重點卡助理」的 ID，只放 Render 後台
+        sync: false
+      - key: CARD_FALLBACK_CLAUDE    # 重點卡助理失敗時是否改用 Claude；預設 false（不花 Claude 額度）
+        value: "false"
       - key: ANTHROPIC_API_KEY       # 只在 Render 後台填，不要寫進程式碼
         sync: false
       - key: CLAUDE_MODEL
