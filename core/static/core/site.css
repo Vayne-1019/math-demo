@@ -1,8 +1,8 @@
 /* 全站外觀（主幹維護）：方案 B「夜讀」。深色＝深夜書桌＋檯燈琥珀；淺色＝白天書桌（同一套結構，換亮底）。
-   字體：題目與標題用標楷體，內文用微軟正黑體。 */
+   字體：全站統一，英文數字 Times New Roman、中文標楷體，數學式用 KaTeX。 */
 :root{
-  --kai:"DFKai-SB","BiauKai","標楷體","TW-Kai","Kaiti TC","STKaiti","Microsoft JhengHei",serif;
-  --sans:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+  --kai:"Times New Roman","Times","DFKai-SB","BiauKai","標楷體","TW-Kai","Kaiti TC","STKaiti",serif;
+  --sans:var(--kai);
   --r:14px;
 }
 :root[data-theme="dark"]{

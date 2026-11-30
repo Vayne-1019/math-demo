@@ -16,9 +16,9 @@
         (h.lastResult ? "，" + B2.esc(B2.resultLabel[h.lastResult]) : "") +
         (h.lastAssistLevel ? "（" + B2.esc(B2.assistLabel[h.lastAssistLevel]) + "）" : "") + "</div>" +
         '<ul class="qlist">' + h.problemIds.map(function (id) {
-          return '<li><a href="/student/problems/' + encodeURIComponent(id) + '">' + B2.esc(text[id] || "（題目已刪除）") + "</a></li>";
+          return '<li><a href="/student/problems/' + encodeURIComponent(id) + '">' + (text[id] ? B2.mathify(text[id]) : "（題目已刪除）") + "</a></li>";
         }).join("") + "</ul></div>";
     }).join("");
-    if (window.renderMathInElement) renderMathInElement(list);
+    B2.renderMath(list);
   }, function () { list.innerHTML = '<div class="card err">網路不穩，請重新整理。</div>'; });
 })();

@@ -101,7 +101,7 @@
         $("b-new").disabled = false;
         if (!res.ok) { $("result").innerHTML = '<span class="err">' + B2.esc(B2.errMsg(res)) + "（可以再試一次）</span>"; return; }
         currentCq = res.data.checkQuestionId;
-        $("cq-text").innerHTML = B2.esc(res.data.questionText) + (res.data.mode === "mock" ? ' <span class="badge">模擬模式</span>' : "");
+        $("cq-text").innerHTML = B2.mathify(res.data.questionText) + (res.data.mode === "mock" ? ' <span class="badge">模擬模式</span>' : "");
         $("cq").hidden = false; $("result").innerHTML = ""; $("save").hidden = true;
         $("ans").value = ""; $("why").value = "";
         B2.renderMath($("cq-text"));
