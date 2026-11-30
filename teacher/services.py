@@ -1,1 +1,317 @@
-# B3：佔位
+"""B3 教師端查詢與覆核（Django ORM）。權限檢查在 api.py / views.py 呼叫 core.auth，這裡只處理資料。
+
+統計界線：不計算、不顯示「整體答題錯誤率」「成績提升」。
+"""
+from collections import Counter
+from datetime import timedelta
+from io import BytesIO
+
+from django.db import transaction
+from django.utils import timezone
+
+from core.auth_api import ApiException
+from core.enums import AssistLevel, CheckResult, ProblemStatus, ReviewStatus
+from core.models import (
+    CheckAttempt,
+    Class,
+    ClassStudent,
+    ClassTeacher,
+    Problem,
+    ReviewLog,
+    Unit,
+    UnitVideo,
+    User,
+)
+from core.schemas.api import ClassSummary, ReviewReq
+from core.tags import ERROR_TAG_IDS, ERROR_TAGS
+
+TAG_LABELS = {t["id"]: t["label"] for t in ERROR_TAGS}
+VIDEO_MIN_PROBLEMS = 2  # D9：同單元錯題 ≥2 或檢核未通過時推薦
+
+
+def _iso(dt) -> str:
+    return timezone.localtime(dt).isoformat()
+
+
+def _top(counter: Counter, n: int | None = None) -> list[dict]:
+    items = sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))
+    if n is not None:
+        items = items[:n]
+    return [{"tagId": k, "count": v} for k, v in items]
+
+
+# ---------- 班級 ----------
+def list_classes(teacher_id: str, is_admin: bool = False) -> list[dict]:
+    qs = Class.objects.all() if is_admin else Class.objects.filter(
+        id__in=ClassTeacher.objects.filter(teacher_id=teacher_id).values("klass_id")
+    )
+    return [{"id": c.id, "name": c.name} for c in qs.order_by("name")]
+
+
+def class_students(class_id: str) -> list[User]:
+    ids = ClassStudent.objects.filter(klass_id=class_id).values("student_id")
+    return list(User.objects.filter(id__in=ids).order_by("display_name"))
+
+
+# ---------- 摘要 ----------
+def class_summary(class_id: str) -> dict:
+    students = class_students(class_id)
+    student_ids = [s.id for s in students]
+    problems = list(Problem.objects.filter(student_id__in=student_ids))
+    attempts = CheckAttempt.objects.filter(problem__student_id__in=student_ids)
+
+    # 標籤存在 JSONField，SQLite 不支援包含查詢（T10），所以在 Python 端統計
+    tag_counter: Counter = Counter()
+    per_student: Counter = Counter()
+    week: Counter = Counter()
+    since = timezone.now() - timedelta(days=7)
+    for p in problems:
+        for t in p.tag_ids or []:
+            tag_counter[t] += 1
+            per_student[(p.student_id, t)] += 1
+            if p.created_at >= since:
+                week[t] += 1
+
+    repeated = [
+        {"studentId": sid, "tagId": t, "count": c}
+        for (sid, t), c in sorted(per_student.items(), key=lambda kv: (-kv[1], kv[0]))
+        if c >= 2
+    ]
+
+    by_assist: Counter = Counter()
+    for a in attempts.only("assist_level", "result"):
+        by_assist[(a.assist_level, a.result)] += 1
+    results = [{"assistLevel": al, "result": r, "count": c} for (al, r), c in sorted(by_assist.items())]
+
+    passed_problem_ids = set(attempts.filter(result=CheckResult.PASSED).values_list("problem_id", flat=True))
+    self_marked = [
+        {"studentId": p.student_id, "problemId": p.id, "markedAt": _iso(p.self_understood_at)}
+        for p in problems
+        if p.self_understood_at is not None and p.id not in passed_problem_ids
+    ]
+
+    summary = ClassSummary(
+        classId=class_id,
+        problemCount=len(problems),
+        pendingReviewCount=attempts.filter(result=CheckResult.PENDING_REVIEW).count(),
+        tagCounts=_top(tag_counter),
+        repeatedErrors=repeated,
+        resultsByAssist=results,
+        topTagsThisWeek=_top(week, 3),
+        selfMarkedWithoutPass=self_marked,
+        isDemoData=all(s.is_demo for s in students),
+    )
+    return summary.model_dump()
+
+
+# ---------- 待覆核 ----------
+def pending_reviews(student_ids: list[str]) -> dict:
+    attempts = (
+        CheckAttempt.objects.filter(problem__student_id__in=student_ids, result=CheckResult.PENDING_REVIEW)
+        .select_related("problem")
+        .order_by("created_at")
+    )
+    problems = Problem.objects.filter(
+        student_id__in=student_ids, review_status=ReviewStatus.UNREVIEWED
+    ).order_by("created_at")
+    problem_items = [
+        {
+            "problemId": p.id,
+            "studentId": p.student_id,
+            "questionText": p.question_text,
+            "unitId": p.unit_id,
+            "tagIds": list(p.tag_ids or []),
+            "reason": "單元待確認" if p.unit_id is None else "錯因待判定",
+        }
+        for p in problems
+        if p.unit_id is None or not p.tag_ids
+    ]
+    return {
+        "attempts": [
+            {
+                "attemptId": a.id,
+                "problemId": a.problem_id,
+                "studentId": a.problem.student_id,
+                "questionText": a.problem.question_text,
+                "studentAnswer": a.student_answer,
+                "studentReasoning": a.student_reasoning,
+                "answerCorrect": a.answer_correct,
+                "aiVerdict": a.ai_verdict,
+                "aiFeedback": a.ai_feedback,
+                "assistLevel": a.assist_level,
+                "createdAt": _iso(a.created_at),
+            }
+            for a in attempts
+        ],
+        "problems": problem_items,
+    }
+
+
+# ---------- 覆核 ----------
+def _bad(msg: str) -> ApiException:
+    return ApiException("VALIDATION", msg)
+
+
+@transaction.atomic
+def apply_review(teacher_id: str, req: ReviewReq, can_access_student) -> dict:
+    """修改 + ReviewLog 在同一個交易；任何一步失敗全部回復。
+
+    can_access_student(student_id) 由呼叫端傳入（包 core.auth.assert_can_access_student）。
+    """
+    if req.target == "attempt":
+        if req.field != "result":
+            raise _bad("檢核紀錄只能修改檢核結果")
+        att = CheckAttempt.objects.select_for_update().select_related("problem").filter(id=req.id).first()
+        if att is None:
+            raise ApiException("NOT_FOUND", "找不到資料")
+        can_access_student(att.problem.student_id)
+        if req.value not in (CheckResult.PASSED, CheckResult.FAILED):
+            raise _bad("覆核結果只能是 PASSED 或 FAILED")
+        if att.result != CheckResult.PENDING_REVIEW:
+            raise ApiException("CONFLICT", "這筆檢核已不是待覆核狀態")
+        before, after = att.result, str(req.value)
+        att.result = after  # 只改結果；原檢核其他欄位與歷史保留，不刪除
+        att.save(update_fields=["result"])
+        problem = att.problem
+        still_pending = problem.attempts.filter(result=CheckResult.PENDING_REVIEW).exists()
+        has_pass = problem.attempts.filter(result=CheckResult.PASSED).exists()
+        problem.status = (
+            ProblemStatus.PENDING_REVIEW if still_pending
+            else ProblemStatus.PASSED_ONCE if has_pass
+            else ProblemStatus.OPEN
+        )
+        problem.review_status = ReviewStatus.REVIEWED
+        problem.save(update_fields=["status", "review_status", "updated_at"])
+        log = ReviewLog.objects.create(
+            teacher_id=teacher_id, attempt=att, problem=problem, field="result",
+            before=before, after=after, note=req.note,
+        )
+    else:
+        if req.field == "result":
+            raise _bad("錯題只能修改單元或標籤")
+        problem = Problem.objects.select_for_update().filter(id=req.id).first()
+        if problem is None:
+            raise ApiException("NOT_FOUND", "找不到資料")
+        can_access_student(problem.student_id)
+        if req.field == "unitId":
+            if req.value is not None and (
+                not isinstance(req.value, str) or not Unit.objects.filter(id=req.value).exists()
+            ):
+                raise _bad("單元不存在")
+            before, after = problem.unit_id, req.value
+            problem.unit_id = after
+        else:
+            v = req.value
+            if not isinstance(v, list) or any(not isinstance(t, str) or t not in ERROR_TAG_IDS for t in v):
+                raise _bad("標籤不在清單內")
+            before, after = list(problem.tag_ids or []), list(dict.fromkeys(v))
+            problem.tag_ids = after
+        problem.review_status = ReviewStatus.REVIEWED
+        problem.save()
+        log = ReviewLog.objects.create(
+            teacher_id=teacher_id, problem=problem, field=req.field, before=before, after=after, note=req.note,
+        )
+    return {"reviewLogId": log.id, "field": log.field, "before": log.before, "after": log.after}
+
+
+# ---------- 家長摘要 PDF ----------
+def parent_summary_data(student_id: str) -> dict:
+    student = User.objects.get(id=student_id)
+    problems = list(Problem.objects.filter(student_id=student_id).order_by("created_at"))
+    attempts = list(
+        CheckAttempt.objects.filter(problem__student_id=student_id).select_related("problem").order_by("created_at")
+    )
+    concepts = Counter(t for p in problems for t in (p.tag_ids or []))
+    unit_count = Counter(p.unit_id for p in problems if p.unit_id)
+    failed_units = {a.problem.unit_id for a in attempts if a.result == CheckResult.FAILED and a.problem.unit_id}
+    rec_ids = {u for u, c in unit_count.items() if c >= VIDEO_MIN_PROBLEMS} | failed_units
+    units = {u.id: u for u in Unit.objects.filter(id__in=rec_ids)}
+    recs = []
+    for uid in sorted(rec_ids):
+        videos = list(UnitVideo.objects.filter(unit_id=uid))
+        recs.append({
+            "unitTitle": units[uid].title,
+            "videos": [{"title": v.title, "url": v.url, "isDemo": v.is_demo} for v in videos],
+        })
+    return {
+        "studentName": student.display_name,
+        "concepts": [(TAG_LABELS.get(t, t), c) for t, c in sorted(concepts.items(), key=lambda kv: (-kv[1], kv[0]))],
+        "undetermined": sum(1 for p in problems if not p.tag_ids),
+        "attempts": [
+            {
+                "date": timezone.localtime(a.created_at).strftime("%Y-%m-%d"),
+                "question": a.problem.question_text,
+                "result": CheckResult(a.result).label,
+                "assist": AssistLevel(a.assist_level).label,
+            }
+            for a in attempts
+        ],
+        "recommendations": recs,
+    }
+
+
+def render_parent_pdf(student_id: str) -> bytes:
+    from reportlab.lib.pagesizes import A4
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+    from reportlab.pdfgen import canvas
+
+    pdfmetrics.registerFont(UnicodeCIDFont("MSung-Light"))
+    data = parent_summary_data(student_id)
+    buf = BytesIO()
+    c = canvas.Canvas(buf, pagesize=A4)
+    w, h = A4
+    margin, bottom = 50, 60
+    state = {"y": h - 60}
+
+    def footer():
+        c.setFont("MSung-Light", 9)
+        stamp = timezone.localtime().strftime("%Y-%m-%d %H:%M")
+        c.drawString(margin, 30, f"展示資料｜所有內容皆為虛構｜產生時間（Asia/Taipei）：{stamp}")
+
+    def new_page():
+        footer()
+        c.showPage()
+        state["y"] = h - 60
+
+    def line(text, size=11, gap=18):
+        step = 36 if size >= 11 else 60
+        parts = [text[i:i + step] for i in range(0, len(text), step)] or [""]
+        for part in parts:
+            if state["y"] < bottom:
+                new_page()
+            c.setFont("MSung-Light", size)
+            c.drawString(margin, state["y"], part)
+            state["y"] -= gap
+
+    line("家長摘要（展示資料）", 18, 30)
+    line(f"學生：{data['studentName']}", 12, 24)
+    line("一、目前需要注意的錯誤觀念", 13, 22)
+    if data["concepts"]:
+        for label, cnt in data["concepts"]:
+            line(f"・{label}（出現 {cnt} 次）")
+    else:
+        line("・目前沒有已判定的錯誤觀念")
+    if data["undetermined"]:
+        line(f"・另有 {data['undetermined']} 題錯因待判定")
+    line("", gap=8)
+    line("二、同類題檢核紀錄（含協助程度）", 13, 22)
+    if data["attempts"]:
+        for a in data["attempts"]:
+            line(f"・{a['date']}　{a['question']}　結果：{a['result']}　協助：{a['assist']}")
+    else:
+        line("・尚無檢核紀錄")
+    line("", gap=8)
+    line("三、建議複習單元與影片", 13, 22)
+    if data["recommendations"]:
+        for r in data["recommendations"]:
+            line(f"・{r['unitTitle']}")
+            for v in r["videos"]:
+                demo = "（示範連結）" if v["isDemo"] else ""
+                line(f"　{v['title']}{demo}", 10, 15)
+                line(f"　{v['url']}", 9, 15)
+    else:
+        line("・目前沒有需要特別推薦的單元")
+    footer()
+    c.save()
+    return buf.getvalue()
