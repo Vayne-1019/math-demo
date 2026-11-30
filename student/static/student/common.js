@@ -21,6 +21,27 @@
     return d.innerHTML;
   };
 
+  // 題目純文字 → 數學片段包成 $…$ 交給 KaTeX（全形數字／運算子先轉半形，² ³ 轉上標）
+  B2.mathify = function (text) {
+    var t = text == null ? "" : String(text);
+    if (t.indexOf("$") >= 0) return B2.esc(t);
+    t = t.replace(/[０-９Ａ-Ｚａ-ｚ＋＝－（）／＜＞]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    }).replace(/[−–]/g, "-").replace(/²/g, "^2").replace(/³/g, "^3");
+    var out = "", re = /[A-Za-z0-9+\-=()^×÷*\/.<>≤≥√π ,]+/g, last = 0, m;
+    while ((m = re.exec(t))) {
+      var raw = m[0], core = raw.replace(/^[\s,.]+|[\s,.]+$/g, "");
+      if (!/[A-Za-z0-9]/.test(core)) continue;
+      var start = m.index + raw.indexOf(core);
+      out += B2.esc(t.slice(last, start));
+      var tex = core.replace(/×|\*/g, "\\times ").replace(/÷/g, "\\div ").replace(/≤/g, "\\le ").replace(/≥/g, "\\ge ")
+        .replace(/π/g, "\\pi ").replace(/√(\d+|[A-Za-z])/g, "\\sqrt{$1}");
+      out += "$" + B2.esc(tex) + "$";
+      last = start + core.length;
+    }
+    return out + B2.esc(t.slice(last));
+  };
+
   B2.renderMath = function (el) {
     if (window.renderMathInElement) {
       renderMathInElement(el || document.body, {

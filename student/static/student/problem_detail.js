@@ -15,7 +15,7 @@
       '<div class="muted">' + B2.esc(P.unitTitle || "未分類單元") + "　" + B2.esc(B2.statusLabel[P.status] || P.status) +
       (P.selfUnderstood ? ' <span class="badge">已理解・曾錯過</span>' : "") + " " +
       P.tagIds.map(function (t) { return '<span class="badge">' + B2.esc(B2.tagLabel(t)) + "</span>"; }).join(" ") + "</div>" +
-      '<p class="q">' + B2.esc(P.questionText) + "</p>" +
+      '<p class="q">' + B2.mathify(P.questionText) + "</p>" +
       (P.attachments && P.attachments.length ? '<div class="attach">' + P.attachments.map(function (a) {
         var img = /^image\//.test(a.mimeType) ? '<img alt="" src="' + B2.esc(a.url) + '">' : "";
         return '<a href="' + B2.esc(a.url) + '" target="_blank" rel="noopener">' + img + B2.esc(a.filename) + "</a>";

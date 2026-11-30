@@ -51,7 +51,7 @@
     var tags = p.tagIds.map(function (t) { return '<span class="badge">' + B2.esc(B2.tagLabel(t)) + "</span>"; }).join(" ");
     var mark = p.selfUnderstood ? ' <span class="badge">已理解・曾錯過</span>' : "";
     return '<div class="' + cls + '" data-id="' + B2.esc(p.id) + '">' +
-      '<div class="row between"><a class="stretch" href="/student/problems/' + encodeURIComponent(p.id) + '">' + B2.esc(p.questionText) + "</a>" +
+      '<div class="row between"><a class="stretch" href="/student/problems/' + encodeURIComponent(p.id) + '">' + B2.mathify(p.questionText) + "</a>" +
       '<button type="button" data-act="understood">' + (p.selfUnderstood ? "取消標記" : "我已理解這個觀念") + "</button></div>" +
       '<div class="muted">' + B2.esc(p.unitTitle || "未分類單元") + " · " + B2.esc(B2.statusLabel[p.status] || p.status) +
       (p.lastResult ? " · 最近檢核：" + B2.esc(B2.resultLabel[p.lastResult]) : "") + mark + "</div>" +

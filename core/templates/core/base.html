@@ -25,6 +25,7 @@
     </span>
   </header>
   <main>
+    {% if request.path != "/" and request.path != "/login" %}<a href="/" class="back-btn" onclick="if(document.referrer&&document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false;}">← 上一頁</a>{% endif %}
     {% if request.GET.wrong_entry and CURRENT_USER %}<p class="notice" role="status">你走錯入口了：這是{% if CURRENT_USER.role == "STUDENT" %}學生{% elif CURRENT_USER.role == "TEACHER" %}老師{% else %}管理者{% endif %}帳號，已幫你帶到自己的首頁。</p>{% endif %}
     {% block content %}{% endblock %}
   </main>

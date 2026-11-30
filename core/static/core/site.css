@@ -65,8 +65,11 @@ th{color:var(--muted);font-weight:400}
 .site-footer{text-align:center;padding:0 16px 28px;color:var(--muted)}
 
 /* 錯題卡片整張可點：標題連結延伸蓋住卡片，按鈕浮在上層 */
-#list .card{position:relative;cursor:pointer;transition:border-color .15s}
-#list .card:hover{border-color:var(--accent)}
-#list .card a.stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
-#list .card button{position:relative;z-index:1}
+.card:has(a.stretch){position:relative;cursor:pointer;transition:border-color .15s}
+.card:has(a.stretch):hover{border-color:var(--accent)}
+.card a.stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card:has(a.stretch) button{position:relative;z-index:1}
 .notice{border:1px solid var(--accent);color:var(--fg);background:var(--surface2);border-radius:12px;padding:8px 14px}
+
+.back-btn{display:inline-block;margin:0 0 12px;color:var(--muted);text-decoration:none;font-size:.95rem}
+.back-btn:hover{color:var(--accent)}

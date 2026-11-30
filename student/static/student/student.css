@@ -5,12 +5,12 @@
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin:18px 0}
 .card h2{margin-top:0}
 .card.understood{opacity:.55}
-.card a{color:var(--strong);text-decoration:none;font-family:var(--kai);font-size:1.35rem}
+.card a{color:var(--strong);text-decoration:none;font-family:var(--sans);font-size:1.25rem}
 .card a:hover{color:var(--accent)}
 /* 錯題詳情的題目卡：大字置中，像攤在桌上的那一題 */
 #top.card{background:transparent;border:0;padding:32px 0 12px}#problem{text-align:center}
 #problem h2{font-size:.9rem;color:var(--muted);font-weight:400}
-#problem p.q{max-width:none;font-family:var(--kai);font-size:clamp(2.2rem,7vw,3.4rem);color:var(--strong);margin:.2em 0}
+#problem p.q{max-width:none;font-family:var(--sans);font-size:clamp(1.8rem,6vw,2.8rem);color:var(--strong);margin:.2em 0}
 #problem .row{justify-content:center}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.between{justify-content:space-between}

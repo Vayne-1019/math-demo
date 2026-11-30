@@ -5,7 +5,7 @@
 <p class="muted">AI 會依照你最近錯的題目、卡住的地方和問過的問題，挑一個單元整理成一張重點卡。每個單元保留最新的一張。</p>
 <div class="row"><button type="button" class="primary" id="make-card">幫我整理重點卡</button><span id="card-msg" class="muted" aria-live="polite"></span></div>
 {% for k in cards %}
-<div class="card"><a href="/cards/{{ k.id }}">{{ k.data.title }}</a>
+<div class="card"><a class="stretch" href="/cards/{{ k.id }}">{{ k.data.title }}</a>
   <div class="muted">{{ k.unit.title|default:"未分類單元" }}・{{ k.updated_at|date:"n/j H:i" }} 更新{% if k.source == "seed" %}・範例卡{% endif %}</div></div>
 {% empty %}
 <div class="card">還沒有重點卡。按上面的按鈕，AI 會幫你整理第一張。</div>
