@@ -9,7 +9,12 @@ from core.auth_api import ApiException
 from core.models import CheckAttempt, CheckQuestion, Problem, SelfMarkLog, Unit
 from core.schemas.ai import AiUnavailableError
 from core.schemas.api import (
-    CheckQuestionRes, CreateProblemReq, ProblemSummary, SelfMarkReq, SubmissionStatusRes, SubmitAttemptReq,
+    CheckQuestionRes,
+    CreateProblemReq,
+    ProblemSummary,
+    SelfMarkReq,
+    SubmissionStatusRes,
+    SubmitAttemptReq,
 )
 from core.tags import TAG_VERSION
 

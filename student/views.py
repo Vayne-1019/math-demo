@@ -4,22 +4,17 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 
 from core.tags import ERROR_TAGS
 
-from .fake_api import fake_api_enabled
-
 STUCK_STEPS = ["看不懂題目", "不知道用哪個規則", "符號判斷", "數線方向", "計算"]
 
 
 def _ctx(**extra):
-    fake = fake_api_enabled()
     return {
-        "api_base": "/fake-api" if fake else "/api",  # 切換 API 前綴的唯一設定值
-        "fake_api": fake,
+        "api_base": "/api",
         "tags": ERROR_TAGS,
         "stuck_steps": STUCK_STEPS,
         # 給瀏覽器 JS 的設定：只放非機密值
         "b2_config": {
-            "apiBase": "/fake-api" if fake else "/api",
-            "fakeApi": fake,
+            "apiBase": "/api",
             "tagLabels": {t["id"]: t["label"] for t in ERROR_TAGS},
             **{k: v for k, v in extra.items() if k == "problemId"},
         },

@@ -1,7 +1,11 @@
 import pytest
 
 from core.schemas.ai import (
-    AiReply, AiUnavailableError, GeneratedCheckQuestion, ReasoningEvaluation, WrongAnswer,
+    AiReply,
+    AiUnavailableError,
+    GeneratedCheckQuestion,
+    ReasoningEvaluation,
+    WrongAnswer,
 )
 
 

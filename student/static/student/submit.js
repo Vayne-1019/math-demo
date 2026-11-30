@@ -20,9 +20,6 @@
   function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
   function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
 
-  var q = new URLSearchParams(location.search);
-  var fakeTimeout = q.get("fakeTimeout") === "1";  // 只供假 API 手動測試
-
   // payload: {checkQuestionId, answer, reasoning}；ui: {onStatus(state, info)}
   // state: "saving" | "saved" | "unsaved" | "rejected"
   function submit(payload, ui, resume) {
@@ -36,7 +33,7 @@
 
   function post(pending) {
     var body = Object.assign({ submissionId: pending.submissionId }, pending.payload);
-    return B2.api("/check-attempts" + (fakeTimeout ? "?fakeTimeout=1" : ""), { method: "POST", body: body });
+    return B2.api("/check-attempts", { method: "POST", body: body });
   }
 
   function handle(res, ui) {

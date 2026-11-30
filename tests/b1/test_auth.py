@@ -4,7 +4,7 @@ from django.test import Client, RequestFactory
 
 from accounts import services
 from core.auth_api import ApiException
-from core.models import AuthSession, Problem, User, UnitVideo
+from core.models import AuthSession, Problem, UnitVideo, User
 
 
 @pytest.fixture(autouse=True)
@@ -80,6 +80,7 @@ def test_db_stores_hash_not_token(seeded_db):
 
 def test_expired_session_rejected(seeded_db):
     from datetime import timedelta
+
     from django.utils import timezone
 
     c, _ = login("student-a")

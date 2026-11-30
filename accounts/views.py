@@ -3,13 +3,13 @@ from django.shortcuts import render
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from core.auth_api import ApiException
 from core.api_error import to_code_message
+from core.auth_api import ApiException
 from core.schemas.api import LoginReq
 
 from . import services
 
-ROLE_HOME = {"STUDENT": "/student/", "TEACHER": "/teacher/", "ADMIN": "/admin/usage"}
+ROLE_HOME = {"STUDENT": "/student/problems", "TEACHER": "/teacher", "ADMIN": "/admin/usage"}
 
 
 class LoginView(APIView):

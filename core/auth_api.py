@@ -1,7 +1,7 @@
 """身分與權限介面（主幹維護）。對應 v2 src/contracts/auth.ts。
 
 B1 在 accounts/services.py 實作 AuthApi；其他分支只依賴這裡的函式簽名，一律這樣匯入：
-    from core.auth import auth   # B0 建立的轉接點：B1 完成前指向 core/auth_stub.py
+    from core.auth import auth   # 轉接點，指向 accounts.services（B1 真實登入）
 """
 from typing import Protocol
 

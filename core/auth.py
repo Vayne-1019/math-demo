@@ -1,2 +1,2 @@
-"""身分轉接點：其他分支一律 `from core.auth import auth`。整合時主幹改指 accounts.services。"""
-from core.auth_stub import stub_auth as auth  # noqa: F401
+"""身分轉接點：其他分支一律 `from core.auth import auth`。整合後指向 B1 的 accounts.services（真實登入 cookie）。"""
+from accounts.services import auth  # noqa: F401

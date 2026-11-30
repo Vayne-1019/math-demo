@@ -5,7 +5,22 @@ from django.utils import timezone
 
 from core.models import CheckAttempt, CheckQuestion, Problem, ReviewLog, User
 
-T = {"HTTP_X_DEMO_USER": "teacher-1"}
+T: dict = {}  # 由 _login 填入 teacher-1 的真實登入 cookie
+
+
+def _cookie(login_id):
+    from accounts import services
+
+    token = services._create_session(User.objects.get(login_id=login_id))
+    return {"HTTP_COOKIE": f"{services.COOKIE_NAME}={token}"}
+
+
+@pytest.fixture(autouse=True)
+def _login(request):
+    T.clear()
+    if "seeded_db" in request.fixturenames:
+        request.getfixturevalue("seeded_db")
+        T.update(_cookie("teacher-1"))
 
 
 def _problem(text):
@@ -33,7 +48,7 @@ def test_must11_forbidden_other_class(seeded_db, client):
 
 def test_requires_login_and_role(seeded_db, client):
     assert client.get("/api/teacher/classes").status_code == 401
-    assert client.get("/api/teacher/classes", HTTP_X_DEMO_USER="student-a").status_code == 403
+    assert client.get("/api/teacher/classes", **_cookie("student-a")).status_code == 403
 
 
 def test_classes_only_authorized(seeded_db, client):

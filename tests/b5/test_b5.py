@@ -112,6 +112,15 @@ def test_lost_response_then_by_submission(cq, client_as, fake_ai):
 
 
 @pytest.mark.django_db(transaction=True)
+def _student_client(client_cls):
+    from accounts import services
+    from core.models import User
+
+    c = client_cls()
+    c.cookies[services.COOKIE_NAME] = services._create_session(User.objects.get(login_id="student-a"))
+    return c
+
+
 def test_concurrent_same_submission(cq_t, fake_ai):
     from django.db import connection
     from django.test import Client
@@ -120,7 +129,7 @@ def test_concurrent_same_submission(cq_t, fake_ai):
 
     def run():
         try:
-            out.append(submit(Client(headers={"X-Demo-User": "student-a"}), cq_t, sid=sid).json())
+            out.append(submit(_student_client(Client), cq_t, sid=sid).json())
         except Exception as e:  # noqa: BLE001
             out.append({"exc": repr(e)})
         finally:
@@ -135,7 +144,7 @@ def test_concurrent_same_submission(cq_t, fake_ai):
     else:
         # T10：SQLite 以整庫鎖處理並發，可能有一方回錯誤；用戶端依規則以同 submissionId 重送
         for _ in failed:
-            r = submit(Client(headers={"X-Demo-User": "student-a"}), cq_t, sid=sid).json()
+            r = submit(_student_client(Client), cq_t, sid=sid).json()
             assert "attemptId" in r
     assert CheckAttempt.objects.count() == 1
 

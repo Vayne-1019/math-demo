@@ -27,12 +27,16 @@ def test_answer_input_accepts(ok):
     TypeAdapter(AnswerInput).validate_python(ok)
 
 
-def test_seed_and_stub_auth(seeded_db, client_as, rf):
+def test_seed_and_real_auth(seeded_db, client_as, rf):
     from core.auth import auth
     from core.auth_api import ApiException
 
     assert seeded_db["users"] == 5
-    req = rf.get("/", headers={"X-Demo-User": "teacher-1"})
+    from accounts import services
+    from core.models import User
+
+    req = rf.get("/")
+    req.COOKIES[services.COOKIE_NAME] = services._create_session(User.objects.get(login_id="teacher-1"))
     teacher = auth.require_role(req, ["TEACHER"])
     auth.assert_can_access_class(teacher, "class-7a")
     with pytest.raises(ApiException):

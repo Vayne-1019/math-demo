@@ -1,38 +1,35 @@
-"""B2 測試：頁面可渲染、假 API 回應符合 core/schemas、答案不外洩、不重複提交（以假 API 計數）。
+"""B2 測試：頁面可渲染；整合後學生端改接真實 /api（以 student-a 真實登入跑一遍，回應符合 core/schemas）。
 JS 行為（逾時重試、灰階、375px）尚未自動化 → 見 tests/b2/MANUAL_TEST.md。
 """
 import json
 import uuid
 
 import pytest
-from django.test import Client, RequestFactory
+from django.test import Client
 
 from core.schemas.api import (
     ChatRes,
-    CheckQuestionRes,
     HistoryItem,
     ProblemSummary,
     SubmissionStatusRes,
     SubmitAttemptRes,
     VideoRecommendation,
 )
-from student import fake_api as fa
 
 
 @pytest.fixture(autouse=True)
-def _reset():
-    fa.reset_state()
+def _db(db):
+    pass
 
 
-def call(view, method="GET", body=None, path="/x", **kw):
-    rf = RequestFactory()
-    data = json.dumps(body) if body is not None else ""
-    req = getattr(rf, method.lower())(path, data=data, content_type="application/json") if method != "GET" else rf.get(path)
-    return view(req, **kw)
+def _seed_problem(seeded_db):
+    from core.models import Problem
+
+    return Problem.objects.get(student__login_id="student-a", question_text="計算 −3 ＋ 5")
 
 
-def j(resp):
-    return json.loads(resp.content)
+def _post(c, url, body=None):
+    return c.post(url, data=json.dumps(body or {}), content_type="application/json")
 
 
 @pytest.mark.parametrize("url", ["/student/problems", "/student/problems/new", "/student/problems/p1", "/student/history"])
@@ -54,66 +51,43 @@ def test_detail_has_required_controls():
         assert s in html
 
 
-def test_list_and_understood_schema():
-    items = j(call(fa.problems))
-    assert [ProblemSummary(**i) for i in items]
-    r = j(call(fa.understood, "POST", {"understood": True}, pid="p1"))
-    assert ProblemSummary(**r).selfUnderstood is True
-    items = j(call(fa.problems))  # 重新整理後仍在列表且為已理解
-    assert len(items) == 2 and [i for i in items if i["id"] == "p1"][0]["selfUnderstood"] is True
-    r = j(call(fa.understood, "POST", {"understood": False}, pid="p1"))
-    assert r["selfUnderstood"] is False and r["selfUnderstoodAt"] is None
-
-
-def test_chat_and_check_question_schema_no_answer_leak():
-    assert ChatRes(**j(call(fa.chat, "POST", {"message": "x", "action": "HINT"}, pid="p1"))).mode == "mock"
-    resp = call(fa.check_question, "POST", {}, pid="p1")
-    assert CheckQuestionRes(**j(resp))
-    assert set(j(resp)) == {"checkQuestionId", "questionText", "mode"}  # 沒有任何答案欄位
-
-
-def _attempt(cqid, sid, ans="2"):
-    return call(fa.check_attempts, "POST", {"submissionId": sid, "checkQuestionId": cqid, "answer": ans,
-                                            "reasoning": "往右走五格就到了"})
-
-
-def test_attempt_pass_fail_and_rejects_bad_format():
-    cq = j(call(fa.check_question, "POST", {}, pid="p1"))["checkQuestionId"]
-    ok = SubmitAttemptRes(**j(_attempt(cq, str(uuid.uuid4()))))
-    assert ok.result == "PASSED" and ok.saveStatus == "SAVED"
-    bad = SubmitAttemptRes(**j(_attempt(cq, str(uuid.uuid4()), "-8")))
-    assert bad.result == "FAILED" and bad.matchedWrongTag == "SIGN_RULE"
-    for ans in ("abc", "1.5"):
-        r = _attempt(cq, str(uuid.uuid4()), ans)
-        assert r.status_code == 400 and j(r)["error"]["code"] == "VALIDATION"
-
-
-def test_duplicate_submission_saves_once_and_status_lookup():
-    cq = j(call(fa.check_question, "POST", {}, pid="p1"))["checkQuestionId"]
-    sid = str(uuid.uuid4())
-    # 模擬逾時：資料已保存，但回應 504
-    rf = RequestFactory()
-    req = rf.post("/x?fakeTimeout=1", data=json.dumps({"submissionId": sid, "checkQuestionId": cq, "answer": "2",
-                                                       "reasoning": "往右走五格就到了"}), content_type="application/json")
-    assert fa.check_attempts(req).status_code == 504
-    # 先查狀態：找得到 → 不需重送
-    st = SubmissionStatusRes(**j(call(fa.by_submission, sid=uuid.UUID(sid))))
-    assert st.found and st.attempt.saveStatus == "SAVED"
-    posts_before = fa.STATE["post_count"]
-    # 若仍重送（同一個 id）：回既有紀錄，不新增
-    r = SubmitAttemptRes(**j(_attempt(cq, sid)))
-    assert r.duplicated is True
-    assert fa.STATE["saved_count"] == 1 and fa.STATE["post_count"] == posts_before + 1
-    # 沒保存過的 id 查不到
-    assert SubmissionStatusRes(**j(call(fa.by_submission, sid=uuid.uuid4()))).found is False
-
-
-def test_history_and_videos_schema():
-    assert [HistoryItem(**i) for i in j(call(fa.history))]
-    assert [VideoRecommendation(**i) for i in j(call(fa.videos))]
-
-
-def test_fake_api_off_by_default(monkeypatch):
-    monkeypatch.delenv("B2_FAKE_API", raising=False)
-    assert fa.fake_api_enabled() is False
+def test_no_fake_api_left():
     assert Client().get("/fake-api/problems").status_code == 404
+
+
+def test_role_redirects_exist(seeded_db):
+    assert Client().get("/student/").status_code in (301, 302)
+    assert Client().get("/teacher/").status_code in (301, 302)
+
+
+def test_real_api_flow_student_a(seeded_db, client_as):
+    c = client_as("student-a")
+    p = _seed_problem(seeded_db)
+    items = c.get("/api/problems").json()
+    assert [ProblemSummary(**i) for i in items] and any(i["id"] == p.id for i in items)
+    chat = c.post(f"/api/problems/{p.id}/chat", data=json.dumps({"message": "給我提示", "action": "HINT"}),
+                  content_type="application/json")
+    assert chat.status_code == 200, chat.content
+    assert ChatRes(**chat.json()).mode == "mock"
+    cq = _post(c, f"/api/problems/{p.id}/check-question")
+    assert cq.status_code == 200, cq.content
+    assert set(cq.json()) == {"checkQuestionId", "questionText", "mode"}  # 不外洩答案
+    sid = str(uuid.uuid4())
+    body = {"submissionId": sid, "checkQuestionId": cq.json()["checkQuestionId"], "answer": "2",
+            "reasoning": "異號相加，用大的絕對值減小的，取大的符號"}
+    r = SubmitAttemptRes(**_post(c, "/api/check-attempts", body).json())
+    assert r.saveStatus == "SAVED"
+    assert SubmitAttemptRes(**_post(c, "/api/check-attempts", body).json()).duplicated is True
+    st = SubmissionStatusRes(**c.get(f"/api/check-attempts/by-submission/{sid}").json())
+    assert st.found
+    [HistoryItem(**i) for i in c.get("/api/me/history").json()]
+    [VideoRecommendation(**i) for i in c.get("/api/me/video-recommendations").json()]
+    u = _post(c, f"/api/problems/{p.id}/understood", {"understood": True})
+    assert ProblemSummary(**u.json()).selfUnderstood is True
+
+
+def test_other_student_cannot_touch_problem(seeded_db, client_as):
+    p = _seed_problem(seeded_db)
+    r = _post(client_as("student-b"), f"/api/problems/{p.id}/understood", {"understood": True})
+    assert r.status_code in (403, 404)
+    assert _post(Client(), f"/api/problems/{p.id}/understood", {"understood": True}).status_code == 401
