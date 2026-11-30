@@ -19,3 +19,4 @@
 .chips button.on{border-color:var(--mark);color:var(--mark);background:transparent}
 #result{margin-top:12px}
 @media (max-width:480px){.card{padding:12px 14px}.msg{max-width:100%}}
+.qlist{margin:8px 0 0;padding-left:1.2em}.qlist li{margin:4px 0}.qlist a{font-size:1rem;font-weight:400}
