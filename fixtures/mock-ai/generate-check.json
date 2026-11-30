@@ -1,0 +1,13 @@
+{
+  "_note": "模擬模式固定回傳；mode 必須標示 mock",
+  "default": {
+    "questionText": "計算 −4 ＋ 7",
+    "correctAnswer": "3",
+    "unitId": "7A-1-2",
+    "wrongAnswers": [
+      { "answer": "-11", "tagId": "SIGN_RULE", "explanation": "把異號相加當成同號相加，直接把絕對值加起來並取負號" },
+      { "answer": "-3", "tagId": "SIGN_RULE", "explanation": "絕對值相減正確，但結果的符號判斷錯誤" },
+      { "answer": "11", "tagId": "CARELESS", "explanation": "忽略了 −4 的負號" }
+    ]
+  }
+}

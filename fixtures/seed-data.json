@@ -1,0 +1,31 @@
+{
+  "_note": "全部為虛構展示資料。測試密碼僅供本地與展示環境使用。",
+  "users": [
+    { "loginId": "student-a", "password": "demo-a-2026", "displayName": "王小明（展示）", "role": "STUDENT" },
+    { "loginId": "student-b", "password": "demo-b-2026", "displayName": "陳小華（展示）", "role": "STUDENT" },
+    { "loginId": "student-c", "password": "demo-c-2026", "displayName": "林小芳（展示・他班）", "role": "STUDENT" },
+    { "loginId": "teacher-1", "password": "demo-t-2026", "displayName": "李老師（展示）", "role": "TEACHER" },
+    { "loginId": "admin-1",   "password": "demo-admin-2026", "displayName": "管理者（展示）", "role": "ADMIN" }
+  ],
+  "classes": [
+    { "id": "class-7a", "name": "國一 A 班（展示）", "students": ["student-a", "student-b"], "teachers": ["teacher-1"] },
+    { "id": "class-7b", "name": "國一 B 班（展示・未授權）", "students": ["student-c"], "teachers": [] }
+  ],
+  "units": [
+    { "id": "7A-1-1", "volume": "第一冊", "chapter": "第1章 整數的運算", "section": "1-1", "title": "正負數與數線" },
+    { "id": "7A-1-2", "volume": "第一冊", "chapter": "第1章 整數的運算", "section": "1-2", "title": "整數的加減" },
+    { "id": "7A-1-3", "volume": "第一冊", "chapter": "第1章 整數的運算", "section": "1-3", "title": "整數的乘除" }
+  ],
+  "unitVideos": [
+    { "unitId": "7A-1-1", "title": "1-1 正負數與數線（示範連結）", "url": "https://www.youtube.com/watch?v=81ljvZaR48g", "isDemo": true },
+    { "unitId": "7A-1-2", "title": "1-2 整數的加減（示範連結）", "url": "https://www.youtube.com/watch?v=81ljvZaR48g", "isDemo": true }
+  ],
+  "problems": [
+    { "student": "student-a", "questionText": "計算 −3 ＋ 5", "originalAnswer": "−8", "unitId": "7A-1-2", "tagIds": ["SIGN_RULE"], "errorEvidence": "學生寫 −8，把異號相加當成同號相加" },
+    { "student": "student-a", "questionText": "計算 −6 ＋ 2", "originalAnswer": "4", "unitId": "7A-1-2", "tagIds": ["SIGN_RULE"], "errorEvidence": "結果符號取了較小絕對值的數" },
+    { "student": "student-a", "questionText": "在數線上，從 −2 往右移 5 單位是多少？", "originalAnswer": "−7", "unitId": "7A-1-1", "tagIds": ["NUMBER_LINE_DIR"], "errorEvidence": "往右移動卻做減法" },
+    { "student": "student-b", "questionText": "計算 7 − (−3)", "originalAnswer": "4", "unitId": "7A-1-2", "tagIds": ["SUB_AS_ADD_OPP"], "errorEvidence": "減負數未轉為加正數" },
+    { "student": "student-b", "questionText": "比較 |−5| 與 |3| 的大小", "originalAnswer": null, "unitId": "7A-1-1", "tagIds": [], "errorEvidence": null },
+    { "student": "student-c", "questionText": "計算 (−2) × (−4)", "originalAnswer": "−8", "unitId": "7A-1-3", "tagIds": ["SIGN_RULE"], "errorEvidence": "負負相乘取負" }
+  ]
+}

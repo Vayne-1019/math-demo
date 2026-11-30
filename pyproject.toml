@@ -1,0 +1,36 @@
+# 草稿：B0 以此為準執行 uv sync；版本範圍可由 B0 依實際可安裝版本微調並在回報說明。
+[project]
+name = "math-demo"
+version = "0.1.0"
+description = "國中數學錯題複習展示系統（Django 版）"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "django>=5.1,<6",
+    "djangorestframework>=3.15",
+    "pydantic>=2.7,<3",
+    "psycopg[binary]>=3.2",
+    "argon2-cffi>=23.1",
+    "django-environ>=0.11",
+    "httpx>=0.27",
+    "nh3>=0.2.17",
+    "markdown>=3.6",
+    "qrcode>=7.4",
+    "reportlab>=4.2",
+    "gunicorn>=22",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.8",
+    "ruff>=0.5",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

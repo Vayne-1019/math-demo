@@ -1,0 +1,9 @@
+{
+  "_note": "模擬模式：依說明內容關鍵字決定 verdict，方便測試三種分支",
+  "rules": [
+    { "ifContains": "猜", "verdict": "UNCLEAR", "feedback": "看起來你不太確定，可以說說你是怎麼算的嗎？", "suggestedTagIds": [] },
+    { "ifContains": "負負得正", "verdict": "FLAWED", "feedback": "這題是加法，不是乘法；「負負得正」用在乘除。", "suggestedTagIds": ["SIGN_RULE"] },
+    { "ifContains": "絕對值", "verdict": "SOUND", "feedback": "很好！異號相加時，結果符號跟著絕對值大的數。", "suggestedTagIds": [] }
+  ],
+  "fallback": { "verdict": "UNCLEAR", "feedback": "能再多說一點你的想法嗎？", "suggestedTagIds": [] }
+}
