@@ -179,6 +179,7 @@ class VideoRecommendation(S):
     title: str
     url: HttpUrl
     isDemo: bool
+    isEgg: bool = False
     reason: str
 
 

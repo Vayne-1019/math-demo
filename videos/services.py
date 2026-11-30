@@ -1,5 +1,6 @@
 """B6：影片推薦與網址驗證。只讀取本人資料。"""
 import csv
+import random
 import io
 from urllib.parse import urlparse
 
@@ -29,6 +30,17 @@ def _label(unit_id: str) -> str:
     return f"{u.chapter}-{u.section}" if u.chapter.isdigit() and u.section.isdigit() else u.title
 
 
+# 彩蛋：示範影片還沒有正式教材時，QR Code 隨機換成這幾首歌（已去掉追蹤參數）
+EASTER_EGGS = [
+    "https://www.youtube.com/watch?v=4uz7jqgj4jM",
+    "https://www.youtube.com/watch?v=VZMqcZF7wic",
+    "https://www.youtube.com/watch?v=p-R9UqYCcYI",
+    "https://www.youtube.com/watch?v=c9PEYJdwdwI",
+    "https://www.youtube.com/watch?v=A0AW9NixPAo",
+    "https://www.youtube.com/watch?v=fKYe1j1McWs",
+]
+
+
 def recommend_for_student(student_id: str) -> list[dict]:
     reasons: dict[str, str] = {}
     # 規則 1：同單元錯題 >= 2（已標記「已理解」的不列入次數）
@@ -55,10 +67,14 @@ def recommend_for_student(student_id: str) -> list[dict]:
     for unit_id in sorted(reasons):
         unit = Unit.objects.get(pk=unit_id)
         for v in UnitVideo.objects.filter(unit_id=unit_id).order_by("title"):
-            out.append({
+            item = {
                 "unitId": unit_id, "unitTitle": unit.title, "title": v.title,
-                "url": v.url, "isDemo": v.is_demo, "reason": reasons[unit_id],
-            })
+                "url": v.url, "isDemo": v.is_demo, "isEgg": False, "reason": reasons[unit_id],
+            }
+            if v.is_demo:  # 示範連結 → 彩蛋
+                item.update(url=random.choice(EASTER_EGGS), isEgg=True,
+                            title="🎁 彩蛋：算累了嗎？掃一下，聽首歌再回來")
+            out.append(item)
     return out
 
 
