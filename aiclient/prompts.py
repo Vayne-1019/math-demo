@@ -28,8 +28,10 @@ def chat_message(action: str, message: str, stuck_step: Optional[str]) -> str:
     return "\n".join(p for p in parts if p)
 
 
-def chat_context(problem_text: str, history_summary: str) -> str:
+def chat_context(problem_text: str, history_summary: str, description: Optional[str] = None) -> str:
     ctx = f"【本題】{problem_text}"
+    if description:
+        ctx += f"\n【學生說自己卡在】{description}"
     if history_summary:
         ctx += f"\n【此學生過去紀錄摘要】{history_summary}"
     return ctx

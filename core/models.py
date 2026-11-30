@@ -126,6 +126,8 @@ class Attachment(models.Model):
     size_bytes = models.IntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
     original_name = models.CharField(max_length=255, blank=True, default="")  # 學生上傳時的檔名（只顯示用）
+    # 檔案內容直接存資料庫（Render 免費版的磁碟會被清掉）；舊資料可能仍在 storage_key 指的檔案
+    data = models.BinaryField(null=True, blank=True, editable=False)
     # 一題可掛多個附件；上傳後、送出問題前為 null
     problem = models.ForeignKey("Problem", null=True, blank=True, on_delete=models.CASCADE, related_name="files")
 
@@ -225,6 +227,20 @@ class AiConversation(models.Model):
 
     class Meta:
         indexes = [models.Index(fields=["student"])]
+
+
+class AiMessage(models.Model):
+    """Claude 模式的對話紀錄（Claude API 不記上下文，要自己保存並每次帶上）。一律以學生＋thread_key 查詢，不跨學生。"""
+
+    id = IdField()
+    student = models.ForeignKey(User, on_delete=models.CASCADE, related_name="ai_messages")
+    thread_key = models.CharField(max_length=64)
+    role = models.CharField(max_length=10)  # "user" | "assistant"
+    content = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["student", "thread_key", "created_at"])]
 
 
 class UsageLog(models.Model):

@@ -10,10 +10,13 @@ from core.schemas.ai import AiReply, AiUnavailableError
 
 def config_problem() -> Optional[str]:
     """設定有問題時回傳原因，否則 None。real 缺金鑰時不得退回 mock。"""
-    if settings.AI_MODE not in ("real", "mock"):
-        return f"AI_MODE 值不合法：{settings.AI_MODE}"
-    if settings.AI_MODE == "real" and (not settings.MAIAGENT_API_KEY or not settings.MAIAGENT_CHATBOT_ID):
-        return "AI_MODE=real 但 MAIAGENT_API_KEY 或 MAIAGENT_CHATBOT_ID 未設定"
+    mode = settings.AI_MODE
+    if mode not in ("real", "maiagent", "claude", "mock"):
+        return f"AI_MODE 值不合法：{mode}"
+    if mode in ("real", "maiagent") and (not settings.MAIAGENT_API_KEY or not settings.MAIAGENT_CHATBOT_ID):
+        return f"AI_MODE={mode} 但 MAIAGENT_API_KEY 或 MAIAGENT_CHATBOT_ID 未設定"
+    if mode == "claude" and not settings.ANTHROPIC_API_KEY:
+        return "AI_MODE=claude 但 ANTHROPIC_API_KEY 未設定"
     return None
 
 
@@ -21,7 +24,11 @@ def _build_client():
     problem = config_problem()
     if problem:
         raise AiUnavailableError("NO_API_KEY", problem)
-    if settings.AI_MODE == "real":
+    if settings.AI_MODE == "claude":
+        from .claude import ClaudeAiClient
+
+        return ClaudeAiClient()
+    if settings.AI_MODE in ("real", "maiagent"):
         from .real import RealAiClient
 
         return RealAiClient()
@@ -43,7 +50,7 @@ class LoggedAiClient:
 
     @property
     def mode(self) -> str:
-        return getattr(self._inner, "mode", settings.AI_MODE)
+        return getattr(self._inner, "mode", "mock" if settings.AI_MODE == "mock" else "real")
 
     def _run(self, purpose: str, user_id: str, fn):
         t0 = time.monotonic()
@@ -63,10 +70,10 @@ class LoggedAiClient:
                                 credits_used=u.credits, model=u.model, ok=True)
         return result
 
-    def chat(self, *, student_id, conversation_id, message, context=None, action=None):
+    def chat(self, *, student_id, conversation_id, message, context=None, action=None, attachments=None):
         return self._run("chat", student_id, lambda c: c.chat(
             student_id=student_id, conversation_id=conversation_id, message=message,
-            context=context, action=action))
+            context=context, action=action, attachments=attachments))
 
     def generate_check_question(self, *, student_id, problem_text, unit_id):
         return self._run("generate_check", student_id, lambda c: c.generate_check_question(

@@ -86,6 +86,10 @@ AI_MODE = env("AI_MODE", default="mock")
 MAIAGENT_API_KEY = env("MAIAGENT_API_KEY", default="")
 MAIAGENT_CHATBOT_ID = env("MAIAGENT_CHATBOT_ID", default="")
 MAIAGENT_BASE_URL = env("MAIAGENT_BASE_URL", default="https://api.maiagent.ai/api/v1")
+# Claude API（AI_MODE=claude）：金鑰只放 .env／Render 環境變數，不得 commit
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
+CLAUDE_MODEL = env("CLAUDE_MODEL", default="claude-opus-5-5")  # 可改 claude-sonnet-5-5、claude-haiku-5-5
+CLAUDE_EFFORT = env("CLAUDE_EFFORT", default="low")  # low | medium | high：越高越貴越慢
 AI_DAILY_CALL_LIMIT = env.int("AI_DAILY_CALL_LIMIT", default=300)
 WEBCHAT_EMBED_URL = env("WEBCHAT_EMBED_URL", default="")
 

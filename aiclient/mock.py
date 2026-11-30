@@ -22,7 +22,8 @@ class MockAiClient:
     mode = "mock"
 
     def chat(self, *, student_id: str, conversation_id: Optional[str], message: str,
-             context: Optional[str] = None, action: Optional[str] = None) -> AiReply:
+             context: Optional[str] = None, action: Optional[str] = None,
+             attachments: Optional[list] = None) -> AiReply:
         t0 = time.monotonic()
         data = _load("chat.json")
         text = data.get(action or "ASK") or data["ASK"]

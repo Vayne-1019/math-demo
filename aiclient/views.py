@@ -45,11 +45,18 @@ def health_ai(request):
     problem = config_problem()
     if problem:
         raise ApiException("AI_UNAVAILABLE", problem)
-    if settings.AI_MODE == "real":
+    if settings.AI_MODE != "mock":
         # 只檢查設定存在；尚未實際連線驗證
         return Response({"ok": True, "mode": "real", "verified": False,
-                         "note": "金鑰已設定，但此檢查不會實際呼叫 MaiAgent"})
+                         "note": f"金鑰已設定（{settings.AI_MODE}），但此檢查不會實際呼叫 AI"})
     return Response({"ok": True, "mode": "mock", "verified": True})
+
+
+def _problem_files(problem) -> list:
+    """題目附件（照片／PDF）的內容，只在新對話第一則訊息送給 AI。"""
+    from student.uploads import read_bytes
+
+    return [(a.mime_type, read_bytes(a)) for a in problem.files.order_by("created_at")]
 
 
 @api_view(["POST"])
@@ -68,13 +75,14 @@ def problem_chat(request, problem_id):
     client = get_ai_client()
     # 查詢條件一定含 student 與 problem（不跨學生共用）
     conv = AiConversation.objects.filter(student_id=user.id, problem_id=problem.id, mode=client.mode).first()
-    context = prompts.chat_context(problem.question_text, _history_summary(user.id))
+    context = prompts.chat_context(problem.question_text, _history_summary(user.id), problem.description)
     try:
         reply = client.chat(
             student_id=user.id,
             conversation_id=conv.maiagent_conversation_id if conv else None,
             message=prompts.chat_message(req.action, req.message, req.stuckStep),
-            context=context, action=req.action)
+            context=context, action=req.action,
+            attachments=None if conv else _problem_files(problem))
     except AiUnavailableError:
         raise ApiException("AI_UNAVAILABLE", "AI 暫時無法使用，請稍後重試") from None
 

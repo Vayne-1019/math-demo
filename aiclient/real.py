@@ -134,7 +134,8 @@ class RealAiClient:
                        conversation_id=data.get("conversationId"))
 
     def chat(self, *, student_id: str, conversation_id: Optional[str], message: str,
-             context: Optional[str] = None, action: Optional[str] = None) -> AiReply:
+             context: Optional[str] = None, action: Optional[str] = None,
+             attachments: Optional[list] = None) -> AiReply:
         # 背景資料只在新對話第一則訊息帶入
         content = f"{context}\n\n{message}" if context and not conversation_id else message
         return self._post(content, conversation_id)
