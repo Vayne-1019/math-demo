@@ -53,7 +53,9 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 # 決策 T10：未設定 DATABASE_URL 時用 SQLite（本機開發）；部署與並發測試用 PostgreSQL。
-DATABASES = {"default": env.db("DATABASE_URL", default=f"sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}")}
+_SQLITE_URL = f"sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}"
+# 空字串視同未設定（.env 範本裡 DATABASE_URL= 是空的）
+DATABASES = {"default": env.db_url_config(env.str("DATABASE_URL", default="") or _SQLITE_URL)}
 
 AUTH_USER_MODEL = "core.User"
 PASSWORD_HASHERS = [
