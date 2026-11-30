@@ -48,6 +48,8 @@ def unavailable_message(e: AiUnavailableError, default: str) -> str:
     """給學生看的錯誤訊息：缺金鑰要講清楚（不能默默退回模擬），其他情況用一般說法。"""
     if e.code == "NO_API_KEY":
         return NO_KEY_MESSAGE
+    if e.code == "USAGE_LIMIT":
+        return "網站的 AI 額度暫時用完了，AI 目前無法回覆（請管理者到 Anthropic Console 調整用量上限）。"
     return f"{default}（錯誤代碼：{e.code}）"
 
 

@@ -56,6 +56,8 @@ class ClaudeAiClient:
                     resp = self.client.beta.messages.create(
                         betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)
                 except anthropic.BadRequestError as e:
+                    if "usage limit" in str(e.message).lower():
+                        raise  # 額度用完：換一般呼叫也一樣會失敗，不再多打一次
                     # 帳號未開放 fallback beta 等情況：記錄後改用一般呼叫
                     logger.warning("fallback beta 被拒，改用一般呼叫：%s", str(e.message)[:300])
             if resp is None:
