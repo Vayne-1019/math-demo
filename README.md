@@ -51,8 +51,9 @@ uv run pytest
 `.env` 的 `AI_MODE`：
 - `mock`（預設）：使用內建的模擬回覆，畫面會標示「模擬模式」，**不是**真的 AI。
 - `claude`：串接 Claude API（Anthropic 官方 SDK）。需要在 `.env` 填 `ANTHROPIC_API_KEY`。
-  - `CLAUDE_MODEL`：預設 `claude-opus-5-5`；想省錢可改 `claude-sonnet-5-5` 或 `claude-haiku-5-5`。
-  - `CLAUDE_EFFORT`：`low`（預設，最省）／`medium`／`high`。
+  - `CLAUDE_MODEL`：預設 `claude-sonnet-5-5`；要更強可改 `claude-opus-5-5`，要更省可改 `claude-haiku-5-5`。
+  - `CLAUDE_EFFORT`：聊天的思考深度，`low`（預設，最省）／`medium`／`high`。
+  - `CLAUDE_EFFORT_CHECK`：出同類題、評估學生說明，預設 `medium`（題目答案要算對）。
   - 教學規則在 `aiclient/system_prompt.md`，改這個檔就能調整 AI 的說話方式。
   - 學生上傳的照片／PDF 會在該題第一次問 AI 時一起送給 Claude。
 - `real`（或 `maiagent`）：串接 MaiAgent，需要在 `.env` 填 `MAIAGENT_API_KEY` 與 `MAIAGENT_CHATBOT_ID`。
@@ -101,7 +102,7 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml exec web python m
 5. 完成後網址會是 `https://math-demo-xxxx.onrender.com`。
 
 其他可調整的設定（Render 後台 → 你的服務 → Environment）：
-- `CLAUDE_MODEL`、`CLAUDE_EFFORT`：見「六、模擬模式／真實模式」。
+- `CLAUDE_MODEL`、`CLAUDE_EFFORT`、`CLAUDE_EFFORT_CHECK`：見「六、模擬模式／真實模式」。
 - `AI_DAILY_CALL_LIMIT`：每個人每天最多問 AI 幾次（預設 60），避免費用失控。
 - 想先不花錢測試：把 `AI_MODE` 改成 `mock`。
 

@@ -19,7 +19,7 @@ AI 目前為**模擬模式**（`AI_MODE=mock`），回覆前綴「【模擬回�
   檔案存在不公開的 `uploads/`，只能經 `/api/attachments/<id>` 讀取：本人、同班老師、管理者。
 - 介面套用方案 B「夜讀」。
 
-- AI 新增 `AI_MODE=claude`（Claude API，預設 claude-opus-5-5、effort low），系統提示在 `aiclient/system_prompt.md`；測試全部用假 SDK，**尚未用真金鑰實測**。
+- AI 新增 `AI_MODE=claude`（Claude API，預設 claude-sonnet-5-5；聊天 effort low、出題評分 medium），系統提示在 `aiclient/system_prompt.md`；測試全部用假 SDK，**尚未用真金鑰實測**。
 - 部署：`render.yaml`（Render 免費、新加坡）＋ Neon；附件改存資料庫；`load_catalog`、`create_account` 指令。**尚未實際部署驗證**。
 
 ## 瀏覽器實走（2026-11-30，本機 runserver，模擬模式）

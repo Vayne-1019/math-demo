@@ -33,8 +33,10 @@ services:
       - key: ANTHROPIC_API_KEY       # 只在 Render 後台填，不要寫進程式碼
         sync: false
       - key: CLAUDE_MODEL
-        value: claude-opus-5-5
+        value: claude-sonnet-5-5
       - key: CLAUDE_EFFORT
         value: low
+      - key: CLAUDE_EFFORT_CHECK
+        value: medium
       - key: AI_DAILY_CALL_LIMIT
         value: "60"

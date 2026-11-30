@@ -1,8 +1,9 @@
 """Claude API 串接（AI_MODE=claude）。官方 anthropic SDK。
 
 - 金鑰只從環境變數 ANTHROPIC_API_KEY 讀（SDK 預設），不進日誌、模板或瀏覽器。
-- 模型：CLAUDE_MODEL（預設 claude-opus-5-5；可改 claude-sonnet-5-5、claude-haiku-5-5）。
-- Opus 5.5 不能關 thinking，用 output_config.effort（CLAUDE_EFFORT，預設 low）控制成本。
+- 模型：CLAUDE_MODEL（預設 claude-sonnet-5-5；可改 claude-opus-5-5、claude-haiku-5-5）。
+- 不送 thinking 參數（Sonnet 5.5 送 {type: "disabled"} 會 400），用 output_config.effort 控制成本：
+  聊天用 CLAUDE_EFFORT（預設 low）；出同類題、評估學生說明用 CLAUDE_EFFORT_CHECK（預設 medium，答案要算對）。
 - Opus 5.5／Sonnet 5.5 開啟伺服器端 refusal fallback；仍被拒絕（stop_reason == "refusal"）時丟 REFUSAL。
 - Claude API 不記上下文：聊天紀錄存 core.AiMessage（學生＋thread_key），每次帶上最近的紀錄。
 - 題目照片／PDF 只在一個對話的第一則訊息附上（base64 image／document block）。
@@ -38,13 +39,14 @@ class ClaudeAiClient:
         self.client = client or anthropic.Anthropic(api_key=settings.ANTHROPIC_API_KEY, timeout=60.0, max_retries=1)
         self.model = settings.CLAUDE_MODEL
         self.effort = settings.CLAUDE_EFFORT
+        self.effort_check = settings.CLAUDE_EFFORT_CHECK
 
     # ---------- 底層呼叫 ----------
-    def _call(self, system: str, messages: list, max_tokens: int = 8000) -> AiReply:
+    def _call(self, system: str, messages: list, max_tokens: int = 8000, effort: Optional[str] = None) -> AiReply:
         kwargs = {
             "model": self.model, "max_tokens": max_tokens, "messages": messages,
             "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            "output_config": {"effort": self.effort},
+            "output_config": {"effort": effort or self.effort},
         }
         t0 = time.monotonic()
         try:
@@ -102,7 +104,7 @@ class ClaudeAiClient:
 
     # ---------- 隱藏呼叫（只要 JSON） ----------
     def _json(self, prompt: str) -> AiReply:
-        return self._call(JSON_SYSTEM, [{"role": "user", "content": prompt}], max_tokens=4000)
+        return self._call(JSON_SYSTEM, [{"role": "user", "content": prompt}], max_tokens=4000, effort=self.effort_check)
 
     def generate_check_question(self, *, student_id: str, problem_text: str, unit_id: Optional[str]):
         prompt = prompts.generate_check_prompt(problem_text, unit_id)

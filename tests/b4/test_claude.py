@@ -11,7 +11,7 @@ from core.models import AiMessage, User
 from core.schemas.ai import AiUnavailableError
 
 
-def _resp(text, stop="end_turn", model="claude-opus-5-5"):
+def _resp(text, stop="end_turn", model="claude-sonnet-5-5"):
     return SimpleNamespace(content=[SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=text)],
                            stop_reason=stop, model=model, usage=SimpleNamespace(input_tokens=120, output_tokens=30))
 
@@ -39,7 +39,7 @@ def student(seeded_db):
 
 
 def test_chat_sends_system_prompt_effort_fallback_and_keeps_history(student, settings):
-    settings.CLAUDE_MODEL, settings.CLAUDE_EFFORT = "claude-opus-5-5", "low"
+    settings.CLAUDE_MODEL, settings.CLAUDE_EFFORT = "claude-sonnet-5-5", "low"
     sdk = FakeSDK([_resp("先想想 −3 和 5 的符號"), _resp("對，再試一次")])
     c = ClaudeAiClient(client=sdk)
     png = b"\x89PNG fake"
@@ -52,7 +52,7 @@ def test_chat_sends_system_prompt_effort_fallback_and_keeps_history(student, set
     blocks = first["messages"][0]["content"]
     assert [b["type"] for b in blocks] == ["image", "document", "text"]  # 純文字檔略過
     assert "【本題】" in blocks[-1]["text"]
-    assert r1.text == "先想想 −3 和 5 的符號" and r1.mode == "real" and r1.usage.model == "claude-opus-5-5"
+    assert r1.text == "先想想 −3 和 5 的符號" and r1.mode == "real" and r1.usage.model == "claude-sonnet-5-5"
 
     r2 = c.chat(student_id=student.id, conversation_id=r1.conversation_id, message="是 −8 嗎")
     msgs = sdk.calls[1]["messages"]
@@ -100,6 +100,7 @@ def test_check_question_json_with_retry(student):
     q, _reply = ClaudeAiClient(client=sdk).generate_check_question(student_id=student.id, problem_text="−3＋5",
                                                                   unit_id="7A-1-2")
     assert q.correctAnswer == "3" and len(sdk.calls) == 2
+    assert sdk.calls[0]["output_config"] == {"effort": "medium"}  # 出題用 CLAUDE_EFFORT_CHECK
     assert "JSON" in sdk.calls[0]["system"][0]["text"]
 
 
@@ -135,3 +136,9 @@ def test_chat_endpoint_sends_problem_photo_and_description(settings, seeded_db, 
     blocks = sdk.calls[0]["messages"][0]["content"]
     assert blocks[0]["type"] == "image" and blocks[0]["source"]["media_type"] == "image/jpeg"
     assert "正負號不會判斷" in blocks[-1]["text"]
+
+
+def test_default_model_is_sonnet():
+    from django.conf import settings as s
+
+    assert s.CLAUDE_MODEL == "claude-sonnet-5-5"
