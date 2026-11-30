@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h1>單元影片管理</h1>
+{% if message %}<p class="badge">{{ message }}</p>{% endif %}
+{% for e in errors %}<p style="color:#e66">{{ e }}</p>{% endfor %}
+{% for v in videos %}
+<form method="post" action="/admin/videos/{{ v.id }}" style="margin:6px 0">{% csrf_token %}
+  <span>{{ v.unit_id }}</span>
+  <input name="title" value="{{ v.title }}" required>
+  <input name="url" value="{{ v.url }}" size="40" required>
+  <label><input type="checkbox" name="is_demo" {% if v.is_demo %}checked{% endif %}> 示範連結</label>
+  <button>儲存</button>
+</form>
+{% endfor %}
+<h2>新增影片</h2>
+<form method="post" action="/admin/videos">{% csrf_token %}
+  <select name="unit_id">{% for u in units %}<option value="{{ u.id }}">{{ u.id }} {{ u.title }}</option>{% endfor %}</select>
+  <input name="title" placeholder="標題" required>
+  <input name="url" placeholder="https://www.youtube.com/..." size="40" required>
+  <label><input type="checkbox" name="is_demo" checked> 示範連結</label>
+  <button>新增</button>
+</form>
+<h2>CSV 匯入</h2>
+<p>欄位：unitId,title,url（網址只接受 youtube.com / youtu.be；任一列有錯整批不匯入；匯入的影片不標示範）</p>
+<form method="post" action="/admin/videos/import" enctype="multipart/form-data">{% csrf_token %}
+  <input type="file" name="file" accept=".csv" required><button>匯入</button>
+</form>
+{% endblock %}

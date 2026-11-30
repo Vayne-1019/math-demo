@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h1>國中數學錯題複習（展示）</h1>
+<p>學生把錯題整理起來，由 AI 助理引導思考，再用同類題檢核確認是否真的理解；教師可看到全班常見錯誤。</p>
+<h2>測試帳號 <span class="badge">展示資料</span></h2>
+<table cellpadding="6">
+  <tr><th>角色</th><th>帳號</th><th>密碼</th></tr>
+  <tr><td>學生 王小明（展示）</td><td>student-a</td><td>demo-a-2026</td></tr>
+  <tr><td>學生 陳小華（展示）</td><td>student-b</td><td>demo-b-2026</td></tr>
+  <tr><td>學生 林小芳（展示・他班）</td><td>student-c</td><td>demo-c-2026</td></tr>
+  <tr><td>教師 李老師（展示）</td><td>teacher-1</td><td>demo-t-2026</td></tr>
+  <tr><td>管理者（展示）</td><td>admin-1</td><td>demo-admin-2026</td></tr>
+</table>
+<p><a href="/student"><button type="button">進入學生端</button></a>
+   <a href="/teacher"><button type="button">進入教師端</button></a></p>
+<h2>MaiAgent WebChat</h2>
+{% if webchat_url %}
+<iframe src="{{ webchat_url }}" title="MaiAgent WebChat" style="width:100%;height:560px;border:1px solid var(--border);border-radius:8px" allow="clipboard-write"></iframe>
+{% else %}
+<p class="badge">WebChat 尚未開放</p>
+{% endif %}
+{% endblock %}

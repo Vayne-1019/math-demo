@@ -1,0 +1,17 @@
+{% load video_tags %}
+{# 用法：{% include "videos/_recommend_card.html" with rec=r %}；rec 含 title/url/isDemo/reason/unitTitle #}
+<div class="video-card" style="border:1px solid var(--border);border-radius:8px;padding:12px;margin:8px 0;background:var(--card)">
+  <style>
+    .video-card .vc-qr{display:none}
+    .video-card .vc-qr svg{width:140px;height:140px;background:#fff;padding:6px}
+    @media (min-width:768px){.video-card .vc-btn{display:none}.video-card .vc-qr{display:block}}
+  </style>
+  <strong>{{ rec.title }}</strong>
+  {% if rec.isDemo %}<span class="badge">示範連結</span>{% endif %}
+  <div style="color:var(--muted)">{{ rec.reason }}</div>
+  <p class="vc-btn"><a href="{{ rec.url }}" target="_blank" rel="noopener noreferrer"><button type="button">觀看複習影片</button></a></p>
+  <div class="vc-qr">
+    <div aria-label="影片 QR Code">{{ rec.url|qr_svg }}</div>
+    <small style="color:var(--muted)">用手機掃描，開啟影片{% if rec.isDemo %}（示範連結，非正式教材）{% endif %}</small>
+  </div>
+</div>
