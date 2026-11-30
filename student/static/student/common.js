@@ -1,0 +1,88 @@
+/* B2 共用：API 呼叫、CSRF、安全文字、KaTeX。原生 JS。 */
+(function () {
+  var cfgEl = document.getElementById("b2-config");
+  var cfg = cfgEl ? JSON.parse(cfgEl.textContent) : { apiBase: "/api" };
+  var B2 = (window.B2 = { cfg: cfg });
+
+  // 開發用假身分：網址加 ?as=student-a 會記住（只有後端在 mock+DEBUG 時才認得）
+  try {
+    var as = new URLSearchParams(location.search).get("as");
+    if (as) localStorage.setItem("b2.demoUser", as);
+  } catch (e) {}
+
+  B2.csrf = function () {
+    var m = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : "";
+  };
+
+  B2.esc = function (s) {
+    var d = document.createElement("div");
+    d.textContent = s == null ? "" : String(s);
+    return d.innerHTML;
+  };
+
+  B2.renderMath = function (el) {
+    if (window.renderMathInElement) {
+      renderMathInElement(el || document.body, {
+        delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+      });
+    } else {
+      window.addEventListener("load", function () { B2.renderMath(el); });
+    }
+  };
+
+  // 回傳 {ok, status, data}；網路錯誤或逾時 → 丟出 {network:true}
+  B2.api = function (path, opts) {
+    opts = opts || {};
+    var headers = { Accept: "application/json" };
+    var method = opts.method || "GET";
+    if (method !== "GET") {
+      headers["Content-Type"] = "application/json";
+      headers["X-CSRFToken"] = B2.csrf();
+    }
+    try {
+      var u = localStorage.getItem("b2.demoUser");
+      if (u) headers["X-Demo-User"] = u;
+    } catch (e) {}
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || 10000);
+    return fetch(cfg.apiBase + path, {
+      method: method, headers: headers, credentials: "same-origin", signal: ctrl.signal,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    }).then(function (r) {
+      clearTimeout(timer);
+      return r.json().catch(function () { return null; }).then(function (data) {
+        return { ok: r.ok, status: r.status, data: data };
+      });
+    }, function () {
+      clearTimeout(timer);
+      throw { network: true };
+    });
+  };
+
+  B2.errMsg = function (res) {
+    return (res && res.data && res.data.error && res.data.error.message) || "發生錯誤，請稍後再試";
+  };
+
+  B2.tagLabel = function (id) { return (cfg.tagLabels && cfg.tagLabels[id]) || id; };
+
+  B2.resultLabel = { PASSED: "通過", FAILED: "未通過", UNDETERMINED: "無法判定", PENDING_REVIEW: "待覆核" };
+  B2.statusLabel = { OPEN: "未通過檢核", PASSED_ONCE: "已通過一次", PENDING_REVIEW: "待覆核" };
+  B2.assistLabel = { INDEPENDENT: "獨立完成", AFTER_HINT: "提示後", AFTER_SOLUTION: "看詳解後" };
+  B2.fmtTime = function (iso) {
+    try { return new Date(iso).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" }); } catch (e) { return iso || ""; }
+  };
+
+  // 影片推薦卡：B6 的元件完成前，這裡只放佔位
+  B2.loadVideos = function (box) {
+    if (!box) return;
+    B2.api("/me/video-recommendations").then(function (res) {
+      if (!res.ok || !res.data || !res.data.length) { box.innerHTML = ""; return; }
+      box.innerHTML = res.data.map(function (v) {
+        return '<div class="card"><strong>' + B2.esc(v.title) + '</strong>' +
+          (v.isDemo ? ' <span class="badge">示範連結</span>' : "") +
+          '<div class="muted">' + B2.esc(v.reason) + "（影片推薦卡佔位，待 B6 元件）</div></div>";
+      }).join("");
+    }, function () { box.innerHTML = ""; });
+  };
+})();

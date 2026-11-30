@@ -1,0 +1,25 @@
+{% extends "student/_student_base.html" %}
+{% load static %}
+{% block title %}新增錯題{% endblock %}
+{% block page %}
+<h1>新增錯題</h1>
+<form id="f" class="card" novalidate>
+  <label for="q">題目</label>
+  <textarea id="q" rows="3" maxlength="500" required></textarea>
+  <label for="oa">原本的作答（選填）</label>
+  <textarea id="oa" rows="2" maxlength="200"></textarea>
+  <label for="photo">題目照片（選填）</label>
+  <input type="file" id="photo" accept="image/*">
+  <p class="muted">第一版尚未串接文字辨識：照片只在你的瀏覽器預覽，辨識結果為空，請手動輸入。</p>
+  <div id="preview"></div>
+  <div id="confirm" class="card" hidden>
+    <strong>辨識結果確認卡</strong>
+    <p class="muted">辨識結果：（空）。請在下方確認或自行輸入題目文字，確認後才會建立錯題。</p>
+    <label for="ocr">確認後的題目文字</label>
+    <textarea id="ocr" rows="3" maxlength="500"></textarea>
+  </div>
+  <div class="row"><button type="submit" class="primary" id="go">確認並建立錯題</button></div>
+  <div id="msg" class="status" hidden aria-live="polite"></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'student/problem_new.js' %}"></script>{% endblock %}

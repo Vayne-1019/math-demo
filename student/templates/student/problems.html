@@ -1,0 +1,21 @@
+{% extends "student/_student_base.html" %}
+{% load static %}
+{% block title %}我的錯題本{% endblock %}
+{% block page %}
+<h1>我的錯題本</h1>
+{% if fake_api %}<p class="muted">目前使用假 API（展示資料）。</p>{% endif %}
+<div class="card row">
+  <label>單元 <select id="f-unit"><option value="">全部</option></select></label>
+  <label>標籤
+    <select id="f-tag"><option value="">全部</option>
+      {% for t in tags %}<option value="{{ t.id }}">{{ t.label }}</option>{% endfor %}
+    </select></label>
+  <label>狀態
+    <select id="f-status"><option value="">全部</option><option value="OPEN">未通過檢核</option>
+      <option value="PASSED_ONCE">已通過一次</option><option value="PENDING_REVIEW">待覆核</option></select></label>
+  <label><input type="checkbox" id="f-hide"> 隱藏已理解</label>
+</div>
+<div id="list" aria-live="polite">載入中…</div>
+<div id="videos"></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'student/problems.js' %}"></script>{% endblock %}
