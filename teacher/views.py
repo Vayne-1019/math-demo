@@ -129,6 +129,42 @@ def class_usage(request, class_id):
                   {**ctx, "classId": class_id, "periods": services.PERIODS, "classes": classes})
 
 
+def teacher_costs(request):
+    """AI 費用報表（整頁）：每位學生某個月的估計花費；?format=csv 下載明細。只看得到自己被授權班級的學生。"""
+    import csv
+
+    from django.http import HttpResponse
+
+    from .costs import cost_report
+
+    try:
+        user = auth.require_role(request, ROLES)
+    except ApiException:
+        return redirect("/login?as=teacher")
+    seen, students = set(), []
+    for c in services.list_classes(user.id, user.role == "ADMIN"):
+        for s in services.class_students(c["id"]):
+            if s.id not in seen:
+                seen.add(s.id)
+                students.append(s)
+    ctx = cost_report(students, request.GET.get("month"))
+    if request.GET.get("format") != "csv":
+        return render(request, "teacher/costs.html", ctx)
+    resp = HttpResponse(content_type="text/csv; charset=utf-8")
+    resp["Content-Disposition"] = 'attachment; filename="ai-cost-%s.csv"' % ctx["month"]
+    resp.write("\ufeff")  # 讓 Excel 正確顯示中文
+    w = csv.writer(resp)
+    w.writerow(["學生", "時間", "用途", "模型", "讀入token", "寫出token", "新台幣", "計算方式"])
+    for d in ctx["details"]:
+        w.writerow([d["name"], d["at"].strftime("%Y-%m-%d %H:%M"), d["purpose"], d["model"],
+                    "" if d["inTok"] is None else d["inTok"], "" if d["outTok"] is None else d["outTok"],
+                    "%.2f" % d["twd"], "實算" if d["exact"] else "估算"])
+    w.writerow([])
+    for r in ctx["rows"]:
+        w.writerow([r["name"], "", "合計", "", "", "", "%.2f" % r["twd"], "%d 次" % r["calls"]])
+    return resp
+
+
 @_guard
 @require_http_methods(["POST"])
 def review_submit(request):
