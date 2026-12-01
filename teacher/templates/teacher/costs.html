@@ -1,7 +1,7 @@
 {% extends "core/base.html" %}
 {% block title %}AI 費用報表{% endblock %}
 {% block content %}
-<style>.cost td,.cost th{white-space:nowrap}.cost .wrap{overflow-x:auto}.cost .num{text-align:right}</style>
+<style>.cost td,.cost th{white-space:nowrap}.cost .wrap{overflow-x:auto}.cost .num{text-align:right}.cost td.by{white-space:normal;min-width:16em}</style>
 <section class="cost">
 <p><a href="/teacher">← 回教師端</a></p>
 <h1>AI 費用報表 <span class="badge">{{ month }}</span></h1>
@@ -15,7 +15,7 @@
 <div class="wrap"><table>
   <tr><th>學生</th><th class="num">次數</th><th class="num">約新台幣</th><th>內容</th><th class="num">其中估算</th></tr>
   {% for r in rows %}<tr><td>{{ r.name }}</td><td class="num">{{ r.calls }}</td><td class="num">{{ r.twd|floatformat:1 }}</td>
-    <td>{% for label, n, t in r.by %}{{ label }} {{ n }} 次（{{ t|floatformat:1 }}）{% if not forloop.last %}、{% endif %}{% empty %}<span class="muted">本月沒有使用</span>{% endfor %}</td>
+    <td class="by">{% for label, n, t in r.by %}{{ label }} {{ n }} 次（{{ t|floatformat:1 }}）{% if not forloop.last %}、{% endif %}{% empty %}<span class="muted">本月沒有使用</span>{% endfor %}</td>
     <td class="num">{{ r.estimated }}</td></tr>
   {% empty %}<tr><td colspan="5" class="muted">沒有授權給你的學生。</td></tr>{% endfor %}
 </table></div>
