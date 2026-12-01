@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block title %}AI 費用報表{% endblock %}
+{% block content %}
+<style>.cost td,.cost th{white-space:nowrap}.cost .wrap{overflow-x:auto}.cost .num{text-align:right}</style>
+<section class="cost">
+<p><a href="/teacher">← 回教師端</a></p>
+<h1>AI 費用報表 <span class="badge">{{ month }}</span></h1>
+<form method="get" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+  <label>月份 <input type="month" name="month" value="{{ month }}"></label>
+  <button type="submit">查看</button>
+  <a href="/teacher/costs?month={{ month }}&amp;format=csv">下載明細（CSV，可用 Excel 開）</a>
+</form>
+<p>本月合計：<b>{{ totalCalls }}</b> 次 AI 回覆，約 <b>NT$ {{ totalTwd|floatformat:1 }}</b></p>
+<p class="muted">只算成功的回覆，失敗或被每日上限擋下的不算。有用量數字的依官方單價換算（匯率 {{ rate|floatformat:1 }}）；沒有用量數字的（例如 MaiAgent 未回傳）用每次固定估價，標為「估算」。金額僅供參考。</p>
+<div class="wrap"><table>
+  <tr><th>學生</th><th class="num">次數</th><th class="num">約新台幣</th><th>內容</th><th class="num">其中估算</th></tr>
+  {% for r in rows %}<tr><td>{{ r.name }}</td><td class="num">{{ r.calls }}</td><td class="num">{{ r.twd|floatformat:1 }}</td>
+    <td>{% for label, n, t in r.by %}{{ label }} {{ n }} 次（{{ t|floatformat:1 }}）{% if not forloop.last %}、{% endif %}{% empty %}<span class="muted">本月沒有使用</span>{% endfor %}</td>
+    <td class="num">{{ r.estimated }}</td></tr>
+  {% empty %}<tr><td colspan="5" class="muted">沒有授權給你的學生。</td></tr>{% endfor %}
+</table></div>
+</section>
+{% endblock %}
