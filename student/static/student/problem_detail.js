@@ -7,6 +7,11 @@
   var ANSWER_MSG = "請輸入整數或分數，例如 -3 或 5/2";
   var WHY_MSG = "請用一句話說明你的想法（至少 4 個字）";
 
+  // 選擇題的「(D)」和後面的算式綁在一起，手機上才不會「(D)」在行尾、算式掉到下一行
+  function keepOptions(html) {
+    return html.replace(/\(([A-H])\)\s*(\$[^$]+\$)/g, '<span class="opt">($1) $2</span>');
+  }
+
   // ---------- 題目與已理解 ----------
   function renderProblem() {
     var top = $("top");
@@ -15,7 +20,7 @@
       '<div class="muted">' + B2.esc(P.unitTitle || "未分類單元") + "　" + B2.esc(B2.statusLabel[P.status] || P.status) +
       (P.selfUnderstood ? ' <span class="badge">已理解・曾錯過</span>' : "") + " " +
       P.tagIds.map(function (t) { return '<span class="badge">' + B2.esc(B2.tagLabel(t)) + "</span>"; }).join(" ") + "</div>" +
-      '<p class="q">' + B2.mathify(P.questionText) + "</p>" +
+      '<p class="q">' + keepOptions(B2.mathify(P.questionText)) + "</p>" +
       (P.attachments && P.attachments.length ? '<div class="attach">' + P.attachments.map(function (a) {
         var img = /^image\//.test(a.mimeType) ? '<img alt="" src="' + B2.esc(a.url) + '">' : "";
         return '<a href="' + B2.esc(a.url) + '" target="_blank" rel="noopener">' + img + B2.esc(a.filename) + "</a>";

@@ -7,8 +7,10 @@
 <form id="f" class="card" novalidate>
   <label>題目照片或 PDF</label>
   <div id="drop" class="drop" tabindex="0" role="button" aria-label="選擇或拖曳檔案">
-    <strong>把照片或 PDF 拖到這裡</strong>
-    <span class="muted">或點一下選擇檔案，可以一次選很多張</span>
+    <strong class="for-mouse">把照片或 PDF 拖到這裡</strong>
+    <span class="muted for-mouse">或點一下選擇檔案，可以一次選很多張</span>
+    <strong class="for-touch">點這裡拍照或選照片</strong>
+    <span class="muted for-touch">可以一次選很多張，也可以選 PDF</span>
     <input type="file" id="files" accept="image/*,application/pdf" multiple hidden>
   </div>
   <ul id="filelist" class="filelist"></ul>

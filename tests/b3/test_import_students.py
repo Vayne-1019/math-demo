@@ -25,3 +25,9 @@ def test_import_and_rerun(db, tmp_path):
 def test_login_page_without_demo(db):
     html = Client().get("/login").content.decode()
     assert "快速進入" not in html and "展示資料" not in html and "虛構" not in html
+
+
+def test_junyi_url_accepted():
+    from videos.services import validate_youtube_url
+
+    assert validate_youtube_url("https://www.junyiacademy.org/course-compare/math-junior")
