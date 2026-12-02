@@ -4,7 +4,8 @@ from django.conf import settings
 def flags(request):
     """模板共用旗標。只放非機密值；金鑰與 chatbot_id 不得進模板。"""
     return {"AI_MODE": settings.AI_MODE, "IS_MOCK": settings.AI_MODE == "mock", "CURRENT_USER": _current_user(request),
-            "AI_MODE_LABEL": _mode_label(), "AI_USER_DAILY_LIMIT": settings.AI_USER_DAILY_LIMIT}
+            "AI_MODE_LABEL": _mode_label(), "AI_USER_DAILY_LIMIT": settings.AI_USER_DAILY_LIMIT,
+            "HAS_DEMO": _has_demo()}
 
 
 def _mode_label() -> str:
@@ -26,3 +27,10 @@ def _current_user(request):
         return auth.require_user(request)
     except ApiException:
         return None
+
+
+def _has_demo() -> bool:
+    """有示範帳號（正式展示站／showcase）才顯示「展示資料」標籤；真實學生的教學站不顯示。"""
+    from core.models import User
+
+    return User.objects.filter(is_demo=True).exists()

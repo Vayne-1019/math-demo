@@ -24,4 +24,4 @@ def test_import_and_rerun(db, tmp_path):
 
 def test_login_page_without_demo(db):
     html = Client().get("/login").content.decode()
-    assert "快速進入" not in html and "badge\">展示資料</span></h1>" not in html
+    assert "快速進入" not in html and "展示資料" not in html and "虛構" not in html

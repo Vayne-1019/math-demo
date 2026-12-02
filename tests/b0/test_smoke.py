@@ -4,7 +4,7 @@ from pydantic import TypeAdapter, ValidationError
 from core.schemas.answer import AnswerInput
 
 
-def test_home_200(client, db):
+def test_home_200(client, seeded_db):  # 有示範帳號才顯示「展示資料」
     res = client.get("/")
     assert res.status_code == 200
     assert "展示資料".encode() in res.content
