@@ -53,7 +53,9 @@ def _demo_groups():
 
 
 def _render_login(request, error="", status=200):
-    ctx = {"error": error, "entry": _entry(request), "groups": _demo_groups(), "heading": "登入"}
+    groups = _demo_groups()
+    ctx = {"error": error, "entry": _entry(request), "groups": groups, "heading": "登入",
+           "has_demo": any(g["users"] for g in groups)}  # 正式教學站沒有示範帳號：整段「展示」字樣都不顯示
     return render(request, "accounts/login.html", ctx, status=status)
 
 
