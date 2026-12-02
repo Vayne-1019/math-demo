@@ -11,6 +11,9 @@
 #top.card{background:transparent;border:0;padding:32px 0 12px}#problem{text-align:center}
 #problem h2{font-size:.9rem;color:var(--muted);font-weight:400}
 #problem p.q{max-width:none;font-family:var(--sans);font-weight:500;font-size:clamp(1.6rem,5.5vw,2.4rem);color:var(--strong);margin:.2em 0}
+#problem p.q .opt{display:inline-block;white-space:nowrap;margin-right:.4em}
+@media (max-width:600px){#problem p.q{font-size:1.25rem;line-height:1.7;text-align:left}}
+@media (pointer:coarse){.drop .for-mouse{display:none}}@media (pointer:fine){.drop .for-touch{display:none}}
 #problem .row{justify-content:center}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.between{justify-content:space-between}

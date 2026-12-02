@@ -10,15 +10,16 @@ from core.auth_api import ApiException
 from core.models import CheckAttempt, Problem, Unit, UnitVideo
 from core.schemas.api import VIDEO_TRIGGER
 
-YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtu.be"}
+YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtu.be",
+                 "junyiacademy.org", "www.junyiacademy.org"}  # 均一教育平台
 
 
 def validate_youtube_url(url: str) -> str:
-    """只接受 youtube.com / youtu.be（用 urlparse 檢查 host，避免 evil.com/?youtube.com 這類騙法）。"""
+    """只接受 youtube.com / youtu.be / 均一 junyiacademy.org（用 urlparse 檢查 host，避免 evil.com/?youtube.com 這類騙法）。"""
     url = (url or "").strip()
     p = urlparse(url)
     if p.scheme not in ("http", "https") or (p.hostname or "").lower() not in YOUTUBE_HOSTS:
-        raise ApiException("VALIDATION", "影片網址只接受 youtube.com 或 youtu.be")
+        raise ApiException("VALIDATION", "影片網址只接受 YouTube 或均一（junyiacademy.org）")
     return url
 
 
