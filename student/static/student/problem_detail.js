@@ -185,16 +185,46 @@
   };
 
   // ---------- 打算式的小幫手：符號按鈕插入到游標位置、說明彈窗 ----------
+  var caret = null;  // 記住輸入框游標（點小框時輸入框會失焦）
+  $("ask").addEventListener("blur", function () { caret = [this.selectionStart, this.selectionEnd]; });
+  function insert(ins, back) {
+    var box = $("ask"), c = caret || [box.value.length, box.value.length];
+    box.value = box.value.slice(0, c[0]) + ins + box.value.slice(c[1]);
+    var pos = c[0] + ins.length - (back || 0);
+    caret = [pos, pos];
+    box.focus(); box.setSelectionRange(pos, pos);
+  }
+  function showMini(id) {
+    ["pow", "frac"].forEach(function (k) { $("mini-" + k).hidden = k !== id || !$("mini-" + k).hidden; });
+    var first = { pow: "pow-base", frac: "frac-den" }[id];
+    if (!$("mini-" + id).hidden) $(first).focus();
+  }
   document.querySelectorAll(".math-keys [data-ins]").forEach(function (btn) {
-    btn.onclick = function () {
-      var box = $("ask"), ins = btn.getAttribute("data-ins"), back = +(btn.getAttribute("data-back") || 0);
-      var s = box.selectionStart == null ? box.value.length : box.selectionStart;
-      var e = box.selectionEnd == null ? s : box.selectionEnd;
-      box.value = box.value.slice(0, s) + ins + box.value.slice(e);
-      var pos = s + ins.length - back;
-      box.focus(); box.setSelectionRange(pos, pos);
-    };
+    btn.onclick = function () { insert(btn.getAttribute("data-ins"), +(btn.getAttribute("data-back") || 0)); };
   });
+  document.querySelectorAll(".math-keys [data-mini]").forEach(function (btn) {
+    btn.onclick = function () { showMini(btn.getAttribute("data-mini")); };
+  });
+  B2.mathPow = function (base, exp) {  // 負數或算式當底數要加括號：(-7)^3
+    base = String(base).trim(); exp = String(exp).trim();
+    if (!base || !exp) return "";
+    var wrap = !/^[0-9a-zA-Z.]+$/.test(base) && !/^\(.*\)$/.test(base);
+    return (wrap ? "(" + base + ")" : base) + "^" + (/^[0-9a-zA-Z]+$/.test(exp) ? exp : "(" + exp + ")");
+  };
+  B2.mathFrac = function (num, den, neg) {
+    num = String(num).trim(); den = String(den).trim();
+    return num && den ? (neg ? "-" : "") + num + "/" + den : "";
+  };
+  $("pow-ok").onclick = function () {
+    var t = B2.mathPow($("pow-base").value, $("pow-exp").value);
+    if (!t) return;
+    insert(t + " "); $("pow-base").value = $("pow-exp").value = ""; $("mini-pow").hidden = true;
+  };
+  $("frac-ok").onclick = function () {
+    var t = B2.mathFrac($("frac-num").value, $("frac-den").value, $("frac-neg").checked);
+    if (!t) return;
+    insert(t + " "); $("frac-num").value = $("frac-den").value = ""; $("frac-neg").checked = false; $("mini-frac").hidden = true;
+  };
   $("b-mathhelp").onclick = function () {
     var d = $("math-help");
     if (d.showModal) d.showModal(); else d.setAttribute("open", "");

@@ -14,7 +14,8 @@ def test_detail_page_has_math_help(client_as, seeded_db):
     a = User.objects.get(login_id="student-a")
     p = Problem.objects.create(student=a, question_text="2^7=?", tag_version="v0.1-draft")
     html = client_as("student-a").get(f"/student/problems/{p.id}").content.decode()
-    for s in ('id="math-help"', 'id="b-mathhelp"', 'data-ins="^"', 'data-ins="√"', "-1/7", "負七分之一"):
+    for s in ('id="math-help"', 'id="b-mathhelp"', ">次方<", ">分數<", ">根號<", ">負號<", ">括號<",
+              'id="mini-pow"', 'id="mini-frac"', "用念的打出來就好"):
         assert s in html
 
 
