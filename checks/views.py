@@ -139,3 +139,19 @@ def understood(request, problem_id):
         p.save(update_fields=["self_understood_at", "updated_at"])
         SelfMarkLog.objects.create(problem=p, action="MARK" if req.understood else "UNMARK")
     return Response(_summary(p))
+
+
+@api_view(["POST"])
+def delete_problem(request, problem_id):
+    """學生刪除自己的一道錯題（含照片、對話、檢核紀錄）。只有本人能刪；刪了不能復原。"""
+    from core.models import AiConversation, AiMessage
+
+    user = _me(request)
+    p = _own_problem(user, problem_id)
+    with transaction.atomic():
+        keys = [k for k in AiConversation.objects.filter(problem_id=p.id)
+                .values_list("maiagent_conversation_id", flat=True) if k]
+        AiMessage.objects.filter(student_id=user.id, thread_key__in=keys).delete()
+        CheckAttempt.objects.filter(problem_id=p.id).delete()  # 先刪作答（它擋著檢核題）
+        p.delete()
+    return Response({"deleted": problem_id})
