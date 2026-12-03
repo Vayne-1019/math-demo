@@ -183,26 +183,94 @@ def _fig_numberline(f: dict) -> Optional[str]:
     def sx(x):
         return pad + (x - lo) / (hi - lo) * (FIG_W - 2 * pad)
 
-    body = f'<line x1="{pad - 10}" y1="{y}" x2="{FIG_W - pad + 10}" y2="{y}" class="axis"/>'
+    body = ('<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" '
+            'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2412b"/></marker></defs>')
+    body += f'<line x1="{pad - 10}" y1="{y}" x2="{FIG_W - pad + 10}" y2="{y}" class="axis"/>'
     step = 1 if hi - lo <= 20 else 5
     t = math.ceil(lo / step) * step
     while t <= hi:
         body += (f'<line x1="{sx(t):.1f}" y1="{y - 5}" x2="{sx(t):.1f}" y2="{y + 5}" class="axis"/>'
-                 f'<text x="{sx(t):.1f}" y="{y + 22}" class="tick">{int(t) if t == int(t) else t}</text>')
+                 f'<text x="{sx(t):.1f}" y="{y + 22}" class="tick">{str(int(t) if t == int(t) else t).replace("-", "−")}</text>')
         t += step
     for ar in (f.get("arrows") or [])[:3]:
         a, b = _f(ar.get("from")), _f(ar.get("to"))
         if a is None or b is None or not (lo <= a <= hi and lo <= b <= hi) or a == b:
             continue
         mid = (sx(a) + sx(b)) / 2
-        body += (f'<path d="M{sx(a):.1f},{y - 8} Q{mid:.1f},{y - 60} {sx(b):.1f},{y - 8}" class="arrow"/>'
-                 f'<circle cx="{sx(b):.1f}" cy="{y - 8}" r="3" class="dot"/>')
+        body += (f'<path d="M{sx(a):.1f},{y - 8} Q{mid:.1f},{y - 60} {sx(b):.1f},{y - 8}" class="arrow" '
+                 f'marker-end="url(#ah)"/>')
     for p in (f.get("points") or [])[:6]:
         px = _f(p.get("x"))
         if px is None or not (lo <= px <= hi):
             continue
         body += (f'<circle cx="{sx(px):.1f}" cy="{y}" r="5" class="dot"/>' +
                  _text(sx(px), y + 40, p.get("label"), "middle"))
+    return _svg(body)
+
+
+def _fig_blocks(f: dict) -> Optional[str]:
+    """三視圖：用「每一格疊幾個方塊」畫出立體圖＋正視、俯視、右視。
+    grid[0] 是最前面一排，每排由左到右；每格 0～3。show 可選 iso/front/top/right（預設全顯示）。"""
+    grid = f.get("grid")
+    if not isinstance(grid, list) or not (1 <= len(grid) <= 3):
+        return None
+    cols = len(grid[0]) if isinstance(grid[0], list) else 0
+    if not (1 <= cols <= 4):
+        return None
+    g = []
+    for row in grid:
+        if not isinstance(row, list) or len(row) != cols:
+            return None
+        vals = [_f(v) for v in row]
+        if any(v is None or v < 0 or v > 3 or v != int(v) for v in vals):
+            return None
+        g.append([int(v) for v in vals])
+    if not any(any(r) for r in g):
+        return None
+    shows = f.get("show") or ["iso", "front", "top", "right"]
+    rows = len(g)
+    front = [max(g[r][c] for r in range(rows)) for c in range(cols)]   # 由左到右
+    right = [max(g[r]) for r in range(rows)]                           # 前排在左、後排在右
+    body = ""
+    if "iso" in shows:
+        s, d = 28, 12  # 方塊邊長、每往後一排的位移
+        ox, oy = 12, FIG_H - 34
+        for r in range(rows - 1, -1, -1):
+            for c in range(cols):
+                for z in range(g[r][c]):
+                    x = ox + c * s + r * d
+                    y = oy - z * s - r * d
+                    body += (f'<polygon points="{x},{y} {x + s},{y} {x + s},{y - s} {x},{y - s}" class="blk"/>'
+                             f'<polygon points="{x},{y - s} {x + s},{y - s} {x + s + d},{y - s - d} {x + d},{y - s - d}" class="blk top"/>'
+                             f'<polygon points="{x + s},{y} {x + s + d},{y - d} {x + s + d},{y - s - d} {x + s},{y - s}" class="blk side"/>')
+        body += _text(ox, FIG_H - 8, "立體圖")
+    cell = 18
+    vx = 170
+
+    def draw(heights, label, y_top):
+        out = ""
+        base = y_top + 3 * cell
+        for i, h in enumerate(heights):
+            for z in range(h):
+                out += f'<rect x="{vx + i * cell}" y="{base - (z + 1) * cell}" width="{cell}" height="{cell}" class="blk"/>'
+        return out + _text(vx + len(heights) * cell + 10, base - cell, label)
+
+    names = {"front": "正視", "right": "右視"}
+    y = 6
+    for key in ("front", "top", "right"):
+        if key not in shows:
+            continue
+        if key == "top":
+            for r in range(rows):
+                for c in range(cols):
+                    if g[r][c]:
+                        # 俯視：最前排畫在最下面
+                        body += (f'<rect x="{vx + c * cell}" y="{y + 3 * cell - (r + 1) * cell}" width="{cell}" '
+                                 f'height="{cell}" class="blk"/>')
+            body += _text(vx + cols * cell + 10, y + 2 * cell, "俯視")
+        else:
+            body += draw(front if key == "front" else right, names[key], y)
+        y += 3 * cell + 9
     return _svg(body)
 
 
@@ -233,7 +301,8 @@ def _fig_geometry(f: dict) -> Optional[str]:
             body += _text(x, y, e.get("text"), "middle")
         elif e["type"] == "segment":
             (ax, ay), (bx, by) = P(c["x1"], c["y1"]), P(c["x2"], c["y2"])
-            body += f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}" class="curve"/>'
+            cls = "curve dash" if e.get("dash") else "curve"
+            body += f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}" class="{cls}"/>'
         elif e["type"] == "circle":
             x, y = P(c["x1"], c["y1"])
             body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{c["r"] * scale:.1f}" class="ring"/>'
@@ -264,6 +333,8 @@ def render_figure(f: dict) -> Optional[str]:
             return _fig_numberline(f)
         if kind == "geometry":
             return _fig_geometry(f)
+        if kind == "blocks":  # 只給網站內建的單元重點卡用；AI 的 schema 不含這種圖
+            return _fig_blocks(f)
     except (TypeError, ValueError, ZeroDivisionError, OverflowError):
         return None
     return None

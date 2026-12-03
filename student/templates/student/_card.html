@@ -28,6 +28,10 @@
 .sc .card-fig .ring{stroke:#1d3f66;stroke-width:2;fill:none}
 .sc .card-fig .arc,.sc .card-fig .arrow{stroke:#c2412b;stroke-width:2;fill:none}
 .sc .card-fig .dot{fill:#c2412b}
+.sc .card-fig .dash{stroke-dasharray:6 4;stroke:#c2412b}
+.sc .card-fig .blk{fill:#e8dcc0;stroke:#1d3f66;stroke-width:1.6;stroke-linejoin:round}
+.sc .card-fig .blk.top{fill:#f6efdc}
+.sc .card-fig .blk.side{fill:#cdbf9c}
 .sc .card-fig .lbl,.sc .card-fig .tick{font-size:17px;fill:#2b2a27;font-family:KaTeX_Main,"Times New Roman","Noto Sans TC",serif}
 .sc .card-fig .tick{font-size:14px}
 .sc .card-fig .v{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic}
@@ -39,7 +43,7 @@
 .sc .foot{background:#262626;color:#fff;border-radius:12px;padding:14px;text-align:center;font-size:16px}
 .sc .mark{text-align:right;font-size:11px;color:#a19a8c;margin-top:8px}
 </style>
-<div class="sc-fit"><div class="sc" id="study-card">
+<div class="sc-fit"><div class="sc" id="{{ dom_id|default:'study-card' }}">
   <h1>{{ c.title }}</h1>
   {% if c.subtitle %}<p class="sub">{{ c.subtitle }}</p>{% endif %}
   {% if c.banner %}<div class="banner">{% for b in c.banner %}<p class="kx">{{ b }}</p>{% endfor %}</div>{% endif %}
@@ -67,13 +71,15 @@
 </div></div>
 <script>
 (function () {
-  // 手機：卡片固定 720px，依外框寬度等比例縮小（不改版面）
+  // 手機：卡片固定 720px，依外框寬度等比例縮小（不改版面）。一頁有多張卡時每張各自縮
   function fit() {
-    var box = document.querySelector(".sc-fit"), card = document.getElementById("study-card");
-    if (!box || !card) return;
-    var s = Math.min(1, box.clientWidth / 720);
-    card.style.transform = s < 1 ? "scale(" + s + ")" : "";
-    box.style.height = s < 1 ? (card.offsetHeight * s) + "px" : "";
+    document.querySelectorAll(".sc-fit").forEach(function (box) {
+      var card = box.querySelector(".sc");
+      if (!card) return;
+      var s = Math.min(1, box.clientWidth / 720);
+      card.style.transform = s < 1 ? "scale(" + s + ")" : "";
+      box.style.height = s < 1 ? (card.offsetHeight * s) + "px" : "";
+    });
   }
   window.addEventListener("resize", fit);
   window.addEventListener("load", fit);

@@ -1,0 +1,19 @@
+{% extends "student/_student_base.html" %}
+{% block title %}單元重點{% endblock %}
+{% block page %}
+<h1>單元重點</h1>
+<p class="muted">每個單元事先整理好的重點，大家看到的都一樣，不是 AI 現場產生的，也不會用掉你的每日 AI 次數。想看針對你自己錯題整理的，到「<a href="/student/cards">我的錯題卡</a>」。</p>
+{% for v in catalog %}
+<div class="card">
+  <h2 style="margin-top:0">{{ v.label }}（{{ v.volume }}）</h2>
+  {% for ch in v.chapters %}
+  <div style="margin:10px 0 4px"><b>{{ ch.chapter }}</b></div>
+  <ul style="margin:0;padding-left:1.2em">
+    {% for u in ch.units %}<li><a href="/student/unit-notes/{{ u.id }}">{{ u.section }} {{ u.title }}</a>{% if u.count > 1 %} <span class="muted">（{{ u.count }} 張）</span>{% endif %}</li>{% endfor %}
+  </ul>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="card">單元重點還沒準備好。</div>
+{% endfor %}
+{% endblock %}

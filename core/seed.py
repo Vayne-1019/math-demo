@@ -88,6 +88,22 @@ def _seed_questions(data: dict, users: dict, refresh: bool) -> None:
         StudentQuestion.objects.filter(id=row.id).update(created_at=now - timedelta(minutes=q["minutesAgo"]))
 
 
+# 115 學年新版題庫把七下「統計圖表」「統計數據」合成一個單元：舊代號 → 新代號。
+UNIT_ALIASES = {"7B-5-2": "7B-5-1"}
+
+
+def _merge_retired_units() -> None:
+    """舊代號的錯題、影片、檢核題、重點卡改指向新代號，再刪掉舊單元；沒有舊單元就什麼都不做。"""
+    from core.models import StudyCard
+    for old, new in UNIT_ALIASES.items():
+        if not Unit.objects.filter(pk=old).exists() or not Unit.objects.filter(pk=new).exists():
+            continue
+        with transaction.atomic():
+            for model in (Problem, CheckQuestion, UnitVideo, StudyCard):
+                model.objects.filter(unit_id=old).update(unit_id=new)
+            Unit.objects.filter(pk=old).delete()
+
+
 @transaction.atomic
 def load_catalog(path: Path = SEED_PATH) -> dict:
     """只載入單元目錄與錯因標籤（正式環境用，不建立任何展示帳號）。可重複執行。"""
@@ -100,6 +116,7 @@ def load_catalog(path: Path = SEED_PATH) -> dict:
         Unit.objects.update_or_create(
             id=un["id"], defaults={k: un[k] for k in ("volume", "chapter", "section", "title")}
         )
+    _merge_retired_units()
     return {"units": Unit.objects.count(), "errorTags": ErrorTag.objects.count()}
 
 

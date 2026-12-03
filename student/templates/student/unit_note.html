@@ -1,0 +1,15 @@
+{% extends "student/_student_base.html" %}
+{% block title %}{{ note.title }}｜單元重點{% endblock %}
+{% block page %}
+<p class="muted"><a href="/student/unit-notes">← 單元重點</a>・{{ note.volume }} {{ note.chapter }}</p>
+<h1 style="margin-top:4px">{{ note.section }} {{ note.title }}</h1>
+<p class="muted">事先整理好的通用重點（不是 AI 現場產生，不扣每日次數）。想看針對你自己錯題整理的，到「<a href="/student/cards">我的錯題卡</a>」。</p>
+{% for k in cards %}
+{% if k.total > 1 %}<p class="muted" style="margin:14px 0 4px">第 {{ k.n }} 張，共 {{ k.total }} 張</p>{% endif %}
+{% include "student/_card.html" with c=k.c dom_id=k.dom_id %}
+{% endfor %}
+<p class="row" style="justify-content:space-between;margin-top:16px">
+  {% if prev %}<a href="/student/unit-notes/{{ prev.id }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a href="/student/unit-notes/{{ next.id }}">{{ next.title }} →</a>{% endif %}
+</p>
+{% endblock %}
