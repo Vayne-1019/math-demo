@@ -1,0 +1,795 @@
+{
+ "model": "claude-code-session (hand-written, verified)",
+ "notes": {
+  "7A-1-1": {
+   "unitId": "7A-1-1",
+   "volume": "第一冊",
+   "chapter": "第1章 數與數線",
+   "section": "1-1",
+   "title": "正數與負數",
+   "card": {
+    "unitTitle": "正負數",
+    "title": "正數與負數",
+    "subtitle": "0 是分界，往右越大、往左越小",
+    "banner": [
+     "正數在 0 的右邊，負數在 0 的左邊",
+     "數線上越右邊的數越大"
+    ],
+    "sections": [
+     {
+      "type": "figure",
+      "heading": "先放上數線",
+      "caption": "−3 在 −1 的左邊，所以 $-3<-1$",
+      "figure": {
+       "kind": "numberline",
+       "xmin": -5,
+       "xmax": 5,
+       "points": [
+        {
+         "x": -3,
+         "y": 0,
+         "label": "−3"
+        },
+        {
+         "x": 0,
+         "y": 0,
+         "label": "0"
+        },
+        {
+         "x": 2,
+         "y": 0,
+         "label": "2"
+        }
+       ],
+       "arrows": []
+      }
+     },
+     {
+      "type": "rule",
+      "heading": "負數比大小",
+      "rule": "負數比較：絕對值大的反而小",
+      "example": "$-7<-2$，因為 7 比 2 離 0 更遠",
+      "tag": "比大小"
+     },
+     {
+      "type": "rule",
+      "heading": "絕對值",
+      "rule": "$|a|$ 是 $a$ 到 0 的距離，不會是負的",
+      "example": "$|-5|=5$，$|5|=5$",
+      "tag": "絕對值"
+     },
+     {
+      "type": "compare",
+      "heading": "相反數 vs 絕對值",
+      "left": {
+       "expr": "$-(-4)=4$",
+       "note": "相反數：符號變相反"
+      },
+      "right": {
+       "expr": "$-|-4|=-4$",
+       "note": "先取絕對值，再加負號"
+      },
+      "reason": "負號在絕對值外面，答案是負的"
+     }
+    ],
+    "pitfalls": [
+     "以為 $-9>-2$：負數要反過來比",
+     "$|-3|$ 是 $3$，不是 $-3$",
+     "0 既不是正數也不是負數"
+    ],
+    "footer": "比大小時，先想數線上誰在右邊。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-1-2": {
+   "unitId": "7A-1-2",
+   "volume": "第一冊",
+   "chapter": "第1章 數與數線",
+   "section": "1-2",
+   "title": "正負數的加減",
+   "card": {
+    "unitTitle": "正負數的加減",
+    "title": "正負數的加減",
+    "subtitle": "先看符號一不一樣，再決定加或減",
+    "banner": [
+     "同號相加：絕對值相加，符號不變",
+     "異號相加：大減小，符號跟絕對值大的"
+    ],
+    "sections": [
+     {
+      "type": "compare",
+      "heading": "同號 vs 異號",
+      "left": {
+       "expr": "$(-6)+(-2)=-8$",
+       "note": "同號：6+2，帶負號"
+      },
+      "right": {
+       "expr": "$(-6)+2=-4$",
+       "note": "異號：6−2，跟著 −6"
+      },
+      "reason": "先看符號一不一樣"
+     },
+     {
+      "type": "figure",
+      "heading": "用數線走一次",
+      "caption": "$(-4)+5$：從 −4 往右走 5 格到 1",
+      "figure": {
+       "kind": "numberline",
+       "xmin": -6,
+       "xmax": 4,
+       "points": [
+        {
+         "x": -4,
+         "y": 0,
+         "label": "起點"
+        },
+        {
+         "x": 1,
+         "y": 0,
+         "label": "終點"
+        }
+       ],
+       "arrows": [
+        {
+         "from": -4,
+         "to": 1
+        }
+       ]
+      }
+     },
+     {
+      "type": "rule",
+      "heading": "減法變加法",
+      "rule": "減去一個數＝加上它的相反數",
+      "example": "$5-(-3)=5+3=8$",
+      "tag": "減變加"
+     },
+     {
+      "type": "compare",
+      "heading": "括號前的減號",
+      "left": {
+       "expr": "$7-(3-5)=9$",
+       "note": "括號先算：3−5=−2，7+2"
+      },
+      "right": {
+       "expr": "$7-3-5=-1$",
+       "note": "沒有括號，從左往右算"
+      },
+      "reason": "減號後括號裡每一項都要變號"
+     }
+    ],
+    "pitfalls": [
+     "$(-9)+4$ 是 $-5$，不是 $5$",
+     "$5-(-3)$ 是 $8$，不是 $2$",
+     "去括號：減號後面的每一項都要變號"
+    ],
+    "footer": "不確定時，用數線走一次。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-1-3": {
+   "unitId": "7A-1-3",
+   "volume": "第一冊",
+   "chapter": "第1章 數與數線",
+   "section": "1-3",
+   "title": "正負數的乘除",
+   "card": {
+    "unitTitle": "正負數的乘除",
+    "title": "正負數的乘除",
+    "subtitle": "先決定符號，再算數字",
+    "banner": [
+     "同號相乘除得正，異號相乘除得負",
+     "先定符號，再算絕對值"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "乘法的符號",
+      "rule": "正×正＝正、負×負＝正、正×負＝負",
+      "example": "$(-3)\\times(-4)=12$，$(-3)\\times4=-12$",
+      "tag": "看符號"
+     },
+     {
+      "type": "rule",
+      "heading": "連乘看負號個數",
+      "rule": "負號偶數個得正，奇數個得負",
+      "example": "$(-2)\\times(-3)\\times(-1)=-6$（3 個負）",
+      "tag": "數負號"
+     },
+     {
+      "type": "compare",
+      "heading": "除法一樣",
+      "left": {
+       "expr": "$(-12)\\div(-3)=4$",
+       "note": "同號相除→正"
+      },
+      "right": {
+       "expr": "$(-12)\\div3=-4$",
+       "note": "異號相除→負"
+      },
+      "reason": "除法的符號規則和乘法一樣"
+     },
+     {
+      "type": "compare",
+      "heading": "有沒有括號",
+      "left": {
+       "expr": "$(-2)^2=4$",
+       "note": "括號包住負號：(−2)×(−2)"
+      },
+      "right": {
+       "expr": "$-2^2=-4$",
+       "note": "只有 2 平方，再加負號"
+      },
+      "reason": "差一個括號，答案差一個負號"
+     },
+     {
+      "type": "rule",
+      "heading": "先乘除，後加減",
+      "rule": "先乘除、後加減，括號最先算",
+      "example": "$2-3\\times(-4)=2+12=14$",
+      "tag": "運算順序"
+     }
+    ],
+    "pitfalls": [
+     "$(-5)\\times(-2)$ 是 $10$，不是 $-10$",
+     "$-3^2=-9$，不是 $9$",
+     "除以一個數＝乘以它的倒數"
+    ],
+    "footer": "先定符號，再算大小。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-1-4": {
+   "unitId": "7A-1-4",
+   "volume": "第一冊",
+   "chapter": "第1章 數與數線",
+   "section": "1-4",
+   "title": "指數記法與科學記號",
+   "card": {
+    "unitTitle": "指數記法與科學記號",
+    "title": "指數與科學記號",
+    "subtitle": "指數是連乘；科學記號讓大小數好讀",
+    "banner": [
+     "$a^n$ 是 $n$ 個 $a$ 連乘",
+     "科學記號：$a\\times10^n$，$1\\le a<10$"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "指數記法",
+      "rule": "$a^n$ 表示 $n$ 個 $a$ 相乘",
+      "example": "$2^3=2\\times2\\times2=8$",
+      "tag": "指數"
+     },
+     {
+      "type": "compare",
+      "heading": "底數是誰",
+      "left": {
+       "expr": "$(-3)^2=9$",
+       "note": "底數是 −3"
+      },
+      "right": {
+       "expr": "$-3^2=-9$",
+       "note": "底數是 3，負號在外面"
+      },
+      "reason": "沒有括號時，負號不屬於底數"
+     },
+     {
+      "type": "rule",
+      "heading": "很大的數",
+      "rule": "小數點往左移 $n$ 格，就乘 $10^n$",
+      "example": "$45000=4.5\\times10^4$",
+      "tag": "大數"
+     },
+     {
+      "type": "rule",
+      "heading": "很小的數",
+      "rule": "小數點往右移 $n$ 格，就乘 $10^{-n}$",
+      "example": "$0.0032=3.2\\times10^{-3}$",
+      "tag": "小數"
+     },
+     {
+      "type": "compare",
+      "heading": "還沒調整好",
+      "left": {
+       "expr": "$32\\times10^4$",
+       "note": "32 不在 1～10 之間，不算"
+      },
+      "right": {
+       "expr": "$3.2\\times10^5$",
+       "note": "調整成 $1\\le a<10$"
+      },
+      "reason": "兩個值一樣：$32\\times10^4=3.2\\times10^5$"
+     }
+    ],
+    "pitfalls": [
+     "$2^3$ 是 $8$，不是 $2\\times3=6$",
+     "$a$ 要在 1 以上、小於 10",
+     "$10^0=1$，不是 $0$"
+    ],
+    "footer": "數小數點移了幾格，指數就是幾。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-2-1": {
+   "unitId": "7A-2-1",
+   "volume": "第一冊",
+   "chapter": "第2章 標準分解式與分數運算",
+   "section": "2-1",
+   "title": "質因數分解",
+   "card": {
+    "unitTitle": "質因數分解",
+    "title": "質因數分解",
+    "subtitle": "把整數拆成一串質數相乘",
+    "banner": [
+     "質數：只有 1 和自己兩個因數",
+     "每個大於 1 的整數都能分解成質數相乘"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "質數",
+      "rule": "2、3、5、7、11、13… 是質數，1 不是",
+      "example": "2 是唯一的偶質數",
+      "tag": "質數"
+     },
+     {
+      "type": "rule",
+      "heading": "短除法",
+      "rule": "用質數一路往下除，直到商是 1",
+      "example": "$60=2\\times2\\times3\\times5=2^2\\times3\\times5$",
+      "tag": "短除法"
+     },
+     {
+      "type": "compare",
+      "heading": "要分解到底",
+      "left": {
+       "expr": "$36=4\\times9$",
+       "note": "4、9 還能再分，沒做完"
+      },
+      "right": {
+       "expr": "$36=2^2\\times3^2$",
+       "note": "每個因數都是質數"
+      },
+      "reason": "質因數分解的每個因數都要是質數"
+     },
+     {
+      "type": "rule",
+      "heading": "3 的倍數判斷",
+      "rule": "各位數字和是 3 的倍數，就能被 3 整除",
+      "example": "$231$：$2+3+1=6$，所以 3 整除 231",
+      "tag": "判斷"
+     }
+    ],
+    "pitfalls": [
+     "1 不是質數也不是合數",
+     "分解完乘回去，要等於原數",
+     "別漏掉重複的質因數：$12=2^2\\times3$"
+    ],
+    "footer": "從最小的質數 2 開始試。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-2-2": {
+   "unitId": "7A-2-2",
+   "volume": "第一冊",
+   "chapter": "第2章 標準分解式與分數運算",
+   "section": "2-2",
+   "title": "最大公因數與最小公倍數",
+   "card": {
+    "unitTitle": "最大公因數與最小公倍數",
+    "title": "最大公因數與最小公倍數",
+    "subtitle": "先質因數分解，再取小或取大",
+    "banner": [
+     "最大公因數：共同的質因數，次方取小",
+     "最小公倍數：所有的質因數，次方取大"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "最大公因數",
+      "rule": "只取兩邊都有的質因數，次方取小",
+      "example": "$12=2^2\\times3$，$18=2\\times3^2$ → $2\\times3=6$",
+      "tag": "最大公因數"
+     },
+     {
+      "type": "rule",
+      "heading": "最小公倍數",
+      "rule": "所有出現過的質因數都取，次方取大",
+      "example": "同上 → $2^2\\times3^2=36$",
+      "tag": "最小公倍數"
+     },
+     {
+      "type": "compare",
+      "heading": "兩數相乘",
+      "left": {
+       "expr": "$12\\times18=216$",
+       "note": "兩數相乘"
+      },
+      "right": {
+       "expr": "$6\\times36=216$",
+       "note": "最大公因數×最小公倍數"
+      },
+      "reason": "兩個數的乘積＝最大公因數×最小公倍數"
+     },
+     {
+      "type": "compare",
+      "heading": "什麼時候用",
+      "left": {
+       "expr": "分組、切方格",
+       "note": "要「分得剛好」→最大公因數"
+      },
+      "right": {
+       "expr": "同時發生、對齊",
+       "note": "要「同時再碰面」→最小公倍數"
+      },
+      "reason": "分最多組想公因數，最少多久想公倍數"
+     }
+    ],
+    "pitfalls": [
+     "公因數不會比兩數大，公倍數不會比兩數小",
+     "最大公因數取小次方，最小公倍數取大次方",
+     "互質的兩數：公因數 1，公倍數是兩數相乘"
+    ],
+    "footer": "先分解質因數，再取小或取大。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-2-3": {
+   "unitId": "7A-2-3",
+   "volume": "第一冊",
+   "chapter": "第2章 標準分解式與分數運算",
+   "section": "2-3",
+   "title": "分數的四則運算",
+   "card": {
+    "unitTitle": "分數的四則運算",
+    "title": "分數的四則運算",
+    "subtitle": "加減先通分，除法變乘法",
+    "banner": [
+     "加減：先通分，再加減分子",
+     "乘：先約分；除：改成乘倒數"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "通分",
+      "rule": "分母不同，先換成同一個分母再加減",
+      "example": "$\\frac12+\\frac13=\\frac36+\\frac26=\\frac56$",
+      "tag": "通分"
+     },
+     {
+      "type": "compare",
+      "heading": "分母別相加",
+      "left": {
+       "expr": "$\\frac12+\\frac13=\\frac25$",
+       "note": "分子加分子、分母加分母：錯"
+      },
+      "right": {
+       "expr": "$\\frac12+\\frac13=\\frac56$",
+       "note": "通分後只加分子"
+      },
+      "reason": "份數不同，不能直接加"
+     },
+     {
+      "type": "rule",
+      "heading": "乘法先約分",
+      "rule": "$\\frac ab\\times\\frac cd=\\frac{ac}{bd}$，能約先約",
+      "example": "$\\frac35\\times\\frac{10}{9}=\\frac{30}{45}=\\frac23$",
+      "tag": "乘法"
+     },
+     {
+      "type": "rule",
+      "heading": "除法變乘法",
+      "rule": "除以一個分數＝乘以它的倒數",
+      "example": "$\\frac23\\div\\frac45=\\frac23\\times\\frac54=\\frac56$",
+      "tag": "除法"
+     },
+     {
+      "type": "rule",
+      "heading": "帶分數",
+      "rule": "帶分數先化成假分數再乘除",
+      "example": "$1\\frac12\\times2=\\frac32\\times2=3$",
+      "tag": "帶分數"
+     }
+    ],
+    "pitfalls": [
+     "除法只有「後面那個」要倒過來",
+     "通分後分母不變，只加減分子",
+     "答案要約分到最簡"
+    ],
+    "footer": "算完檢查：能約的都約掉。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-2-4": {
+   "unitId": "7A-2-4",
+   "volume": "第一冊",
+   "chapter": "第2章 標準分解式與分數運算",
+   "section": "2-4",
+   "title": "指數律",
+   "card": {
+    "unitTitle": "指數律",
+    "title": "指數律",
+    "subtitle": "底數相同才能用：加、減、乘",
+    "banner": [
+     "同底相乘：指數相加；同底相除：指數相減",
+     "乘方：指數相乘"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "同底相乘",
+      "rule": "$a^m\\times a^n=a^{m+n}$",
+      "example": "$2^3\\times2^4=2^7$",
+      "tag": "相乘"
+     },
+     {
+      "type": "rule",
+      "heading": "同底相除",
+      "rule": "$a^m\\div a^n=a^{m-n}$（$a\\ne0$）",
+      "example": "$5^6\\div5^2=5^4$",
+      "tag": "相除"
+     },
+     {
+      "type": "rule",
+      "heading": "乘方",
+      "rule": "$(a^m)^n=a^{mn}$",
+      "example": "$(3^2)^3=3^6$",
+      "tag": "乘方"
+     },
+     {
+      "type": "compare",
+      "heading": "加還是乘",
+      "left": {
+       "expr": "$a^2\\times a^3=a^5$",
+       "note": "同底相乘：指數相加"
+      },
+      "right": {
+       "expr": "$(a^2)^3=a^6$",
+       "note": "乘方：指數相乘"
+      },
+      "reason": "看有沒有外面那層括號和次方"
+     },
+     {
+      "type": "rule",
+      "heading": "積的乘方",
+      "rule": "$(ab)^n=a^nb^n$",
+      "example": "$(2\\times3)^2=2^2\\times3^2=36$",
+      "tag": "積的乘方"
+     }
+    ],
+    "pitfalls": [
+     "底數不同，不能直接把指數相加",
+     "$a^2\\times a^3$ 是 $a^5$，不是 $a^6$",
+     "$(a^2)^3$ 是 $a^6$，不是 $a^5$"
+    ],
+    "footer": "先看底數一不一樣，再選規則。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-3-1": {
+   "unitId": "7A-3-1",
+   "volume": "第一冊",
+   "chapter": "第3章 一元一次方程式",
+   "section": "3-1",
+   "title": "式子的運算",
+   "card": {
+    "unitTitle": "式子的運算",
+    "title": "式子的運算",
+    "subtitle": "同類項才能合併，去括號要小心",
+    "banner": [
+     "只有「同類項」才能合併",
+     "括號前是減號：裡面每一項都變號"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "同類項",
+      "rule": "文字部分完全一樣的項才能加減",
+      "example": "$3x+5x=8x$，但 $3x+5y$ 不能合併",
+      "tag": "同類項"
+     },
+     {
+      "type": "compare",
+      "heading": "去括號",
+      "left": {
+       "expr": "$2x+(3x-1)=5x-1$",
+       "note": "前面是加：直接去括號"
+      },
+      "right": {
+       "expr": "$2x-(3x-1)=-x+1$",
+       "note": "前面是減：裡面每項變號"
+      },
+      "reason": "減去括號＝加上括號內的相反數"
+     },
+     {
+      "type": "rule",
+      "heading": "分配律",
+      "rule": "$a(b+c)=ab+ac$，每一項都要乘到",
+      "example": "$3(2x-4)=6x-12$",
+      "tag": "分配律"
+     },
+     {
+      "type": "compare",
+      "heading": "加 vs 乘",
+      "left": {
+       "expr": "$x+x=2x$",
+       "note": "同類項相加，次方不變"
+      },
+      "right": {
+       "expr": "$x\\times x=x^2$",
+       "note": "相乘，次方才會變"
+      },
+      "reason": "加法看係數，乘法看次方"
+     },
+     {
+      "type": "rule",
+      "heading": "代入求值",
+      "rule": "代入負數時，要加括號",
+      "example": "$x=-2$：$3x-1=3\\times(-2)-1=-7$",
+      "tag": "代入"
+     }
+    ],
+    "pitfalls": [
+     "$2x-(x+3)$ 是 $x-3$，不是 $x+3$",
+     "$3(x+2)$ 是 $3x+6$，不是 $3x+2$",
+     "$x$ 和 $x^2$ 不是同類項"
+    ],
+    "footer": "合併前先問：文字部分一樣嗎？"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-3-2": {
+   "unitId": "7A-3-2",
+   "volume": "第一冊",
+   "chapter": "第3章 一元一次方程式",
+   "section": "3-2",
+   "title": "解一元一次方程式",
+   "card": {
+    "unitTitle": "解一元一次方程式",
+    "title": "解一元一次方程式",
+    "subtitle": "兩邊做一樣的事，把 x 單獨留下",
+    "banner": [
+     "等式兩邊做同樣的事，等號還是成立",
+     "目標：把 $x$ 單獨留在一邊"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "移項",
+      "rule": "移項要變號：加變減、減變加、乘變除、除變乘",
+      "example": "$x+5=12\\Rightarrow x=12-5=7$",
+      "tag": "移項"
+     },
+     {
+      "type": "rule",
+      "heading": "解題步驟",
+      "rule": "去分母→去括號→移項→合併→係數化為 1",
+      "example": "$2(x-1)=6\\Rightarrow x-1=3\\Rightarrow x=4$",
+      "tag": "步驟"
+     },
+     {
+      "type": "compare",
+      "heading": "移項要變號",
+      "left": {
+       "expr": "$3x-4=8\\Rightarrow3x=12$",
+       "note": "−4 移過去變 +4"
+      },
+      "right": {
+       "expr": "$3x-4=8\\Rightarrow3x=4$",
+       "note": "忘了變號：錯"
+      },
+      "reason": "移項一定要變號"
+     },
+     {
+      "type": "rule",
+      "heading": "去分母",
+      "rule": "兩邊同乘所有分母的最小公倍數",
+      "example": "$\\frac x2+\\frac x3=5$ 乘 6：$3x+2x=30$，$x=6$",
+      "tag": "去分母"
+     },
+     {
+      "type": "rule",
+      "heading": "驗算",
+      "rule": "把答案代回原式，左右要一樣",
+      "example": "$x=4$ 代入 $2(x-1)=6$：$2\\times3=6$",
+      "tag": "驗算"
+     }
+    ],
+    "pitfalls": [
+     "兩邊同乘時，每一項都要乘到",
+     "去括號後，前面是負號要變號",
+     "$-x=3$ 要寫成 $x=-3$"
+    ],
+    "footer": "每一步都問：兩邊有沒有做一樣的事？"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7A-3-3": {
+   "unitId": "7A-3-3",
+   "volume": "第一冊",
+   "chapter": "第3章 一元一次方程式",
+   "section": "3-3",
+   "title": "應用問題",
+   "card": {
+    "unitTitle": "應用問題",
+    "title": "一元一次應用問題",
+    "subtitle": "設未知數、列式、解、再檢查",
+    "banner": [
+     "設 $x$ → 列式 → 解 → 檢查合理",
+     "答案要符合題意（人數不能是小數）"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "四步驟",
+      "rule": "①設 $x$ ②找等量關係列式 ③解 ④檢查",
+      "example": "「一數的 3 倍加 2 是 11」：$3x+2=11$，$x=3$",
+      "tag": "四步驟"
+     },
+     {
+      "type": "rule",
+      "heading": "連續整數",
+      "rule": "連續整數設成 $x$、$x+1$、$x+2$",
+      "example": "三連續整數和 24：$3x+3=24$，$x=7$",
+      "tag": "連續數"
+     },
+     {
+      "type": "rule",
+      "heading": "年齡問題",
+      "rule": "年齡差不會變，幾年後每人加同樣歲數",
+      "example": "媽 40、兒 10，$x$ 年後：$40+x=3(10+x)$，$x=5$",
+      "tag": "年齡"
+     },
+     {
+      "type": "rule",
+      "heading": "常用公式",
+      "rule": "距離＝速率×時間；總價＝單價×數量",
+      "example": "每小時 60 公里、3 小時：$60\\times3=180$ 公里",
+      "tag": "公式"
+     }
+    ],
+    "pitfalls": [
+     "單位要統一（分鐘和小時不能混）",
+     "解出來要回頭檢查題目的條件",
+     "答案要寫單位：幾歲、幾人、幾元"
+    ],
+    "footer": "列式前，先用中文說出「誰等於誰」。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  }
+ }
+}
