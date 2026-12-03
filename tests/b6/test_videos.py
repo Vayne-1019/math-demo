@@ -116,3 +116,11 @@ def test_landing_webchat(client, settings):
     assert "WebChat" not in render_to_string("videos/landing.html", {"webchat_url": ""})
     html = render_to_string("videos/landing.html", {"webchat_url": "https://chat.maiagent.ai/web-chats/x", "HAS_DEMO": True})
     assert "<iframe" in html and "尚未開放" not in html and "展示資料" in html
+
+
+def test_landing_inline_login_without_demo():
+    from django.template.loader import render_to_string
+    html = render_to_string("videos/landing.html", {"webchat_url": "", "HAS_DEMO": False})
+    assert 'name="loginId"' in html and "我是學生" not in html
+    html = render_to_string("videos/landing.html", {"webchat_url": "", "HAS_DEMO": True})
+    assert "我是學生" in html and 'name="password"' not in html

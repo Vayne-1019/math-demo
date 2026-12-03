@@ -15,17 +15,29 @@
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin:20px 0}
 .panel h2{margin-top:0}
 .webchat{color:var(--muted);margin:0}
+.home-login{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:28px auto 0;text-align:left}
+.home-login label{display:flex;flex-direction:column;gap:4px}
+.home-login input{width:100%;box-sizing:border-box}
 </style>
 <section class="hero">
   <h1>不給答案之書</h1>
   <math class="eq" display="block" aria-label="e 的 i π 次方 加 1 等於 0"><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>
   <details class="euler"><summary>這是什麼？</summary>這是歐拉恆等式，被稱為最美的數學公式，高中以後會學到。現在看不懂很正常，就像你的錯題，總有一天會懂。</details>
   <p>看不懂的公式總有一天會懂，錯過的題目也是。<br>翻開這本書，它不會告訴你答案，只會反問你一句：「你確定嗎？」<br>等你自己算出來，它才肯點頭。</p>
+  {% if HAS_DEMO %}
   <div class="entry">
     <a class="btn primary" href="/login">登入</a>
     <a class="btn" href="/login?as=student">我是學生</a>
     <a class="btn" href="/login?as=teacher">我是老師</a>
   </div>
+  {% else %}
+  <form method="post" action="/login" class="home-login">
+    {% csrf_token %}
+    <label>帳號 <input name="loginId" autocomplete="username" required></label>
+    <label>密碼 <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" class="primary">登入</button>
+  </form>
+  {% endif %}
 </section>
 
 {% if show_demo_accounts %}
