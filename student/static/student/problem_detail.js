@@ -184,6 +184,26 @@
     chat("ASK", t); $("ask").value = "";
   };
 
+  // ---------- 打算式的小幫手：符號按鈕插入到游標位置、說明彈窗 ----------
+  document.querySelectorAll(".math-keys [data-ins]").forEach(function (btn) {
+    btn.onclick = function () {
+      var box = $("ask"), ins = btn.getAttribute("data-ins"), back = +(btn.getAttribute("data-back") || 0);
+      var s = box.selectionStart == null ? box.value.length : box.selectionStart;
+      var e = box.selectionEnd == null ? s : box.selectionEnd;
+      box.value = box.value.slice(0, s) + ins + box.value.slice(e);
+      var pos = s + ins.length - back;
+      box.focus(); box.setSelectionRange(pos, pos);
+    };
+  });
+  $("b-mathhelp").onclick = function () {
+    var d = $("math-help");
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  };
+  $("b-mathhelp-close").onclick = function () {
+    var d = $("math-help");
+    if (d.close) d.close(); else d.removeAttribute("open");
+  };
+
   // ---------- 同類題檢核 ----------
   $("b-new").onclick = function () {
     $("b-new").disabled = true;

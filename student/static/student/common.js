@@ -95,9 +95,9 @@
   B2.unitLabel = function (id, fallback) {
     var u = (cfg.units || []).filter(function (x) { return x.id === id; })[0];
     if (!u) return fallback || "未分類單元";
-    var g = (cfg.grades || []).filter(function (x) { return x.id === u.grade; })[0];
-    var ch = String(u.chapter || "").replace(/^第\s*\d+\s*章\s*/, "");
-    return (g ? g.label + "｜" : "") + (ch && ch !== u.title ? ch + "・" : "") + u.title;
+    // 與課本／題庫同寫法：「第一冊｜2-4 指數律」
+    var head = u.volume || ((cfg.grades || []).filter(function (x) { return x.id === u.grade; })[0] || {}).label;
+    return (head ? head + "｜" : "") + (u.section ? u.section + " " : "") + u.title;
   };
   B2.unitBadge = function (p) {
     return '<span class="badge unit">' + B2.esc(p.unitId ? B2.unitLabel(p.unitId, p.unitTitle) : "未分類單元") + "</span> ";

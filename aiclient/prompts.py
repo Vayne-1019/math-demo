@@ -20,8 +20,15 @@ ACTION_INSTRUCTIONS = {
 }
 
 
+MATH_INPUT_NOTE = ("學生是國中生，數學式可能用鍵盤寫法或中文念法，例如 2^7（2 的 7 次方）、-1/7 或「負七分之一」、"
+                   "(-7)^3、3*4 或 3x4（乘）、sqrt(2) 或 √2、2 1/3（帶分數）。請照意思理解，不要糾正或要求改寫格式；"
+                   "真的看不出意思時才簡短確認。")
+
+
 def chat_message(action: str, message: str, stuck_step: Optional[str]) -> str:
     parts = [ACTION_INSTRUCTIONS.get(action, "")]
+    if action in ("ASK", "FOLLOW_UP"):
+        parts.append(MATH_INPUT_NOTE)
     if stuck_step:
         parts.append(f"學生表示卡在：{stuck_step}")
     parts.append(f"學生訊息：{message}")

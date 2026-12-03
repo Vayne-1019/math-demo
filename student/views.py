@@ -16,7 +16,7 @@ def _units():
 
     order = {g: i for i, (g, _) in enumerate(GRADES)}
     us = sorted(Unit.objects.all(), key=lambda u: (order.get(u.id[:2], 99), [int(x) if x.isdigit() else x for x in u.id[3:].split("-")]))
-    return [{"id": u.id, "grade": u.id[:2], "chapter": u.chapter, "section": u.section, "title": u.title} for u in us]
+    return [{"id": u.id, "grade": u.id[:2], "volume": u.volume, "chapter": u.chapter, "section": u.section, "title": u.title} for u in us]
 
 
 STUCK_STEPS = ["看不懂題目", "不知道用哪個規則", "符號判斷", "數線方向", "計算"]

@@ -63,7 +63,7 @@
   {% endfor %}
   {% if c.pitfalls %}<div class="pit"><h2>⚠ 最常錯</h2><ul>{% for p in c.pitfalls %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
   {% if c.footer %}<div class="foot">{{ c.footer }}</div>{% endif %}
-  <p class="mark">不給答案之書・{{ c.unitTitle }}</p>
+  <p class="mark">不給答案之書・{% if card.unit %}{{ card.unit.volume }}｜{{ card.unit.section }} {{ card.unit.title }}{% else %}{{ c.unitTitle }}{% endif %}</p>
 </div></div>
 <script>
 (function () {
