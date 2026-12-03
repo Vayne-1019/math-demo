@@ -36,3 +36,9 @@ def test_cards_page_unit_has_volume(seeded_db, client_as):
     html = client_as("student-a").get("/student/cards").content.decode()
     for r in rows:
         assert f"{r['unit'].volume}｜{r['unit'].section} {r['unit'].title}" in html
+
+
+@pytest.mark.django_db
+def test_tag_filter_not_hardcoded(seeded_db, client_as):
+    html = client_as("student-a").get("/student/problems").content.decode()
+    assert 'value="SIGN_RULE"' not in html  # 標籤選項改由瀏覽器依本人錯題產生
