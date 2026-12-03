@@ -2444,6 +2444,1830 @@
     "in": 0,
     "out": 0
    }
+  },
+  "8B-1-1": {
+   "unitId": "8B-1-1",
+   "volume": "第四冊",
+   "chapter": "第1章 數列與級數",
+   "section": "1-1",
+   "title": "認識數列與等差數列",
+   "card": {
+    "unitTitle": "認識數列與等差數列",
+    "title": "數列與等差數列",
+    "subtitle": "相鄰兩項的差都一樣",
+    "banner": [
+     "數列：依序排好的一串數",
+     "等差數列：相鄰兩項的差（公差 $d$）都一樣"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "公差",
+      "rule": "公差 $d$＝後一項 − 前一項",
+      "example": "$3,7,11,15$：$d=7-3=4$",
+      "tag": "公差"
+     },
+     {
+      "type": "rule",
+      "heading": "第 n 項",
+      "rule": "第 $n$ 項：$a_n=a_1+(n-1)d$",
+      "example": "$3,7,11,\\ldots$：$a_{10}=3+9\\times4=39$",
+      "tag": "第 n 項"
+     },
+     {
+      "type": "compare",
+      "heading": "少一次公差",
+      "left": {
+       "expr": "$a_n=a_1+nd$",
+       "note": "多加了一次：錯"
+      },
+      "right": {
+       "expr": "$a_n=a_1+(n-1)d$",
+       "note": "第 1 項不用加公差"
+      },
+      "reason": "從第 1 項走到第 $n$ 項，只走 $n-1$ 步"
+     },
+     {
+      "type": "rule",
+      "heading": "等差中項",
+      "rule": "三數成等差：中間那個是兩邊的平均",
+      "example": "$5,x,13$ 成等差：$x=\\frac{5+13}{2}=9$",
+      "tag": "等差中項"
+     },
+     {
+      "type": "rule",
+      "heading": "判斷",
+      "rule": "每一對相鄰項的差都要一樣",
+      "example": "$2,5,9$：$5-2=3$，$9-5=4$，不是等差",
+      "tag": "判斷"
+     }
+    ],
+    "pitfalls": [
+     "公差可以是負的：$10,7,4$ 的 $d=-3$",
+     "第 $n$ 項要加 $n-1$ 次公差",
+     "只檢查前兩項不夠，要全部檢查"
+    ],
+    "footer": "第 $n$ 項＝首項＋$(n-1)$ 個公差。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-1-2": {
+   "unitId": "8B-1-2",
+   "volume": "第四冊",
+   "chapter": "第1章 數列與級數",
+   "section": "1-2",
+   "title": "等差級數",
+   "card": {
+    "unitTitle": "等差級數",
+    "title": "等差級數",
+    "subtitle": "首尾配對相加",
+    "banner": [
+     "級數：把數列各項加起來",
+     "等差級數和：$S_n=\\frac{n(a_1+a_n)}{2}$"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "和的公式",
+      "rule": "$S_n=\\frac{n(a_1+a_n)}{2}$（項數 × 首末平均）",
+      "example": "$1+2+\\cdots+10=\\frac{10\\times11}{2}=55$",
+      "tag": "和"
+     },
+     {
+      "type": "rule",
+      "heading": "已知公差",
+      "rule": "$S_n=\\frac{n[2a_1+(n-1)d]}{2}$",
+      "example": "$a_1=3,d=2,n=5$：$S_5=\\frac{5\\times14}{2}=35$",
+      "tag": "另一式"
+     },
+     {
+      "type": "rule",
+      "heading": "先求項數",
+      "rule": "不知道項數時，先用 $a_n=a_1+(n-1)d$ 求 $n$",
+      "example": "$2,5,\\ldots,32$：$32=2+3(n-1)$，$n=11$",
+      "tag": "求項數"
+     },
+     {
+      "type": "compare",
+      "heading": "兩個公式",
+      "left": {
+       "expr": "$\\frac{n(a_1+a_n)}{2}$",
+       "note": "用首項和末項"
+      },
+      "right": {
+       "expr": "$\\frac{n[2a_1+(n-1)d]}{2}$",
+       "note": "用首項和公差"
+      },
+      "reason": "結果一樣，看題目給什麼"
+     }
+    ],
+    "pitfalls": [
+     "別忘了除以 2",
+     "項數 $n$ 要先算對（頭尾都算）",
+     "級數是「和」，數列是「一串數」"
+    ],
+    "footer": "每一對首尾的和都一樣。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-1-3": {
+   "unitId": "8B-1-3",
+   "volume": "第四冊",
+   "chapter": "第1章 數列與級數",
+   "section": "1-3",
+   "title": "等比數列",
+   "card": {
+    "unitTitle": "等比數列",
+    "title": "等比數列",
+    "subtitle": "相鄰兩項的比都一樣",
+    "banner": [
+     "等比數列：相鄰兩項的比（公比 $r$）都一樣",
+     "第 $n$ 項：$a_n=a_1\\times r^{n-1}$"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "公比",
+      "rule": "公比 $r$＝後一項 ÷ 前一項",
+      "example": "$2,6,18,54$：$r=6\\div2=3$",
+      "tag": "公比"
+     },
+     {
+      "type": "rule",
+      "heading": "第 n 項",
+      "rule": "$a_n=a_1\\times r^{n-1}$",
+      "example": "$2,6,18,\\ldots$：$a_5=2\\times3^4=162$",
+      "tag": "第 n 項"
+     },
+     {
+      "type": "compare",
+      "heading": "等差 vs 等比",
+      "left": {
+       "expr": "等差：$3,7,11,15$",
+       "note": "每次「加」4"
+      },
+      "right": {
+       "expr": "等比：$3,6,12,24$",
+       "note": "每次「乘」2"
+      },
+      "reason": "看相鄰項是差一樣，還是比一樣"
+     },
+     {
+      "type": "rule",
+      "heading": "等比中項",
+      "rule": "三數成等比：中間項的平方＝兩邊相乘",
+      "example": "$2,x,8$ 成等比：$x^2=16$，$x=\\pm4$",
+      "tag": "等比中項"
+     },
+     {
+      "type": "rule",
+      "heading": "負公比",
+      "rule": "公比是負數時，正負交替",
+      "example": "$1,-2,4,-8$：$r=-2$",
+      "tag": "負公比"
+     }
+    ],
+    "pitfalls": [
+     "次方是 $n-1$，不是 $n$",
+     "等比中項要考慮正負兩個",
+     "公比是相除，不是相減"
+    ],
+    "footer": "等差用加，等比用乘。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-2-1": {
+   "unitId": "8B-2-1",
+   "volume": "第四冊",
+   "chapter": "第2章 線型函數與其圖形",
+   "section": "2-1",
+   "title": "線型函數與其圖形",
+   "card": {
+    "unitTitle": "線型函數與其圖形",
+    "title": "線型函數與圖形",
+    "subtitle": "斜率看傾斜，截距看起點",
+    "banner": [
+     "函數：每個 $x$ 對應到唯一的 $y$",
+     "線型函數 $y=ax+b$：圖形是直線"
+    ],
+    "sections": [
+     {
+      "type": "figure",
+      "heading": "看圖",
+      "caption": "$y=2x+1$：斜率 2，$y$ 截距 1",
+      "figure": {
+       "kind": "function",
+       "fn": "linear",
+       "a": 2,
+       "b": 1,
+       "h": 0,
+       "k": 0,
+       "xmin": -2,
+       "xmax": 3,
+       "ymin": -3,
+       "ymax": 7,
+       "points": [
+        {
+         "x": 0,
+         "y": 1,
+         "label": "(0,1)"
+        },
+        {
+         "x": 1,
+         "y": 3,
+         "label": "(1,3)"
+        }
+       ]
+      }
+     },
+     {
+      "type": "rule",
+      "heading": "斜率",
+      "rule": "$a$ 是斜率：$x$ 增加 1，$y$ 增加 $a$",
+      "example": "$y=2x+1$：$x$ 從 0 到 1，$y$ 從 1 到 3",
+      "tag": "斜率"
+     },
+     {
+      "type": "rule",
+      "heading": "截距",
+      "rule": "$b$ 是 $y$ 截距：圖形過 $(0,b)$",
+      "example": "$y=-x+4$ 過 $(0,4)$",
+      "tag": "截距"
+     },
+     {
+      "type": "compare",
+      "heading": "斜率的正負",
+      "left": {
+       "expr": "$a>0$",
+       "note": "往右上：$x$ 越大 $y$ 越大"
+      },
+      "right": {
+       "expr": "$a<0$",
+       "note": "往右下：$x$ 越大 $y$ 越小"
+      },
+      "reason": "斜率的正負決定上升或下降"
+     },
+     {
+      "type": "rule",
+      "heading": "兩點求斜率",
+      "rule": "斜率＝$\\frac{y_2-y_1}{x_2-x_1}$",
+      "example": "$(0,1)$、$(2,5)$：斜率 $\\frac{5-1}{2-0}=2$",
+      "tag": "斜率"
+     }
+    ],
+    "pitfalls": [
+     "一個 $x$ 只能對應一個 $y$",
+     "斜率是「縱差 ÷ 橫差」，不能反過來",
+     "$y=ax+b$ 中 $b$ 是截距，不是斜率"
+    ],
+    "footer": "斜率看傾斜，截距看起點。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-3-1": {
+   "unitId": "8B-3-1",
+   "volume": "第四冊",
+   "chapter": "第3章 三角形的基本性質",
+   "section": "3-1",
+   "title": "內角與外角",
+   "card": {
+    "unitTitle": "內角與外角",
+    "title": "內角與外角",
+    "subtitle": "多邊形的內角和、外角和",
+    "banner": [
+     "三角形內角和是 $180^\\circ$",
+     "$n$ 邊形內角和：$(n-2)\\times180^\\circ$；外角和 $360^\\circ$"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "三角形",
+      "rule": "三角形三個內角的和是 $180^\\circ$",
+      "example": "兩角 $50^\\circ$、$60^\\circ$：第三角 $70^\\circ$",
+      "tag": "內角和"
+     },
+     {
+      "type": "rule",
+      "heading": "三角形外角",
+      "rule": "外角＝不相鄰兩個內角的和",
+      "example": "內角 $50^\\circ$、$60^\\circ$ → 外角 $110^\\circ$",
+      "tag": "外角"
+     },
+     {
+      "type": "rule",
+      "heading": "多邊形內角和",
+      "rule": "$n$ 邊形內角和＝$(n-2)\\times180^\\circ$",
+      "example": "六邊形：$(6-2)\\times180^\\circ=720^\\circ$",
+      "tag": "內角和"
+     },
+     {
+      "type": "rule",
+      "heading": "外角和",
+      "rule": "任何多邊形的外角和都是 $360^\\circ$",
+      "example": "正五邊形一個外角：$360^\\circ\\div5=72^\\circ$",
+      "tag": "外角和"
+     },
+     {
+      "type": "compare",
+      "heading": "內角和 vs 外角和",
+      "left": {
+       "expr": "內角和 $(n-2)\\times180^\\circ$",
+       "note": "邊數越多越大"
+      },
+      "right": {
+       "expr": "外角和 $360^\\circ$",
+       "note": "不管幾邊形都一樣"
+      },
+      "reason": "外角和和邊數無關"
+     }
+    ],
+    "pitfalls": [
+     "內角和是 $(n-2)$ 倍，不是 $n$ 倍",
+     "外角要「每個頂點取一個」",
+     "正多邊形才能用外角和除以邊數"
+    ],
+    "footer": "每個頂點：內角＋外角＝$180^\\circ$。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-3-2": {
+   "unitId": "8B-3-2",
+   "volume": "第四冊",
+   "chapter": "第3章 三角形的基本性質",
+   "section": "3-2",
+   "title": "基本的尺規作圖",
+   "card": {
+    "unitTitle": "基本的尺規作圖",
+    "title": "基本尺規作圖",
+    "subtitle": "只用沒有刻度的直尺和圓規",
+    "banner": [
+     "尺規作圖：只用沒有刻度的直尺和圓規",
+     "圓規的用途：複製相等的長度"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "作等長線段",
+      "rule": "用圓規量出長度，再在直線上截取",
+      "example": "作 $CD=AB$：量 $AB$，以 $C$ 為圓心畫弧",
+      "tag": "等長"
+     },
+     {
+      "type": "rule",
+      "heading": "作中垂線",
+      "rule": "以 $A$、$B$ 為圓心，用同樣的半徑畫弧",
+      "example": "兩弧交於 $P$、$Q$，直線 $PQ$ 就是中垂線",
+      "tag": "中垂線"
+     },
+     {
+      "type": "rule",
+      "heading": "作角平分線",
+      "rule": "以頂點畫弧，再以兩個交點畫等圓弧",
+      "example": "兩邊交於 $B$、$C$，弧交於 $D$，射線 $AD$ 平分角",
+      "tag": "角平分線"
+     },
+     {
+      "type": "rule",
+      "heading": "作垂線",
+      "rule": "先在直線上畫弧得兩點，再作這兩點的中垂線",
+      "example": "中垂線與直線的交點就是垂足",
+      "tag": "作垂線"
+     },
+     {
+      "type": "compare",
+      "heading": "半徑要夠大",
+      "left": {
+       "expr": "半徑太小",
+       "note": "兩弧不相交，作不出來"
+      },
+      "right": {
+       "expr": "半徑大於 $AB$ 的一半",
+       "note": "兩弧才會相交"
+      },
+      "reason": "畫中垂線時，兩弧一定要相交"
+     }
+    ],
+    "pitfalls": [
+     "直尺沒有刻度，不能量長度",
+     "兩次畫弧的半徑要一樣",
+     "作圖的痕跡要留著，不要擦掉"
+    ],
+    "footer": "圓規的作用：複製長度。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-3-3": {
+   "unitId": "8B-3-3",
+   "volume": "第四冊",
+   "chapter": "第3章 三角形的基本性質",
+   "section": "3-3",
+   "title": "三角形的全等性質",
+   "card": {
+    "unitTitle": "三角形的全等性質",
+    "title": "三角形的全等性質",
+    "subtitle": "全等：形狀大小都一樣",
+    "banner": [
+     "全等：形狀、大小都一樣，能完全重疊",
+     "判定：SSS、SAS、ASA、AAS、RHS"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "SSS",
+      "rule": "三邊對應相等",
+      "example": "$AB=DE$、$BC=EF$、$CA=FD$ → 全等",
+      "tag": "SSS"
+     },
+     {
+      "type": "rule",
+      "heading": "SAS",
+      "rule": "兩邊和「夾角」對應相等",
+      "example": "$AB=DE$、$\\angle B=\\angle E$、$BC=EF$",
+      "tag": "SAS"
+     },
+     {
+      "type": "rule",
+      "heading": "ASA／AAS",
+      "rule": "兩角和一邊對應相等",
+      "example": "兩角夾一邊（ASA），或兩角加一個非夾邊（AAS）",
+      "tag": "ASA／AAS"
+     },
+     {
+      "type": "rule",
+      "heading": "RHS",
+      "rule": "直角三角形：斜邊和一股對應相等",
+      "example": "$\\angle C=\\angle F=90^\\circ$、$AB=DE$、$AC=DF$",
+      "tag": "RHS"
+     },
+     {
+      "type": "compare",
+      "heading": "夾角 vs 非夾角",
+      "left": {
+       "expr": "SSA",
+       "note": "兩邊和「非夾角」：不能判定"
+      },
+      "right": {
+       "expr": "SAS",
+       "note": "兩邊和「夾角」：可以判定"
+      },
+      "reason": "角一定要在兩邊中間"
+     }
+    ],
+    "pitfalls": [
+     "AAA（三個角）不能判定全等，只能相似",
+     "SSA 不行（直角三角形的 RHS 除外）",
+     "對應頂點要照順序寫對"
+    ],
+    "footer": "先找對應的邊和角，再選判定法。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-3-4": {
+   "unitId": "8B-3-4",
+   "volume": "第四冊",
+   "chapter": "第3章 三角形的基本性質",
+   "section": "3-4",
+   "title": "中垂線與角平分線性質",
+   "card": {
+    "unitTitle": "中垂線與角平分線性質",
+    "title": "中垂線與角平分線",
+    "subtitle": "等距：中垂線管兩點、角平分線管兩邊",
+    "banner": [
+     "中垂線上的點，到線段兩端等距",
+     "角平分線上的點，到角的兩邊等距"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "中垂線性質",
+      "rule": "$P$ 在 $AB$ 的中垂線上 $\\Rightarrow PA=PB$",
+      "example": "$PA=5$，則 $PB=5$",
+      "tag": "中垂線"
+     },
+     {
+      "type": "rule",
+      "heading": "逆性質",
+      "rule": "$PA=PB\\Rightarrow P$ 在 $AB$ 的中垂線上",
+      "example": "到 $A$、$B$ 等距的點，都在中垂線上",
+      "tag": "逆性質"
+     },
+     {
+      "type": "rule",
+      "heading": "角平分線性質",
+      "rule": "角平分線上的點，到兩邊的垂直距離相等",
+      "example": "$P$ 到兩邊的距離都是 3",
+      "tag": "角平分線"
+     },
+     {
+      "type": "compare",
+      "heading": "兩種等距",
+      "left": {
+       "expr": "中垂線",
+       "note": "對線段：兩端點等距"
+      },
+      "right": {
+       "expr": "角平分線",
+       "note": "對角：兩邊等距"
+      },
+      "reason": "一個管「兩點」，一個管「兩邊」"
+     },
+     {
+      "type": "rule",
+      "heading": "應用",
+      "rule": "要找到兩端點等距的位置，就作中垂線",
+      "example": "兩村莊到水井一樣遠 → 水井在中垂線上",
+      "tag": "應用"
+     }
+    ],
+    "pitfalls": [
+     "角平分線的距離是「垂直」距離",
+     "中垂線既垂直又平分",
+     "性質和逆性質都要記得"
+    ],
+    "footer": "等距，就想中垂線或角平分線。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-3-5": {
+   "unitId": "8B-3-5",
+   "volume": "第四冊",
+   "chapter": "第3章 三角形的基本性質",
+   "section": "3-5",
+   "title": "三角形的邊角關係",
+   "card": {
+    "unitTitle": "三角形的邊角關係",
+    "title": "三角形的邊角關係",
+    "subtitle": "大邊對大角、兩邊和大於第三邊",
+    "banner": [
+     "大邊對大角，大角對大邊",
+     "兩邊和大於第三邊；兩邊差小於第三邊"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "邊與角",
+      "rule": "三角形中，邊越長，對面的角越大",
+      "example": "$a>b\\Rightarrow\\angle A>\\angle B$",
+      "tag": "邊角"
+     },
+     {
+      "type": "rule",
+      "heading": "三邊關係",
+      "rule": "任兩邊的和要大於第三邊",
+      "example": "$3,4,8$：$3+4<8$，不能圍成三角形",
+      "tag": "三邊關係"
+     },
+     {
+      "type": "rule",
+      "heading": "第三邊範圍",
+      "rule": "$|a-b|<c<a+b$",
+      "example": "兩邊 5、9：$4<c<14$",
+      "tag": "範圍"
+     },
+     {
+      "type": "compare",
+      "heading": "等於也不行",
+      "left": {
+       "expr": "$3,4,5$",
+       "note": "$3+4>5$：可以"
+      },
+      "right": {
+       "expr": "$3,4,7$",
+       "note": "$3+4=7$：不行（變成一條線）"
+      },
+      "reason": "一定要「大於」，等於也不行"
+     },
+     {
+      "type": "rule",
+      "heading": "判斷角的類型",
+      "rule": "最長邊 $c$：$c^2>a^2+b^2$ 鈍角，$<$ 銳角",
+      "example": "$4,5,7$：$49>16+25$，鈍角三角形",
+      "tag": "角的類型"
+     }
+    ],
+    "pitfalls": [
+     "要檢查每兩邊的和都大於第三邊",
+     "只要檢查「較短兩邊的和」大於最長邊",
+     "兩邊相等，對面的角也相等"
+    ],
+    "footer": "最長邊對最大角。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-4-1": {
+   "unitId": "8B-4-1",
+   "volume": "第四冊",
+   "chapter": "第4章 平行與四邊形",
+   "section": "4-1",
+   "title": "平行線與截角性質",
+   "card": {
+    "unitTitle": "平行線與截角性質",
+    "title": "平行線與截角",
+    "subtitle": "平行線，角的關係才成立",
+    "banner": [
+     "兩平行線被截線截出：同位角相等",
+     "內錯角相等；同側內角互補（和 $180^\\circ$）"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "同位角",
+      "rule": "平行線的同位角相等",
+      "example": "同位角 $\\angle1=\\angle2=70^\\circ$",
+      "tag": "同位角"
+     },
+     {
+      "type": "rule",
+      "heading": "內錯角",
+      "rule": "平行線的內錯角相等",
+      "example": "內錯角 $\\angle3=\\angle4=55^\\circ$",
+      "tag": "內錯角"
+     },
+     {
+      "type": "rule",
+      "heading": "同側內角",
+      "rule": "平行線的同側內角互補：和是 $180^\\circ$",
+      "example": "一個 $110^\\circ$，另一個是 $70^\\circ$",
+      "tag": "同側內角"
+     },
+     {
+      "type": "compare",
+      "heading": "有沒有平行",
+      "left": {
+       "expr": "兩線平行",
+       "note": "同位角、內錯角相等"
+      },
+      "right": {
+       "expr": "兩線不平行",
+       "note": "這些角不一定相等"
+      },
+      "reason": "要先有平行，角的關係才成立"
+     },
+     {
+      "type": "rule",
+      "heading": "判定平行",
+      "rule": "反過來：同位角（或內錯角）相等，兩線平行",
+      "example": "同位角都是 $80^\\circ$ → 兩線平行",
+      "tag": "判定平行"
+     }
+    ],
+    "pitfalls": [
+     "同位角相等的前提是「兩線平行」",
+     "同側內角是「互補」，不是相等",
+     "先找出哪一條是截線"
+    ],
+    "footer": "平行 → 角相等；角相等 → 平行。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-4-2": {
+   "unitId": "8B-4-2",
+   "volume": "第四冊",
+   "chapter": "第4章 平行與四邊形",
+   "section": "4-2",
+   "title": "平行四邊形",
+   "card": {
+    "unitTitle": "平行四邊形",
+    "title": "平行四邊形",
+    "subtitle": "對邊、對角、對角線三個性質",
+    "banner": [
+     "平行四邊形：兩雙對邊分別平行",
+     "性質：對邊等長、對角相等、對角線互相平分"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "對邊",
+      "rule": "對邊平行且相等",
+      "example": "$AB=CD$、$AD=BC$",
+      "tag": "對邊"
+     },
+     {
+      "type": "rule",
+      "heading": "角",
+      "rule": "對角相等；鄰角互補（和 $180^\\circ$）",
+      "example": "一角 $65^\\circ$，鄰角 $115^\\circ$",
+      "tag": "角"
+     },
+     {
+      "type": "rule",
+      "heading": "對角線",
+      "rule": "兩條對角線互相平分",
+      "example": "交點是兩條對角線的中點",
+      "tag": "對角線"
+     },
+     {
+      "type": "rule",
+      "heading": "判定",
+      "rule": "一雙對邊平行且相等",
+      "example": "$AB\\parallel CD$ 且 $AB=CD$ → 平行四邊形",
+      "tag": "判定"
+     },
+     {
+      "type": "compare",
+      "heading": "對角線",
+      "left": {
+       "expr": "互相平分",
+       "note": "每個平行四邊形都有"
+      },
+      "right": {
+       "expr": "長度相等",
+       "note": "矩形才有"
+      },
+      "reason": "一般平行四邊形的對角線不一定等長"
+     }
+    ],
+    "pitfalls": [
+     "只有一雙對邊平行，是梯形",
+     "鄰角互補，不是相等",
+     "對角線互相平分，但不一定垂直"
+    ],
+    "footer": "對邊、對角、對角線，三個性質都要記。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8B-4-3": {
+   "unitId": "8B-4-3",
+   "volume": "第四冊",
+   "chapter": "第4章 平行與四邊形",
+   "section": "4-3",
+   "title": "特殊四邊形",
+   "card": {
+    "unitTitle": "特殊四邊形",
+    "title": "特殊四邊形",
+    "subtitle": "從平行四邊形往下加條件",
+    "banner": [
+     "矩形：四個角都是直角",
+     "菱形：四邊等長；正方形：兩者都是"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "矩形",
+      "rule": "矩形：平行四邊形＋一個直角，對角線等長",
+      "example": "對角線 $AC=BD$",
+      "tag": "矩形"
+     },
+     {
+      "type": "rule",
+      "heading": "菱形",
+      "rule": "菱形：四邊等長，對角線互相垂直平分",
+      "example": "對角線 6、8：邊長 $\\sqrt{3^2+4^2}=5$",
+      "tag": "菱形"
+     },
+     {
+      "type": "rule",
+      "heading": "正方形",
+      "rule": "正方形：四邊等長、四個角都是直角",
+      "example": "對角線等長，且互相垂直平分",
+      "tag": "正方形"
+     },
+     {
+      "type": "rule",
+      "heading": "梯形",
+      "rule": "梯形：只有一雙對邊平行",
+      "example": "等腰梯形：兩腰等長，底角相等",
+      "tag": "梯形"
+     },
+     {
+      "type": "compare",
+      "heading": "矩形 vs 菱形",
+      "left": {
+       "expr": "矩形",
+       "note": "對角線等長，不一定垂直"
+      },
+      "right": {
+       "expr": "菱形",
+       "note": "對角線垂直，不一定等長"
+      },
+      "reason": "正方形兩個性質都有"
+     }
+    ],
+    "pitfalls": [
+     "菱形四邊等長，但角不一定是直角",
+     "矩形對邊等長，但鄰邊不一定相等",
+     "正方形既是矩形，也是菱形"
+    ],
+    "footer": "從平行四邊形往下加條件。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9A-1-1": {
+   "unitId": "9A-1-1",
+   "volume": "第五冊",
+   "chapter": "第1章 相似形與三角比",
+   "section": "1-1",
+   "title": "連比",
+   "card": {
+    "unitTitle": "連比",
+    "title": "連比",
+    "subtitle": "先把共同項調成一樣",
+    "banner": [
+     "連比 $a:b:c$：三個量一起比",
+     "兩個比有共同項時，先讓共同項一樣"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "化簡",
+      "rule": "各項同乘或同除同一個數",
+      "example": "$4:6:10=2:3:5$（同除以 2）",
+      "tag": "化簡"
+     },
+     {
+      "type": "rule",
+      "heading": "合併兩個比",
+      "rule": "$a:b=2:3$、$b:c=4:5$：先讓 $b$ 一樣",
+      "example": "$b$ 取 3、4 的最小公倍數 12：$8:12:15$",
+      "tag": "合併"
+     },
+     {
+      "type": "rule",
+      "heading": "按比分配",
+      "rule": "總量 ÷ 總份數 ＝ 一份",
+      "example": "$120$ 分成 $2:3:5$：一份 12 → $24,36,60$",
+      "tag": "分配"
+     },
+     {
+      "type": "compare",
+      "heading": "共同項",
+      "left": {
+       "expr": "$2:3$、$3:5$",
+       "note": "$b$ 都是 3 → 直接 $2:3:5$"
+      },
+      "right": {
+       "expr": "$2:3$、$4:5$",
+       "note": "$b$ 是 3 和 4 → 要先調整"
+      },
+      "reason": "共同項要先調成一樣的數"
+     }
+    ],
+    "pitfalls": [
+     "共同項不同時，不能直接接起來",
+     "連比的每一項都要同乘",
+     "分配後，幾份的和要等於總量"
+    ],
+    "footer": "找共同項，再接起來。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9A-1-2": {
+   "unitId": "9A-1-2",
+   "volume": "第五冊",
+   "chapter": "第1章 相似形與三角比",
+   "section": "1-2",
+   "title": "比例線段",
+   "card": {
+    "unitTitle": "比例線段",
+    "title": "比例線段",
+    "subtitle": "平行線截出成比例的線段",
+    "banner": [
+     "平行線截出的線段成比例：$\\frac{AD}{DB}=\\frac{AE}{EC}$",
+     "反過來也成立：成比例，就平行"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "平行截比例",
+      "rule": "$DE\\parallel BC\\Rightarrow\\frac{AD}{AB}=\\frac{AE}{AC}$",
+      "example": "$AD=2,AB=6,AC=9$ → $AE=3$",
+      "tag": "平行截比例"
+     },
+     {
+      "type": "rule",
+      "heading": "分段比",
+      "rule": "$\\frac{AD}{DB}=\\frac{AE}{EC}$",
+      "example": "$AD:DB=1:2$，$AE=4$ → $EC=8$",
+      "tag": "分段比"
+     },
+     {
+      "type": "rule",
+      "heading": "角平分線比例",
+      "rule": "內角平分線：$\\frac{AB}{AC}=\\frac{BD}{DC}$",
+      "example": "$AB=6,AC=9,BC=10$：$BD=4$",
+      "tag": "角平分線"
+     },
+     {
+      "type": "rule",
+      "heading": "判定平行",
+      "rule": "$\\frac{AD}{DB}=\\frac{AE}{EC}\\Rightarrow DE\\parallel BC$",
+      "example": "$\\frac36=\\frac24$ → $DE\\parallel BC$",
+      "tag": "判定平行"
+     },
+     {
+      "type": "compare",
+      "heading": "比的對應",
+      "left": {
+       "expr": "$\\frac{AD}{AB}$",
+       "note": "小段 ÷ 全長"
+      },
+      "right": {
+       "expr": "$\\frac{AD}{DB}$",
+       "note": "小段 ÷ 另一小段"
+      },
+      "reason": "全長對全長、小段對小段，不能混"
+     }
+    ],
+    "pitfalls": [
+     "「全長對全長、小段對小段」不能混",
+     "先確認平行線的位置",
+     "角平分線：兩邊的比 ＝ 對邊分段的比"
+    ],
+    "footer": "先找平行線，再列比例。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9A-1-3": {
+   "unitId": "9A-1-3",
+   "volume": "第五冊",
+   "chapter": "第1章 相似形與三角比",
+   "section": "1-3",
+   "title": "相似多邊形",
+   "card": {
+    "unitTitle": "相似多邊形",
+    "title": "相似多邊形",
+    "subtitle": "長度一次方、面積二次方",
+    "banner": [
+     "相似：形狀相同、大小可以不同",
+     "對應角相等、對應邊成比例（比值叫相似比）"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "相似比",
+      "rule": "相似比＝對應邊長的比",
+      "example": "邊 3 和 6：相似比 $1:2$",
+      "tag": "相似比"
+     },
+     {
+      "type": "rule",
+      "heading": "周長比",
+      "rule": "周長比＝相似比",
+      "example": "相似比 $2:3$，周長比也是 $2:3$",
+      "tag": "周長比"
+     },
+     {
+      "type": "rule",
+      "heading": "面積比",
+      "rule": "面積比＝相似比的平方",
+      "example": "相似比 $2:3$ → 面積比 $4:9$",
+      "tag": "面積比"
+     },
+     {
+      "type": "rule",
+      "heading": "體積比",
+      "rule": "體積比＝相似比的立方",
+      "example": "相似比 $1:2$ → 體積比 $1:8$",
+      "tag": "體積比"
+     },
+     {
+      "type": "compare",
+      "heading": "周長 vs 面積",
+      "left": {
+       "expr": "周長比 $2:3$",
+       "note": "和相似比一樣"
+      },
+      "right": {
+       "expr": "面積比 $4:9$",
+       "note": "相似比的平方"
+      },
+      "reason": "長度是一次方，面積是二次方"
+     }
+    ],
+    "pitfalls": [
+     "面積比不是相似比",
+     "要先對準對應的頂點",
+     "角相等、邊成比例，兩個都要"
+    ],
+    "footer": "長度一次方、面積二次方、體積三次方。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9A-1-4": {
+   "unitId": "9A-1-4",
+   "volume": "第五冊",
+   "chapter": "第1章 相似形與三角比",
+   "section": "1-4",
+   "title": "相似三角形的應用與三角比",
+   "card": {
+    "unitTitle": "相似三角形的應用與三角比",
+    "title": "相似三角形與三角比",
+    "subtitle": "相似的應用；sin、cos、tan",
+    "banner": [
+     "相似三角形判定：AA、SAS、SSS",
+     "直角三角形的三角比：sin、cos、tan"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "AA 相似",
+      "rule": "兩個角對應相等，就相似",
+      "example": "$\\angle A=\\angle D$、$\\angle B=\\angle E$ → 相似",
+      "tag": "AA"
+     },
+     {
+      "type": "rule",
+      "heading": "三角比",
+      "rule": "sin＝對邊÷斜邊；cos＝鄰邊÷斜邊；tan＝對邊÷鄰邊",
+      "example": "3,4,5：$\\sin A=\\frac35$，$\\tan A=\\frac34$",
+      "tag": "三角比"
+     },
+     {
+      "type": "rule",
+      "heading": "特殊角",
+      "rule": "$\\sin30^\\circ=\\cos60^\\circ=\\frac12$，$\\tan45^\\circ=1$",
+      "example": "$\\sin30^\\circ=\\cos60^\\circ$（兩角互餘）",
+      "tag": "特殊角"
+     },
+     {
+      "type": "rule",
+      "heading": "影子問題",
+      "rule": "同一時間，影長和物高成比例",
+      "example": "人高 1.6、影長 2；樹影 10 → 樹高 8",
+      "tag": "影長"
+     },
+     {
+      "type": "compare",
+      "heading": "sin vs cos",
+      "left": {
+       "expr": "$\\sin A=\\frac35$",
+       "note": "對邊 ÷ 斜邊"
+      },
+      "right": {
+       "expr": "$\\cos A=\\frac45$",
+       "note": "鄰邊 ÷ 斜邊"
+      },
+      "reason": "同一個角，sin 和 cos 的分子不同"
+     }
+    ],
+    "pitfalls": [
+     "要先確認是哪個角的對邊、鄰邊",
+     "斜邊永遠是最長的邊",
+     "$\\tan$ 不用斜邊"
+    ],
+    "footer": "記法：對斜 sin、鄰斜 cos、對鄰 tan。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9A-2-1": {
+   "unitId": "9A-2-1",
+   "volume": "第五冊",
+   "chapter": "第2章 圓形",
+   "section": "2-1",
+   "title": "點、線、圓",
+   "card": {
+    "unitTitle": "點、線、圓",
+    "title": "點、線、圓",
+    "subtitle": "弦、切線與圓心的關係",
+    "banner": [
+     "圓：到圓心等距的所有點",
+     "弦、弧、切線、割線，各有不同的名字"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "弦心距",
+      "rule": "圓心到弦的距離，垂直平分弦",
+      "example": "半徑 5、弦心距 3：弦長 $2\\sqrt{5^2-3^2}=8$",
+      "tag": "弦心距"
+     },
+     {
+      "type": "rule",
+      "heading": "切線",
+      "rule": "切線垂直於過切點的半徑",
+      "example": "切點 $T$：$OT\\perp$ 切線",
+      "tag": "切線"
+     },
+     {
+      "type": "rule",
+      "heading": "切線長",
+      "rule": "圓外一點到圓的兩條切線段等長",
+      "example": "$PA=PB=7$",
+      "tag": "切線長"
+     },
+     {
+      "type": "rule",
+      "heading": "點與圓",
+      "rule": "$d<r$ 圓內、$d=r$ 圓上、$d>r$ 圓外",
+      "example": "$r=5,d=7$：點在圓外",
+      "tag": "點與圓"
+     },
+     {
+      "type": "compare",
+      "heading": "割線 vs 切線",
+      "left": {
+       "expr": "割線",
+       "note": "穿過圓，交兩個點"
+      },
+      "right": {
+       "expr": "切線",
+       "note": "只碰圓一個點"
+      },
+      "reason": "割線交兩點，切線只交一點"
+     }
+    ],
+    "pitfalls": [
+     "弦心距要「垂直」量",
+     "切線和半徑垂直（$90^\\circ$）",
+     "直徑是最長的弦"
+    ],
+    "footer": "圓的問題，先連半徑。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9A-2-2": {
+   "unitId": "9A-2-2",
+   "volume": "第五冊",
+   "chapter": "第2章 圓形",
+   "section": "2-2",
+   "title": "圓心角與圓周角",
+   "card": {
+    "unitTitle": "圓心角與圓周角",
+    "title": "圓心角與圓周角",
+    "subtitle": "圓周角是同弧圓心角的一半",
+    "banner": [
+     "圓心角：頂點在圓心",
+     "圓周角：頂點在圓上；是同弧圓心角的一半"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "圓周角",
+      "rule": "圓周角＝同弧所對圓心角的一半",
+      "example": "圓心角 $100^\\circ$ → 圓周角 $50^\\circ$",
+      "tag": "圓周角"
+     },
+     {
+      "type": "rule",
+      "heading": "同弧",
+      "rule": "同弧所對的圓周角都相等",
+      "example": "同一段弧上的圓周角都是 $40^\\circ$",
+      "tag": "同弧"
+     },
+     {
+      "type": "rule",
+      "heading": "半圓角",
+      "rule": "直徑所對的圓周角是 $90^\\circ$",
+      "example": "$AB$ 是直徑，$C$ 在圓上 → $\\angle ACB=90^\\circ$",
+      "tag": "半圓角"
+     },
+     {
+      "type": "rule",
+      "heading": "內接四邊形",
+      "rule": "圓內接四邊形：對角互補（和 $180^\\circ$）",
+      "example": "一角 $80^\\circ$，對角 $100^\\circ$",
+      "tag": "內接四邊形"
+     },
+     {
+      "type": "compare",
+      "heading": "圓心角 vs 圓周角",
+      "left": {
+       "expr": "圓心角 $80^\\circ$",
+       "note": "頂點在圓心"
+      },
+      "right": {
+       "expr": "圓周角 $40^\\circ$",
+       "note": "同一條弧，頂點在圓上"
+      },
+      "reason": "圓周角是圓心角的一半"
+     }
+    ],
+    "pitfalls": [
+     "要先確認是「同一條弧」",
+     "圓周角是圓心角的一半，不是兩倍",
+     "圓內接四邊形是「對角」互補，不是鄰角"
+    ],
+    "footer": "看到圓周角，先找它對的弧。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9A-3-1": {
+   "unitId": "9A-3-1",
+   "volume": "第五冊",
+   "chapter": "第3章 推理證明與三角形的心",
+   "section": "3-1",
+   "title": "推理證明",
+   "card": {
+    "unitTitle": "推理證明",
+    "title": "推理證明",
+    "subtitle": "每一步都要有根據",
+    "banner": [
+     "證明：從已知出發，一步一步推到結論",
+     "每一步都要有理由"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "格式",
+      "rule": "寫出：已知、求證、證明（每步附理由）",
+      "example": "已知 $AB=AC$；求證 $\\angle B=\\angle C$",
+      "tag": "格式"
+     },
+     {
+      "type": "rule",
+      "heading": "理由",
+      "rule": "理由可以是：定義、公理、已證的定理",
+      "example": "「三角形內角和 $180^\\circ$」可以直接用",
+      "tag": "理由"
+     },
+     {
+      "type": "rule",
+      "heading": "全等證明",
+      "rule": "要證邊或角相等，常先證兩三角形全等",
+      "example": "$D$ 是 $BC$ 中點：$\\triangle ABD\\cong\\triangle ACD$（SSS）",
+      "tag": "全等"
+     },
+     {
+      "type": "rule",
+      "heading": "逆敘述",
+      "rule": "「若 $p$ 則 $q$」成立，逆敘述不一定成立",
+      "example": "「正方形是矩形」對；「矩形是正方形」不對",
+      "tag": "逆敘述"
+     },
+     {
+      "type": "compare",
+      "heading": "看起來 vs 有根據",
+      "left": {
+       "expr": "「看起來相等」",
+       "note": "不能當理由"
+      },
+      "right": {
+       "expr": "「全等的對應角相等」",
+       "note": "有根據，可以寫"
+      },
+      "reason": "證明不能靠眼睛判斷"
+     }
+    ],
+    "pitfalls": [
+     "不能用圖「看起來」當理由",
+     "要證的結論不能拿來當已知",
+     "每一步都要寫清楚根據"
+    ],
+    "footer": "每一步都問自己：根據什麼？"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9A-3-2": {
+   "unitId": "9A-3-2",
+   "volume": "第五冊",
+   "chapter": "第3章 推理證明與三角形的心",
+   "section": "3-2",
+   "title": "三角形的心",
+   "card": {
+    "unitTitle": "三角形的心",
+    "title": "三角形的心",
+    "subtitle": "外心、內心、重心",
+    "banner": [
+     "外心：中垂線交點；內心：角平分線交點",
+     "重心：中線交點，分中線成 2:1"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "外心",
+      "rule": "三邊中垂線的交點，到三個頂點等距",
+      "example": "是外接圓的圓心；直角三角形的外心在斜邊中點",
+      "tag": "外心"
+     },
+     {
+      "type": "rule",
+      "heading": "內心",
+      "rule": "三條角平分線的交點，到三邊等距",
+      "example": "是內切圓的圓心，一定在三角形內部",
+      "tag": "內心"
+     },
+     {
+      "type": "rule",
+      "heading": "重心",
+      "rule": "三條中線的交點，分每條中線成 $2:1$",
+      "example": "中線長 9：重心到頂點 6、到邊 3",
+      "tag": "重心"
+     },
+     {
+      "type": "rule",
+      "heading": "內切圓半徑",
+      "rule": "面積＝$\\frac12\\times$ 周長 $\\times r$",
+      "example": "邊 3,4,5：$6=\\frac12\\times12\\times r$，$r=1$",
+      "tag": "內切圓"
+     },
+     {
+      "type": "compare",
+      "heading": "位置",
+      "left": {
+       "expr": "外心",
+       "note": "鈍角三角形時在三角形外面"
+      },
+      "right": {
+       "expr": "內心、重心",
+       "note": "一定在三角形內部"
+      },
+      "reason": "外心位置看是銳角、直角還是鈍角"
+     }
+    ],
+    "pitfalls": [
+     "外心看「中垂線」，內心看「角平分線」",
+     "重心分中線是 $2:1$，靠頂點的那段是 2",
+     "直角三角形的外心在斜邊中點"
+    ],
+    "footer": "名字對應：外中垂、內角平、重中線。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9B-1-1": {
+   "unitId": "9B-1-1",
+   "volume": "第六冊",
+   "chapter": "第1章 二次函數",
+   "section": "1-1",
+   "title": "基本二次函數圖形",
+   "card": {
+    "unitTitle": "基本二次函數圖形",
+    "title": "基本二次函數圖形",
+    "subtitle": "拋物線的開口與頂點",
+    "banner": [
+     "$y=ax^2$：圖形是拋物線，頂點在原點",
+     "$a>0$ 開口向上；$a<0$ 開口向下"
+    ],
+    "sections": [
+     {
+      "type": "figure",
+      "heading": "看圖",
+      "caption": "$y=x^2$：頂點 $(0,0)$，對稱軸是 $y$ 軸",
+      "figure": {
+       "kind": "function",
+       "fn": "quadratic",
+       "a": 1,
+       "b": 0,
+       "h": 0,
+       "k": 0,
+       "xmin": -3,
+       "xmax": 3,
+       "ymin": -1,
+       "ymax": 9,
+       "points": [
+        {
+         "x": 0,
+         "y": 0,
+         "label": "(0,0)"
+        },
+        {
+         "x": 2,
+         "y": 4,
+         "label": "(2,4)"
+        }
+       ]
+      }
+     },
+     {
+      "type": "rule",
+      "heading": "開口大小",
+      "rule": "$|a|$ 越大，開口越窄",
+      "example": "$y=3x^2$ 比 $y=x^2$ 窄",
+      "tag": "開口"
+     },
+     {
+      "type": "rule",
+      "heading": "頂點式",
+      "rule": "$y=a(x-h)^2+k$：頂點是 $(h,k)$",
+      "example": "$y=(x-2)^2+1$：頂點 $(2,1)$",
+      "tag": "頂點"
+     },
+     {
+      "type": "compare",
+      "heading": "左右平移",
+      "left": {
+       "expr": "$y=(x-2)^2$",
+       "note": "向右移 2"
+      },
+      "right": {
+       "expr": "$y=(x+2)^2$",
+       "note": "向左移 2"
+      },
+      "reason": "括號裡的符號和移動方向相反"
+     },
+     {
+      "type": "rule",
+      "heading": "對稱軸",
+      "rule": "對稱軸是直線 $x=h$",
+      "example": "$y=(x-2)^2+1$：對稱軸 $x=2$",
+      "tag": "對稱軸"
+     }
+    ],
+    "pitfalls": [
+     "$(x-2)$ 是向右移，不是向左",
+     "$k$ 是上下移：$k>0$ 向上",
+     "開口方向看 $a$ 的正負"
+    ],
+    "footer": "頂點 $(h,k)$，開口看 $a$。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9B-1-2": {
+   "unitId": "9B-1-2",
+   "volume": "第六冊",
+   "chapter": "第1章 二次函數",
+   "section": "1-2",
+   "title": "二次函數圖形與最大值、最小值",
+   "card": {
+    "unitTitle": "二次函數圖形與最大值、最小值",
+    "title": "二次函數的最大最小值",
+    "subtitle": "最值就在頂點",
+    "banner": [
+     "$a>0$：有最小值，在頂點",
+     "$a<0$：有最大值，在頂點"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "最值",
+      "rule": "$y=a(x-h)^2+k$：頂點 $(h,k)$，最值是 $k$",
+      "example": "$y=2(x-3)^2-5$：最小值 $-5$",
+      "tag": "最值"
+     },
+     {
+      "type": "rule",
+      "heading": "配方",
+      "rule": "一般式配方成頂點式",
+      "example": "$y=x^2-4x+7=(x-2)^2+3$，最小值 3",
+      "tag": "配方"
+     },
+     {
+      "type": "rule",
+      "heading": "頂點公式",
+      "rule": "頂點的 $x$ 坐標：$x=-\\frac{b}{2a}$",
+      "example": "$y=x^2-4x+7$：$x=2$，$y=3$",
+      "tag": "頂點公式"
+     },
+     {
+      "type": "rule",
+      "heading": "應用",
+      "rule": "面積、利潤最大：列出二次函數，求頂點",
+      "example": "$y=-x^2+6x$：$x=3$ 時最大值 9",
+      "tag": "應用"
+     },
+     {
+      "type": "compare",
+      "heading": "開口方向",
+      "left": {
+       "expr": "$a>0$",
+       "note": "開口向上：有最小值"
+      },
+      "right": {
+       "expr": "$a<0$",
+       "note": "開口向下：有最大值"
+      },
+      "reason": "頂點是最低點或最高點"
+     }
+    ],
+    "pitfalls": [
+     "最小值是 $k$，不是 $h$",
+     "$a<0$ 時沒有最小值",
+     "配方時，括號外要補回多加的數"
+    ],
+    "footer": "最大最小，就是頂點的 $y$。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9B-2-1": {
+   "unitId": "9B-2-1",
+   "volume": "第六冊",
+   "chapter": "第2章 統計與機率",
+   "section": "2-1",
+   "title": "四分位數與盒狀圖",
+   "card": {
+    "unitTitle": "四分位數與盒狀圖",
+    "title": "四分位數與盒狀圖",
+    "subtitle": "一半一半再一半",
+    "banner": [
+     "四分位數把排好的資料分成四等份",
+     "盒狀圖：最小值、$Q_1$、$Q_2$、$Q_3$、最大值"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "找法",
+      "rule": "排序 → 中位數 $Q_2$ → 下半取 $Q_1$、上半取 $Q_3$",
+      "example": "$1,3,5,7,9,11,13$：$Q_2=7$，$Q_1=3$，$Q_3=11$",
+      "tag": "找法"
+     },
+     {
+      "type": "rule",
+      "heading": "偶數個資料",
+      "rule": "從中間分成兩半，各取中位數",
+      "example": "$2,4,6,8$：$Q_1=3$，$Q_2=5$，$Q_3=7$",
+      "tag": "偶數個"
+     },
+     {
+      "type": "rule",
+      "heading": "四分位距",
+      "rule": "四分位距＝$Q_3-Q_1$",
+      "example": "$Q_1=3,Q_3=11$ → 四分位距 8",
+      "tag": "四分位距"
+     },
+     {
+      "type": "rule",
+      "heading": "盒狀圖",
+      "rule": "盒子是 $Q_1$ 到 $Q_3$，中間一條線是中位數",
+      "example": "盒子越長，中間的資料越分散",
+      "tag": "盒狀圖"
+     },
+     {
+      "type": "compare",
+      "heading": "全距 vs 四分位距",
+      "left": {
+       "expr": "全距",
+       "note": "最大值 − 最小值"
+      },
+      "right": {
+       "expr": "四分位距",
+       "note": "$Q_3-Q_1$，不受極端值影響"
+      },
+      "reason": "四分位距看中間 $50\\%$ 的資料"
+     }
+    ],
+    "pitfalls": [
+     "要先排序，再找四分位數",
+     "奇數個時，中位數不放進任何一半",
+     "盒子裡有 $50\\%$ 的資料，不是全部"
+    ],
+    "footer": "一半一半再一半。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9B-2-2": {
+   "unitId": "9B-2-2",
+   "volume": "第六冊",
+   "chapter": "第2章 統計與機率",
+   "section": "2-2",
+   "title": "機率",
+   "card": {
+    "unitTitle": "機率",
+    "title": "機率",
+    "subtitle": "先數全部，再數符合的",
+    "banner": [
+     "機率＝符合的情形數 ÷ 所有的情形數",
+     "機率在 0 到 1 之間"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "基本算法",
+      "rule": "每種情形出現的可能性要一樣",
+      "example": "擲一顆骰子，點數 $\\le2$：$\\frac26=\\frac13$",
+      "tag": "基本算法"
+     },
+     {
+      "type": "rule",
+      "heading": "互斥事件",
+      "rule": "不會同時發生：機率相加",
+      "example": "擲骰子「1 點或 6 點」：$\\frac16+\\frac16=\\frac13$",
+      "tag": "互斥"
+     },
+     {
+      "type": "rule",
+      "heading": "餘事件",
+      "rule": "不發生的機率＝$1-$發生的機率",
+      "example": "下雨機率 $0.3$，不下雨 $0.7$",
+      "tag": "餘事件"
+     },
+     {
+      "type": "rule",
+      "heading": "獨立事件",
+      "rule": "兩次互不影響：機率相乘",
+      "example": "擲兩次硬幣都正面：$\\frac12\\times\\frac12=\\frac14$",
+      "tag": "獨立事件"
+     },
+     {
+      "type": "compare",
+      "heading": "機率的範圍",
+      "left": {
+       "expr": "一定發生",
+       "note": "機率是 $1$"
+      },
+      "right": {
+       "expr": "不可能發生",
+       "note": "機率是 $0$"
+      },
+      "reason": "所有機率都在 $0$ 和 $1$ 之間"
+     }
+    ],
+    "pitfalls": [
+     "要先列出所有情形，不要漏掉",
+     "「或」（互斥）用加，「且」（獨立）用乘",
+     "機率不會大於 1"
+    ],
+    "footer": "先數全部，再數符合的。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9B-3-1": {
+   "unitId": "9B-3-1",
+   "volume": "第六冊",
+   "chapter": "第3章 立體圖形",
+   "section": "3-1",
+   "title": "角柱與圓柱",
+   "card": {
+    "unitTitle": "角柱與圓柱",
+    "title": "角柱與圓柱",
+    "subtitle": "柱體：底面積 × 高",
+    "banner": [
+     "體積 ＝ 底面積 × 高",
+     "表面積 ＝ 側面積 ＋ 兩個底面積"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "體積",
+      "rule": "角柱、圓柱：體積＝底面積×高",
+      "example": "底面積 12、高 5 → 體積 60",
+      "tag": "體積"
+     },
+     {
+      "type": "rule",
+      "heading": "圓柱",
+      "rule": "體積 $=\\pi r^2h$，側面積 $=2\\pi rh$",
+      "example": "$r=3,h=5$：體積 $45\\pi$",
+      "tag": "圓柱"
+     },
+     {
+      "type": "rule",
+      "heading": "側面展開",
+      "rule": "圓柱的側面展開是長方形，長是底圓周長",
+      "example": "$r=3$：長 $2\\pi\\times3=6\\pi$",
+      "tag": "側面展開"
+     },
+     {
+      "type": "rule",
+      "heading": "表面積",
+      "rule": "表面積＝側面積＋2×底面積",
+      "example": "$r=3,h=5$：$30\\pi+18\\pi=48\\pi$",
+      "tag": "表面積"
+     },
+     {
+      "type": "compare",
+      "heading": "表面積 vs 側面積",
+      "left": {
+       "expr": "表面積",
+       "note": "要加上下兩個底面"
+      },
+      "right": {
+       "expr": "側面積",
+       "note": "只算側面"
+      },
+      "reason": "表面積＝側面積＋兩個底面積"
+     }
+    ],
+    "pitfalls": [
+     "體積是「底面積」乘高，不是底邊",
+     "表面積別漏了上下兩個底",
+     "半徑和直徑別混：$r$ 是半徑"
+    ],
+    "footer": "柱體：底面積 × 高。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "9B-3-2": {
+   "unitId": "9B-3-2",
+   "volume": "第六冊",
+   "chapter": "第3章 立體圖形",
+   "section": "3-2",
+   "title": "角錐與圓錐",
+   "card": {
+    "unitTitle": "角錐與圓錐",
+    "title": "角錐與圓錐",
+    "subtitle": "錐體是同底同高柱體的三分之一",
+    "banner": [
+     "錐體體積 $=\\frac13\\times$ 底面積 × 高",
+     "圓錐的側面展開是扇形"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "體積",
+      "rule": "錐體積＝$\\frac13$ × 底面積 × 高",
+      "example": "底面積 12、高 5：$\\frac13\\times12\\times5=20$",
+      "tag": "體積"
+     },
+     {
+      "type": "rule",
+      "heading": "圓錐",
+      "rule": "圓錐體積 $=\\frac13\\pi r^2h$",
+      "example": "$r=3,h=4$：$\\frac13\\times9\\pi\\times4=12\\pi$",
+      "tag": "圓錐"
+     },
+     {
+      "type": "rule",
+      "heading": "斜高",
+      "rule": "斜高 $l=\\sqrt{r^2+h^2}$（畢氏定理）",
+      "example": "$r=3,h=4$：$l=5$",
+      "tag": "斜高"
+     },
+     {
+      "type": "rule",
+      "heading": "側面積",
+      "rule": "圓錐側面積＝$\\pi rl$",
+      "example": "$r=3,l=5$：$15\\pi$",
+      "tag": "側面積"
+     },
+     {
+      "type": "compare",
+      "heading": "高 vs 斜高",
+      "left": {
+       "expr": "高 $h$",
+       "note": "頂點到底面的垂直距離"
+      },
+      "right": {
+       "expr": "斜高 $l$",
+       "note": "頂點沿側面到底圓周"
+      },
+      "reason": "體積用高，側面積用斜高"
+     }
+    ],
+    "pitfalls": [
+     "錐體積別忘了乘 $\\frac13$",
+     "體積用「高」，側面積用「斜高」",
+     "斜高比高長"
+    ],
+    "footer": "錐體 ＝ 同底同高柱體的三分之一。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
   }
  }
 }
