@@ -28,8 +28,11 @@ def chat_message(action: str, message: str, stuck_step: Optional[str]) -> str:
     return "\n".join(p for p in parts if p)
 
 
-def chat_context(problem_text: str, history_summary: str, description: Optional[str] = None) -> str:
+def chat_context(problem_text: str, history_summary: str, description: Optional[str] = None,
+                 has_files: bool = False) -> str:
     ctx = f"【本題】{problem_text}"
+    if has_files and "題目在附件中" not in problem_text:
+        ctx += "\n（附件照片裡可能還有別的題目，只討論【本題】這一題）"
     if description:
         ctx += f"\n【學生說自己卡在】{description}"
     if history_summary:

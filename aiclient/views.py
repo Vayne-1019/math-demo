@@ -72,11 +72,17 @@ def problem_chat(request, problem_id):
     if used >= settings.AI_DAILY_CALL_LIMIT:
         raise ApiException("RATE_LIMITED", "今天的 AI 使用次數已達上限")
 
+    from .reading import assist_state, solution_unlock_after
+
+    if req.action == "SOLUTION" and not assist_state(problem)["solutionUnlocked"]:
+        raise ApiException("VALIDATION", f"先試著拿提示或追問 {solution_unlock_after()} 次，再看詳解喔")
+
     client = get_ai_client()
     # 查詢條件一定含 student 與 problem（不跨學生共用）
     conv = AiConversation.objects.filter(student_id=user.id, problem_id=problem.id,
                                          mode=getattr(client, "conv_mode", client.mode)).first()
-    context = prompts.chat_context(problem.question_text, _history_summary(user.id), problem.description)
+    context = prompts.chat_context(problem.question_text, _history_summary(user.id), problem.description,
+                                  has_files=problem.files.exists())
     try:
         reply = client.chat(
             student_id=user.id,

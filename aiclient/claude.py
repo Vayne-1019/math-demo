@@ -123,6 +123,15 @@ class ClaudeAiClient:
     def _json(self, prompt: str) -> AiReply:
         return self._call(JSON_SYSTEM, [{"role": "user", "content": prompt}], max_tokens=4000, effort=self.effort_check)
 
+    def read_problem(self, *, student_id: str, attachments: list, prompt: str):
+        """讀題：照片＋讀題指令，只要 JSON（不存進學生的對話紀錄）。"""
+        from .reading import parse_read
+
+        content = _file_blocks(attachments or []) + [{"type": "text", "text": prompt}]
+        reply = self._call(JSON_SYSTEM, [{"role": "user", "content": content}], max_tokens=4000,
+                           effort=self.effort_check)
+        return parse_read(reply.text), reply
+
     def make_card(self, *, student_id: str, prompt: str):
         """重點卡：CARD_MODEL（預設 Opus 5.5）＋ effort medium，輸出受 CARD_SCHEMA 限制的 JSON。"""
         import json

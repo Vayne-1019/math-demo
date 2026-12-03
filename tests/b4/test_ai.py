@@ -46,6 +46,7 @@ def test_hint_has_no_final_answer(client_as, prob):
     assert AssistEvent.objects.get(problem=prob).stuck_step == "第1步"
 
 
+@override_settings(SOLUTION_UNLOCK_AFTER=0)
 def test_solution_records_event(client_as, prob):
     assert chat(client_as("student-a"), prob.id, "SOLUTION").status_code == 200
     assert AssistEvent.objects.get(problem=prob).kind == "AFTER_SOLUTION"
