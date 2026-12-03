@@ -91,5 +91,16 @@ def admin_videos_import(request):
 
 
 def landing(request):
-    """展示入口頁。路由切換由主幹整合時處理。"""
+    """展示入口頁。路由切換由主幹整合時處理。
+    已登入的人不必再看登入框：直接帶到自己的主頁（學生錯題本／老師首頁／管理頁）。"""
+    from django.shortcuts import redirect
+
+    from accounts.views import ROLE_HOME
+
+    try:
+        user = auth.require_user(request)
+    except ApiException:
+        user = None
+    if user is not None and getattr(user, "role", None) in ROLE_HOME:
+        return redirect(ROLE_HOME[user.role])
     return render(request, "videos/landing.html", {"webchat_url": getattr(settings, "WEBCHAT_EMBED_URL", ""), "show_demo_accounts": getattr(settings, "SHOW_DEMO_ACCOUNTS", False)})

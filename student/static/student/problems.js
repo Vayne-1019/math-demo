@@ -40,7 +40,7 @@
       var label = (cfg.grades || []).filter(function (y) { return y.id === x.grade; })[0];
       var head = (g ? "" : (label ? label.label + " " : "")) + x.chapter;
       if (head !== chapter) { html += (chapter ? "</optgroup>" : "") + '<optgroup label="' + B2.esc(head) + '">'; chapter = head; }
-      html += '<option value="' + x.id + '">' + B2.esc(x.section + " " + x.title) + "（" + (uc[x.id] || 0) + "）</option>";
+      html += '<option value="' + x.id + '">' + B2.esc((g ? "" : (label ? label.label + " " : "")) + x.section + " " + x.title) + "（" + (uc[x.id] || 0) + "）</option>";
     });
     uSel.innerHTML = html + (chapter ? "</optgroup>" : "");
     uSel.value = (u && (!g || u.slice(0, 2) === g)) ? u : "";

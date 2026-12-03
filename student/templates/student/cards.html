@@ -8,7 +8,7 @@
 <p class="muted">只列出你有錯題的單元。整理過、之後沒有新錯題的單元，不會再用 AI，直接給你看原本那張。</p>
 {% for r in unit_rows %}
 <div class="card row unit-row" data-unit="{{ r.unit.id }}" style="justify-content:space-between;align-items:center">
-  <span>{{ r.unit.section }} {{ r.unit.title }}<br><span class="muted">{{ r.label }}</span></span>
+  <span>{{ r.unit.volume }}｜{{ r.unit.section }} {{ r.unit.title }}<br><span class="muted">{{ r.label }}</span></span>
   {% if r.state == "fresh" %}<a href="/cards/{{ r.card.id }}">看這張卡</a>
   {% else %}<button type="button" class="make-unit{% if r.state == 'stale' %} primary{% endif %}" data-unit="{{ r.unit.id }}">{% if r.state == "stale" %}更新這張{% else %}整理這個單元{% endif %}</button>{% endif %}
 </div>
@@ -18,7 +18,7 @@
 <h2>我的錯題卡</h2>
 {% for k in cards %}
 <div class="card"><a class="stretch" href="/cards/{{ k.id }}">{{ k.data.title }}</a>
-  <div class="muted">{{ k.unit.title|default:"未分類單元" }}・{{ k.updated_at|date:"n/j H:i" }} 更新{% if k.source == "seed" %}・範例卡{% endif %}</div></div>
+  <div class="muted">{% if k.unit %}{{ k.unit.volume }}｜{{ k.unit.section }} {{ k.unit.title }}{% else %}未分類單元{% endif %}・{{ k.updated_at|date:"n/j H:i" }} 更新{% if k.source == "seed" %}・範例卡{% endif %}</div></div>
 {% empty %}
 <div class="card">還沒有錯題卡。按上面的按鈕，AI 會幫你整理第一張。</div>
 {% endfor %}
