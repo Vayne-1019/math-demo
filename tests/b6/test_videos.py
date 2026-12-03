@@ -113,6 +113,6 @@ def test_landing_webchat(client, settings):
     settings.WEBCHAT_EMBED_URL = ""
     from django.template.loader import render_to_string
 
-    assert "WebChat 尚未開放" in render_to_string("videos/landing.html", {"webchat_url": ""})
+    assert "WebChat" not in render_to_string("videos/landing.html", {"webchat_url": ""})
     html = render_to_string("videos/landing.html", {"webchat_url": "https://chat.maiagent.ai/web-chats/x", "HAS_DEMO": True})
     assert "<iframe" in html and "尚未開放" not in html and "展示資料" in html
