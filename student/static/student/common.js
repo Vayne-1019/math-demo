@@ -37,14 +37,15 @@
     function quote() {
       if (!Q.length) return;
       var q = Q[qi++ % Q.length];
-      box.querySelector(".th-quote").innerHTML = "「" + B2.esc(q.t.replace(/。$/, "")) + "」<small>── " + B2.esc(q.s) + "</small>";
+      box.querySelector(".th-quote").innerHTML = "「" + B2.esc(q.t.replace(/。$/, "")) + "」" +
+        (q.e ? '<span class="th-explain">' + B2.esc(q.e) + "</span>" : "") + "<small>── " + B2.esc(q.s) + "</small>";
     }
     quote();
     parent.appendChild(box);
     if (parent.scrollHeight > parent.clientHeight) parent.scrollTop = parent.scrollHeight;
     box.scrollIntoView({ block: "nearest" });
     var live = true;
-    var t1 = setInterval(quote, 6000);
+    var t1 = setInterval(quote, 9000);
     var t2 = setTimeout(function () { box.querySelector(".th-slow").hidden = false; }, 10000);
     var t3 = setTimeout(function () { end(); if (opts.onGiveUp) opts.onGiveUp(); }, opts.giveUpMs || 60000);
     function end() { if (!live) return; live = false; clearInterval(t1); clearTimeout(t2); clearTimeout(t3); box.remove(); }
