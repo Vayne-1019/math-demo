@@ -40,9 +40,10 @@ def test_mock_read_writes_title(client_as, photo_prob):
     assert len(r["questions"]) == 1
     photo_prob.refresh_from_db()
     assert "模擬讀題" in photo_prob.question_text
-    assert r["assist"]["needsRead"] is False
     assert UsageLog.objects.filter(purpose="read_problem", ok=True).count() == 1
-    # 讀過就不再呼叫 AI
+    # 開始問之後就不再呼叫 AI 讀題
+    post(c, f"/api/problems/{photo_prob.id}/chat", {"message": "請給我提示", "action": "HINT"})
+    assert c.get(f"/api/problems/{photo_prob.id}/assist").json()["needsRead"] is False
     post(c, f"/api/problems/{photo_prob.id}/read")
     assert UsageLog.objects.filter(purpose="read_problem").count() == 1
 
@@ -186,3 +187,73 @@ def test_split_problem_chat_context_mentions_only_this(client_as, photo_prob):
     finally:
         MockAiClient.chat = orig
     assert "第 9 題" in seen["context"] and "只討論【本題】" in seen["context"]
+
+
+# ---- 第 5 點：讀題時順便歸單元
+def _unit_ids():
+    from core.models import Unit
+
+    return list(Unit.objects.order_by("id").values_list("id", flat=True)[:2])
+
+
+def test_split_sets_unit_per_question(client_as, photo_prob, monkeypatch):
+    u1, u2 = _unit_ids()
+    qs = [{**TWO[0], "unitId": u1}, {**TWO[1], "unitId": u2}]
+
+    class C(MockAiClient):
+        def read_problem(self, **kw):
+            assert u1 in kw["prompt"]  # 單元清單有送給 AI
+            return ReadResult(questions=[ReadQuestion(**q) for q in qs]), AiReply(text="{}", latency_ms=1, mode="mock")
+
+    monkeypatch.setattr(client_mod, "_build_client", lambda: C())
+    c = client_as("student-a")
+    r = post(c, f"/api/problems/{photo_prob.id}/read").json()
+    assert [q["unitId"] for q in r["questions"]] == [u1, u2]
+    body = post(c, f"/api/problems/{photo_prob.id}/split", {"questions": r["questions"]}).json()
+    assert body["problem"]["unitId"] == u1 and body["others"][0]["unitId"] == u2
+
+
+def test_single_read_sets_unit_and_rejects_unknown(client_as, photo_prob, monkeypatch):
+    u1 = _unit_ids()[0]
+    for uid, want in (("9Z-9-9", None), (u1, u1)):
+        Problem.objects.filter(id=photo_prob.id).update(question_text=PLACEHOLDER, unit=None)
+
+        class C(MockAiClient):
+            def read_problem(self, **kw):
+                return (ReadResult(questions=[ReadQuestion(label="", text="x", unitId=uid)]),
+                        AiReply(text="{}", latency_ms=1, mode="mock"))
+
+        monkeypatch.setattr(client_mod, "_build_client", lambda: C())
+        post(client_as("student-a"), f"/api/problems/{photo_prob.id}/read")
+        photo_prob.refresh_from_db()
+        assert photo_prob.unit_id == want
+
+
+def test_typed_problem_gets_unit_once(client_as, seeded_db, monkeypatch):
+    u1 = _unit_ids()[0]
+    seen = []
+
+    class C(MockAiClient):
+        def read_problem(self, **kw):
+            seen.append(kw["prompt"])
+            return (ReadResult(questions=[ReadQuestion(label="", text="AI 改寫", unitId=u1)]),
+                    AiReply(text="{}", latency_ms=1, mode="mock"))
+
+    monkeypatch.setattr(client_mod, "_build_client", lambda: C())
+    a = User.objects.get(login_id="student-a")
+    p = Problem.objects.create(student=a, question_text="−3＋5＝？", tag_version="v0.1-draft")
+    c = client_as("student-a")
+    assert c.get(f"/api/problems/{p.id}/assist").json()["needsRead"] is True
+    r = post(c, f"/api/problems/{p.id}/read").json()
+    p.refresh_from_db()
+    assert p.unit_id == u1 and p.question_text == "−3＋5＝？" and r["questions"] == []
+    assert "−3＋5＝？" in seen[0]
+    assert c.get(f"/api/problems/{p.id}/assist").json()["needsRead"] is False
+
+
+def test_no_auto_unit_after_chat_started(client_as, seeded_db):
+    a = User.objects.get(login_id="student-a")
+    p = Problem.objects.create(student=a, question_text="−3＋5＝？", tag_version="v0.1-draft")
+    c = client_as("student-a")
+    post(c, f"/api/problems/{p.id}/chat", {"message": "請給我提示", "action": "HINT"})
+    assert c.get(f"/api/problems/{p.id}/assist").json()["needsRead"] is False

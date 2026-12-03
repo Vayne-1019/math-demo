@@ -53,8 +53,18 @@ def assist_state(problem: Problem) -> dict:
     }
 
 
-def needs_read(problem: Problem) -> bool:
+def needs_title(problem: Problem) -> bool:
+    """只有照片、還沒讀出題目文字。"""
     return problem.question_text.strip() == PLACEHOLDER and problem.files.exists()
+
+
+def needs_unit(problem: Problem) -> bool:
+    """還沒歸單元、也還沒開始問（開始問之後不再自動歸類，避免每次打開都多花一次 AI）。"""
+    return problem.unit_id is None and not StudentQuestion.objects.filter(problem_id=problem.id).exists()
+
+
+def needs_read(problem: Problem) -> bool:
+    return needs_title(problem) or needs_unit(problem)
 
 
 # ---------- AI 讀題格式 ----------
@@ -65,20 +75,43 @@ class _S(BaseModel):
 class ReadQuestion(_S):
     label: str = Field(default="", max_length=30)  # 例如「第 9 題」
     text: str = Field(min_length=1, max_length=1000)
+    unitId: Optional[str] = Field(default=None, max_length=20)  # 單元代號，例如 7A-1-2；看不出來為 null
 
 
 class ReadResult(_S):
     questions: list[ReadQuestion] = Field(min_length=1, max_length=MAX_SPLIT)
 
 
-READ_PROMPT = (
-    "這是一則後台讀題指令，不是學生提問。請讀附件裡的國中數學題目，列出附件中有哪幾題。\n"
-    "只輸出一個 JSON 物件，不要任何其他文字、不要 Markdown：\n"
-    '{"questions": [{"label": "題號，例如 第 9 題（看不出題號就留空字串）", '
-    '"text": "完整題目文字，數學式用 $...$ 包住，選擇題選項也要抄"}]}\n'
-    f"一題一個物件，最多 {MAX_SPLIT} 題。只抄題目，不要解題、不要提示、不要答案。"
-    "看不清楚的字用「□」代替，不要猜。"
-)
+_JSON_SHAPE = ('{"questions": [{"label": "題號，例如 第 9 題（看不出題號就留空字串）", '
+               '"text": "完整題目文字，數學式用 $...$ 包住，選擇題選項也要抄", '
+               '"unitId": "從單元清單選一個最符合的代號，看不出來填 null"}]}')
+
+
+def _unit_list() -> str:
+    from core.models import Unit
+
+    return "\n".join(f"{u.id} {u.chapter} {u.title}" for u in Unit.objects.order_by("id"))
+
+
+def read_prompt(typed_text: Optional[str] = None) -> str:
+    """讀題＋歸單元的指令。typed_text：學生自己打的題目（這時只歸單元，題目照抄）。"""
+    if typed_text:
+        head = ("這是一則後台歸類指令，不是學生提問。下面是一道國中數學題，請判斷它屬於哪個單元。\n"
+                f"題目：{typed_text}\n只輸出一個 JSON 物件（questions 只放這一題，text 照抄題目），"
+                "不要任何其他文字、不要 Markdown：\n")
+        tail = ""
+    else:
+        head = ("這是一則後台讀題指令，不是學生提問。請讀附件裡的國中數學題目，列出附件中有哪幾題，"
+                "並判斷每一題屬於哪個單元。\n只輸出一個 JSON 物件，不要任何其他文字、不要 Markdown：\n")
+        tail = (f"一題一個物件，最多 {MAX_SPLIT} 題。只抄題目，不要解題、不要提示、不要答案。"
+                "看不清楚的字用「□」代替，不要猜。\n")
+    return head + _JSON_SHAPE + "\n" + tail + "單元清單（代號 章 單元名稱）：\n" + _unit_list()
+
+
+def _valid_unit(unit_id: Optional[str]) -> Optional[str]:
+    from core.models import Unit
+
+    return unit_id if unit_id and Unit.objects.filter(id=unit_id).exists() else None
 
 
 def _owned(request, problem_id: str):
@@ -108,8 +141,9 @@ def run_read(user_id: str, problem: Problem) -> Optional[ReadResult]:
     from .client import get_ai_client
     from .views import _problem_files
 
+    typed = None if needs_title(problem) else problem.question_text
     result, _ = get_ai_client().read_problem(student_id=user_id, attachments=_problem_files(problem),
-                                             prompt=READ_PROMPT)
+                                             prompt=read_prompt(typed))
     return result
 
 
@@ -129,10 +163,17 @@ def problem_read(request, problem_id):
     except AiUnavailableError:
         result = None  # 讀題失敗不擋學生，前端照樣開始提示
     questions = result.questions if result else []
-    if len(questions) == 1:
-        Problem.objects.filter(id=p.id).update(question_text=_title(questions[0]))
-        p.refresh_from_db()
-    return Response({"questions": [{"label": q.label, "text": q.text} for q in questions],
+    if not needs_title(p):  # 已有題目文字：只歸單元
+        unit = _valid_unit(questions[0].unitId) if questions else None
+        if unit:
+            Problem.objects.filter(id=p.id).update(unit_id=unit)
+        questions = []
+    elif len(questions) == 1:
+        Problem.objects.filter(id=p.id).update(question_text=_title(questions[0]),
+                                               unit_id=_valid_unit(questions[0].unitId) or p.unit_id)
+    p.refresh_from_db()
+    return Response({"questions": [{"label": q.label, "text": q.text, "unitId": _valid_unit(q.unitId)}
+                                   for q in questions],
                      "problem": _summary(p), "assist": assist_state(p)})
 
 
@@ -145,16 +186,19 @@ def problem_split(request, problem_id):
     """學生勾選要問的題目：第一題留在這一筆，其餘各建一筆新錯題（附件複製一份）。"""
     user, p = _owned(request, problem_id)
     req = SplitReq.model_validate(request.data)
-    if not needs_read(p):
+    if not needs_title(p):
         raise ApiException("VALIDATION", "這一題已經整理過了")
     files = list(p.files.order_by("created_at"))
     created = []
     with transaction.atomic():
-        Problem.objects.filter(id=p.id).update(question_text=_title(req.questions[0]))
+        first = req.questions[0]
+        Problem.objects.filter(id=p.id).update(question_text=_title(first),
+                                               unit_id=_valid_unit(first.unitId) or p.unit_id)
         for q in req.questions[1:]:
             np = Problem.objects.create(
                 student_id=user.id, question_text=_title(q), original_answer=p.original_answer,
-                description=p.description, tag_ids=[], tag_version=p.tag_version)
+                description=p.description, tag_ids=[], tag_version=p.tag_version,
+                unit_id=_valid_unit(q.unitId))
             for a in files:
                 Attachment.objects.create(owner_id=a.owner_id, storage_key="", mime_type=a.mime_type,
                                           size_bytes=a.size_bytes, original_name=a.original_name,
