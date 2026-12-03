@@ -67,7 +67,7 @@ class Command(BaseCommand):
             t_in += ti
             t_out += to
             notes[u.id] = {"unitId": u.id, "volume": u.volume, "chapter": u.chapter, "section": u.section,
-                           "title": u.title, "card": card, "usage": {"in": ti, "out": to}}
+                           "title": u.title, "cards": [card], "usage": {"in": ti, "out": to}}
             OUT.parent.mkdir(exist_ok=True)
             OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
             self.stdout.write(f"✓ {u.id} {u.title}（{ti}+{to} tokens）")

@@ -208,6 +208,72 @@ def _fig_numberline(f: dict) -> Optional[str]:
     return _svg(body)
 
 
+def _fig_blocks(f: dict) -> Optional[str]:
+    """三視圖：用「每一格疊幾個方塊」畫出立體圖＋正視、俯視、右視。
+    grid[0] 是最前面一排，每排由左到右；每格 0～3。show 可選 iso/front/top/right（預設全顯示）。"""
+    grid = f.get("grid")
+    if not isinstance(grid, list) or not (1 <= len(grid) <= 3):
+        return None
+    cols = len(grid[0]) if isinstance(grid[0], list) else 0
+    if not (1 <= cols <= 4):
+        return None
+    g = []
+    for row in grid:
+        if not isinstance(row, list) or len(row) != cols:
+            return None
+        vals = [_f(v) for v in row]
+        if any(v is None or v < 0 or v > 3 or v != int(v) for v in vals):
+            return None
+        g.append([int(v) for v in vals])
+    if not any(any(r) for r in g):
+        return None
+    shows = f.get("show") or ["iso", "front", "top", "right"]
+    rows = len(g)
+    front = [max(g[r][c] for r in range(rows)) for c in range(cols)]   # 由左到右
+    right = [max(g[r]) for r in range(rows)]                           # 前排在左、後排在右
+    body = ""
+    if "iso" in shows:
+        s, d = 28, 12  # 方塊邊長、每往後一排的位移
+        ox, oy = 12, FIG_H - 34
+        for r in range(rows - 1, -1, -1):
+            for c in range(cols):
+                for z in range(g[r][c]):
+                    x = ox + c * s + r * d
+                    y = oy - z * s - r * d
+                    body += (f'<polygon points="{x},{y} {x + s},{y} {x + s},{y - s} {x},{y - s}" class="blk"/>'
+                             f'<polygon points="{x},{y - s} {x + s},{y - s} {x + s + d},{y - s - d} {x + d},{y - s - d}" class="blk top"/>'
+                             f'<polygon points="{x + s},{y} {x + s + d},{y - d} {x + s + d},{y - s - d} {x + s},{y - s}" class="blk side"/>')
+        body += _text(ox, FIG_H - 8, "立體圖")
+    cell = 18
+    vx = 170
+
+    def draw(heights, label, y_top):
+        out = ""
+        base = y_top + 3 * cell
+        for i, h in enumerate(heights):
+            for z in range(h):
+                out += f'<rect x="{vx + i * cell}" y="{base - (z + 1) * cell}" width="{cell}" height="{cell}" class="blk"/>'
+        return out + _text(vx + len(heights) * cell + 10, base - cell, label)
+
+    names = {"front": "正視", "right": "右視"}
+    y = 6
+    for key in ("front", "top", "right"):
+        if key not in shows:
+            continue
+        if key == "top":
+            for r in range(rows):
+                for c in range(cols):
+                    if g[r][c]:
+                        # 俯視：最前排畫在最下面
+                        body += (f'<rect x="{vx + c * cell}" y="{y + 3 * cell - (r + 1) * cell}" width="{cell}" '
+                                 f'height="{cell}" class="blk"/>')
+            body += _text(vx + cols * cell + 10, y + 2 * cell, "俯視")
+        else:
+            body += draw(front if key == "front" else right, names[key], y)
+        y += 3 * cell + 9
+    return _svg(body)
+
+
 def _fig_geometry(f: dict) -> Optional[str]:
     els = f.get("elements") or []
     if not els or len(els) > 15:
@@ -235,7 +301,8 @@ def _fig_geometry(f: dict) -> Optional[str]:
             body += _text(x, y, e.get("text"), "middle")
         elif e["type"] == "segment":
             (ax, ay), (bx, by) = P(c["x1"], c["y1"]), P(c["x2"], c["y2"])
-            body += f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}" class="curve"/>'
+            cls = "curve dash" if e.get("dash") else "curve"
+            body += f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}" class="{cls}"/>'
         elif e["type"] == "circle":
             x, y = P(c["x1"], c["y1"])
             body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{c["r"] * scale:.1f}" class="ring"/>'
@@ -266,6 +333,8 @@ def render_figure(f: dict) -> Optional[str]:
             return _fig_numberline(f)
         if kind == "geometry":
             return _fig_geometry(f)
+        if kind == "blocks":  # 只給網站內建的單元重點卡用；AI 的 schema 不含這種圖
+            return _fig_blocks(f)
     except (TypeError, ValueError, ZeroDivisionError, OverflowError):
         return None
     return None
