@@ -790,6 +790,1660 @@
     "in": 0,
     "out": 0
    }
+  },
+  "7B-1-1": {
+   "unitId": "7B-1-1",
+   "volume": "第二冊",
+   "chapter": "第1章 二元一次聯立方程式",
+   "section": "1-1",
+   "title": "二元一次方程式",
+   "card": {
+    "unitTitle": "二元一次方程式",
+    "title": "二元一次方程式",
+    "subtitle": "兩個未知數、一個式子，有很多組解",
+    "banner": [
+     "有兩個未知數 $x$、$y$，次數都是 1",
+     "解是「一組」$(x,y)$，代入要成立"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "什麼是解",
+      "rule": "使等號成立的一組 $(x,y)$ 就是一組解",
+      "example": "$x+y=5$：$(2,3)$ 是解，$(1,3)$ 不是",
+      "tag": "解"
+     },
+     {
+      "type": "rule",
+      "heading": "用 x 表示 y",
+      "rule": "把一個未知數留下，其他項移到另一邊",
+      "example": "$2x+y=7\\Rightarrow y=7-2x$",
+      "tag": "改寫"
+     },
+     {
+      "type": "rule",
+      "heading": "找解",
+      "rule": "代入 $x$ 的值，算出 $y$",
+      "example": "$y=7-2x$：$x=1$ 得 $y=5$，$x=2$ 得 $y=3$",
+      "tag": "列表"
+     },
+     {
+      "type": "compare",
+      "heading": "一個式子 vs 兩個式子",
+      "left": {
+       "expr": "$x+y=5$",
+       "note": "只有一個式子：有無限多組解"
+      },
+      "right": {
+       "expr": "$x+y=5$ 且 $x-y=1$",
+       "note": "兩個式子：只有一組 $(3,2)$"
+      },
+      "reason": "要同時滿足兩式，解才會固定"
+     }
+    ],
+    "pitfalls": [
+     "解要寫成一對 $(x,y)$，不是只寫一個數",
+     "移項要變號：$2x+y=7$ 得 $y=7-2x$",
+     "檢查時，兩個數都要代進去"
+    ],
+    "footer": "解是一組數，不是一個數。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-1-2": {
+   "unitId": "7B-1-2",
+   "volume": "第二冊",
+   "chapter": "第1章 二元一次聯立方程式",
+   "section": "1-2",
+   "title": "解二元一次聯立方程式",
+   "card": {
+    "unitTitle": "解二元一次聯立方程式",
+    "title": "解聯立方程式",
+    "subtitle": "代入消去法、加減消去法",
+    "banner": [
+     "代入消去法：把一個式子代進另一個",
+     "加減消去法：讓某個未知數的係數相同或相反"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "代入消去",
+      "rule": "先把一式改成 $y=\\ldots$，再代入另一式",
+      "example": "$y=x+1$，$x+y=7$：$2x+1=7$，$x=3$，$y=4$",
+      "tag": "代入"
+     },
+     {
+      "type": "compare",
+      "heading": "加還是減",
+      "left": {
+       "expr": "$x+2y=7$、$x-2y=-1$",
+       "note": "$y$ 係數相反 → 相加：$2x=6$"
+      },
+      "right": {
+       "expr": "$3x+2y=11$、$x+2y=5$",
+       "note": "$y$ 係數相同 → 相減：$2x=6$"
+      },
+      "reason": "目標是讓其中一個未知數消失"
+     },
+     {
+      "type": "rule",
+      "heading": "係數不同",
+      "rule": "先把式子乘倍數，讓某個係數相同",
+      "example": "$x+3y=7$、$2x+y=4$：第二式×3，相減得 $x=1$，$y=2$",
+      "tag": "乘倍數"
+     },
+     {
+      "type": "rule",
+      "heading": "驗算",
+      "rule": "答案代回兩個式子檢查",
+      "example": "$(3,4)$：$x+y=7$ ✓，$y=x+1$ ✓",
+      "tag": "驗算"
+     }
+    ],
+    "pitfalls": [
+     "乘倍數時，等號兩邊每一項都要乘",
+     "相減時，後面整個式子都要變號",
+     "求出一個未知數後，別忘了再求另一個"
+    ],
+    "footer": "消去哪一個，看誰的係數比較好處理。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-1-3": {
+   "unitId": "7B-1-3",
+   "volume": "第二冊",
+   "chapter": "第1章 二元一次聯立方程式",
+   "section": "1-3",
+   "title": "應用問題",
+   "card": {
+    "unitTitle": "應用問題",
+    "title": "聯立應用問題",
+    "subtitle": "設兩個未知數，列兩個式子",
+    "banner": [
+     "設兩個未知數 → 列兩個式子 → 解聯立",
+     "答案要符合題意和單位"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "雞兔問題",
+      "rule": "頭數列一式，腳數列一式",
+      "example": "共 10 隻、28 隻腳：$x+y=10$，$2x+4y=28$ → 雞 6、兔 4",
+      "tag": "頭與腳"
+     },
+     {
+      "type": "rule",
+      "heading": "價錢問題",
+      "rule": "單價×數量＝總價，每種組合列一式",
+      "example": "$2x+y=50$，$x+3y=65$ → $x=17$，$y=16$",
+      "tag": "價錢"
+     },
+     {
+      "type": "rule",
+      "heading": "速率問題",
+      "rule": "相向而行：距離＝（速率和）×時間",
+      "example": "相距 16 公里，3、5 公里／時：$8t=16$，$t=2$",
+      "tag": "相遇"
+     },
+     {
+      "type": "rule",
+      "heading": "兩位數",
+      "rule": "十位 $x$、個位 $y$：這個數是 $10x+y$",
+      "example": "十位 3、個位 5：$10\\times3+5=35$",
+      "tag": "位數"
+     }
+    ],
+    "pitfalls": [
+     "兩個未知數，一定要列兩個式子",
+     "代入前先確認單位一樣",
+     "答案要檢查：人數、隻數不能是小數"
+    ],
+    "footer": "先寫出每個未知數代表什麼。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-2-1": {
+   "unitId": "7B-2-1",
+   "volume": "第二冊",
+   "chapter": "第2章 直角坐標與二元一次方程式的圖形",
+   "section": "2-1",
+   "title": "直角坐標平面",
+   "card": {
+    "unitTitle": "直角坐標平面",
+    "title": "直角坐標平面",
+    "subtitle": "先橫後縱，四個象限",
+    "banner": [
+     "點用 $(x,y)$ 表示：先橫（$x$）後縱（$y$）",
+     "原點是 $(0,0)$，四個象限符號各不同"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "看坐標",
+      "rule": "$x$ 看左右，$y$ 看上下",
+      "example": "$(3,-2)$：向右 3、向下 2",
+      "tag": "坐標"
+     },
+     {
+      "type": "rule",
+      "heading": "四個象限",
+      "rule": "第一象限 $(+,+)$、第二 $(-,+)$、第三 $(-,-)$、第四 $(+,-)$",
+      "example": "$(-2,5)$ 在第二象限",
+      "tag": "象限"
+     },
+     {
+      "type": "compare",
+      "heading": "順序不能換",
+      "left": {
+       "expr": "$(2,5)$",
+       "note": "右 2、上 5"
+      },
+      "right": {
+       "expr": "$(5,2)$",
+       "note": "右 5、上 2"
+      },
+      "reason": "順序不同，是不同的點"
+     },
+     {
+      "type": "rule",
+      "heading": "軸上的點",
+      "rule": "在 $x$ 軸上 $y=0$；在 $y$ 軸上 $x=0$",
+      "example": "$(4,0)$ 在 $x$ 軸，$(0,-3)$ 在 $y$ 軸",
+      "tag": "軸上"
+     },
+     {
+      "type": "rule",
+      "heading": "對稱",
+      "rule": "對 $x$ 軸對稱：$y$ 變號；對 $y$ 軸：$x$ 變號",
+      "example": "$(3,2)$ 對 $x$ 軸對稱是 $(3,-2)$",
+      "tag": "對稱"
+     }
+    ],
+    "pitfalls": [
+     "坐標軸上的點不屬於任何象限",
+     "$(x,y)$ 的順序不能顛倒",
+     "對 $y$ 軸對稱是 $x$ 變號，不是 $y$"
+    ],
+    "footer": "先左右、再上下。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-2-2": {
+   "unitId": "7B-2-2",
+   "volume": "第二冊",
+   "chapter": "第2章 直角坐標與二元一次方程式的圖形",
+   "section": "2-2",
+   "title": "二元一次方程式的圖形",
+   "card": {
+    "unitTitle": "二元一次方程式的圖形",
+    "title": "方程式的圖形",
+    "subtitle": "二元一次方程式的圖形是直線",
+    "banner": [
+     "$ax+by=c$ 的圖形是一條直線",
+     "直線上每個點的坐標，都是這個方程式的解"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "畫法",
+      "rule": "找兩個點，連成直線（再多找一點檢查）",
+      "example": "$x+y=4$：$(0,4)$、$(4,0)$",
+      "tag": "找兩點"
+     },
+     {
+      "type": "figure",
+      "heading": "看圖",
+      "caption": "直線 $x+y=4$ 經過 $(0,4)$ 和 $(4,0)$",
+      "figure": {
+       "kind": "function",
+       "fn": "linear",
+       "a": -1,
+       "b": 4,
+       "h": 0,
+       "k": 0,
+       "xmin": -1,
+       "xmax": 5,
+       "ymin": -1,
+       "ymax": 5,
+       "points": [
+        {
+         "x": 0,
+         "y": 4,
+         "label": "(0,4)"
+        },
+        {
+         "x": 4,
+         "y": 0,
+         "label": "(4,0)"
+        }
+       ]
+      }
+     },
+     {
+      "type": "compare",
+      "heading": "水平與鉛直",
+      "left": {
+       "expr": "$y=3$",
+       "note": "每個點 $y$ 都是 3：水平線"
+      },
+      "right": {
+       "expr": "$x=3$",
+       "note": "每個點 $x$ 都是 3：鉛直線"
+      },
+      "reason": "$y=3$ 平行 $x$ 軸，$x=3$ 平行 $y$ 軸"
+     },
+     {
+      "type": "rule",
+      "heading": "交點",
+      "rule": "兩直線的交點，就是聯立方程式的解",
+      "example": "$x+y=4$、$x-y=2$ 交於 $(3,1)$",
+      "tag": "交點"
+     }
+    ],
+    "pitfalls": [
+     "找出的點要代回方程式檢查",
+     "$y=3$ 和 $x=3$ 是不同方向的線",
+     "平行的兩條直線沒有交點，聯立無解"
+    ],
+    "footer": "兩點決定一條直線。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-3-1": {
+   "unitId": "7B-3-1",
+   "volume": "第二冊",
+   "chapter": "第3章 比例",
+   "section": "3-1",
+   "title": "比例式",
+   "card": {
+    "unitTitle": "比例式",
+    "title": "比例式",
+    "subtitle": "比不變，是因為同乘同除",
+    "banner": [
+     "$a:b=c:d$ 時，$ad=bc$（內項積＝外項積）",
+     "$a:b$ 的比值是 $\\frac ab$"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "化簡",
+      "rule": "比的前後項同乘或同除一個數，比不變",
+      "example": "$6:9=2:3$（同除以 3）",
+      "tag": "化簡"
+     },
+     {
+      "type": "rule",
+      "heading": "交叉相乘",
+      "rule": "$a:b=c:d\\Rightarrow ad=bc$",
+      "example": "$2:3=x:12\\Rightarrow3x=24$，$x=8$",
+      "tag": "交叉相乘"
+     },
+     {
+      "type": "compare",
+      "heading": "乘 vs 加",
+      "left": {
+       "expr": "$2:3=4:6$",
+       "note": "同乘 2：比不變"
+      },
+      "right": {
+       "expr": "$2:3\\ne4:5$",
+       "note": "同加 2：比會變"
+      },
+      "reason": "只有乘除不改變比，加減會改變"
+     },
+     {
+      "type": "rule",
+      "heading": "按比分配",
+      "rule": "總量 ÷ 總份數 ＝ 一份",
+      "example": "$150$ 分成 $2:3$：一份 30，得 $60$ 和 $90$",
+      "tag": "分配"
+     }
+    ],
+    "pitfalls": [
+     "交叉相乘後，記得再解出 $x$",
+     "比的前後項不能同加同減",
+     "化簡後要是最簡整數比"
+    ],
+    "footer": "比不變，是因為同乘同除。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-3-2": {
+   "unitId": "7B-3-2",
+   "volume": "第二冊",
+   "chapter": "第3章 比例",
+   "section": "3-2",
+   "title": "正比與反比",
+   "card": {
+    "unitTitle": "正比與反比",
+    "title": "正比與反比",
+    "subtitle": "正比看商，反比看積",
+    "banner": [
+     "正比：$y=kx$，$x$ 變幾倍，$y$ 也變幾倍",
+     "反比：$xy=k$，一個變大，另一個變小"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "正比",
+      "rule": "正比：$\\frac yx$ 是固定值 $k$",
+      "example": "$y=3x$：$x=2$ 得 $y=6$，$x=4$ 得 $y=12$",
+      "tag": "正比"
+     },
+     {
+      "type": "rule",
+      "heading": "反比",
+      "rule": "反比：$x\\times y$ 是固定值 $k$",
+      "example": "$xy=12$：$x=3$ 得 $y=4$，$x=6$ 得 $y=2$",
+      "tag": "反比"
+     },
+     {
+      "type": "compare",
+      "heading": "怎麼分辨",
+      "left": {
+       "expr": "$y=2x$",
+       "note": "$x$ 變 2 倍，$y$ 也變 2 倍"
+      },
+      "right": {
+       "expr": "$y=\\frac{12}{x}$",
+       "note": "$x$ 變 2 倍，$y$ 變一半"
+      },
+      "reason": "同向變化是正比，反向變化是反比"
+     },
+     {
+      "type": "figure",
+      "heading": "反比的圖形",
+      "caption": "反比的圖形是曲線，不是直線",
+      "figure": {
+       "kind": "function",
+       "fn": "inverse",
+       "a": 12,
+       "b": 0,
+       "h": 0,
+       "k": 0,
+       "xmin": 0,
+       "xmax": 12,
+       "ymin": 0,
+       "ymax": 12,
+       "points": [
+        {
+         "x": 3,
+         "y": 4,
+         "label": "(3,4)"
+        },
+        {
+         "x": 6,
+         "y": 2,
+         "label": "(6,2)"
+        }
+       ]
+      }
+     },
+     {
+      "type": "rule",
+      "heading": "求 k",
+      "rule": "先用一組資料求出 $k$，再求其他值",
+      "example": "$y$ 與 $x$ 成正比，$x=2$ 時 $y=10$ → $k=5$",
+      "tag": "求 k"
+     }
+    ],
+    "pitfalls": [
+     "正比看「商」，反比看「積」",
+     "反比是 $y=\\frac kx$，不是 $y=kx$",
+     "代入前，先確定是正比還是反比"
+    ],
+    "footer": "先判斷正比還是反比，再求 k。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-4-1": {
+   "unitId": "7B-4-1",
+   "volume": "第二冊",
+   "chapter": "第4章 一元一次不等式",
+   "section": "4-1",
+   "title": "一元一次不等式的解及圖示",
+   "card": {
+    "unitTitle": "一元一次不等式的解及圖示",
+    "title": "不等式的解與圖示",
+    "subtitle": "解有很多個，用數線表示範圍",
+    "banner": [
+     "不等式的解有很多個，用數線表示範圍",
+     "空心圈：不含；實心圈：含"
+    ],
+    "sections": [
+     {
+      "type": "figure",
+      "heading": "$x>2$ 的圖",
+      "caption": "$x>2$：往右的箭頭，2 本身不包含",
+      "figure": {
+       "kind": "numberline",
+       "xmin": -1,
+       "xmax": 6,
+       "points": [
+        {
+         "x": 2,
+         "y": 0,
+         "label": "2"
+        }
+       ],
+       "arrows": [
+        {
+         "from": 2,
+         "to": 5
+        }
+       ]
+      }
+     },
+     {
+      "type": "rule",
+      "heading": "符號",
+      "rule": "$>$、$<$ 不含邊界；$\\ge$、$\\le$ 含邊界",
+      "example": "$x\\ge3$ 的解包含 3",
+      "tag": "含不含"
+     },
+     {
+      "type": "compare",
+      "heading": "不含 vs 含",
+      "left": {
+       "expr": "$x>3$",
+       "note": "空心圈：3 不是解"
+      },
+      "right": {
+       "expr": "$x\\ge3$",
+       "note": "實心圈：3 是解"
+      },
+      "reason": "有等號就含邊界"
+     },
+     {
+      "type": "rule",
+      "heading": "檢查解",
+      "rule": "把數字代入，看不等式成不成立",
+      "example": "$x<4$：3 是解，4 不是解",
+      "tag": "檢查"
+     },
+     {
+      "type": "rule",
+      "heading": "文字轉式",
+      "rule": "「至少」含邊界，「超過」不含邊界",
+      "example": "至少 5：$x\\ge5$；超過 5：$x>5$",
+      "tag": "文字轉式"
+     }
+    ],
+    "pitfalls": [
+     "「至少」含邊界，「超過」不含",
+     "大於往右、小於往左",
+     "圖上的圈要和符號一致"
+    ],
+    "footer": "看到等號就想實心圈。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-4-2": {
+   "unitId": "7B-4-2",
+   "volume": "第二冊",
+   "chapter": "第4章 一元一次不等式",
+   "section": "4-2",
+   "title": "解一元一次不等式及其應用",
+   "card": {
+    "unitTitle": "解一元一次不等式及其應用",
+    "title": "解不等式與應用",
+    "subtitle": "像解方程式，但乘除負數要反向",
+    "banner": [
+     "解法和方程式一樣：移項、合併、係數化為 1",
+     "乘除負數，不等號要反向"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "移項",
+      "rule": "移項要變號，不等號方向不變",
+      "example": "$x+3>7\\Rightarrow x>4$",
+      "tag": "移項"
+     },
+     {
+      "type": "compare",
+      "heading": "乘除負數",
+      "left": {
+       "expr": "$2x<6\\Rightarrow x<3$",
+       "note": "除以正數：方向不變"
+      },
+      "right": {
+       "expr": "$-2x<6\\Rightarrow x>-3$",
+       "note": "除以負數：方向反過來"
+      },
+      "reason": "乘除負數，大小順序會顛倒"
+     },
+     {
+      "type": "figure",
+      "heading": "$x>-3$ 的圖",
+      "caption": "$x>-3$：從 −3 往右（不含 −3）",
+      "figure": {
+       "kind": "numberline",
+       "xmin": -5,
+       "xmax": 4,
+       "points": [
+        {
+         "x": -3,
+         "y": 0,
+         "label": "−3"
+        }
+       ],
+       "arrows": [
+        {
+         "from": -3,
+         "to": 3
+        }
+       ]
+      }
+     },
+     {
+      "type": "rule",
+      "heading": "應用題",
+      "rule": "「至少、最多、不足」先轉成不等號",
+      "example": "每枝 12 元、有 100 元，最多買 $x$ 枝：$12x\\le100$，$x=8$",
+      "tag": "應用"
+     }
+    ],
+    "pitfalls": [
+     "除以負數時，一定要改不等號方向",
+     "應用題的答案要取整數",
+     "解出來再代一個數檢查"
+    ],
+    "footer": "看到負數，先想：要反向嗎？"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-5-1": {
+   "unitId": "7B-5-1",
+   "volume": "第二冊",
+   "chapter": "第5章 統計圖表與統計數據",
+   "section": "5-1",
+   "title": "統計圖表",
+   "card": {
+    "unitTitle": "統計圖表",
+    "title": "統計圖表",
+    "subtitle": "長條、折線、圓形，各有用途",
+    "banner": [
+     "長條圖比多少；折線圖看變化；圓形圖看占比",
+     "次數分配表：資料分組後數每組有幾個"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "選圖",
+      "rule": "比較多少用長條圖；看變化用折線圖",
+      "example": "每月氣溫變化，適合折線圖",
+      "tag": "選圖"
+     },
+     {
+      "type": "rule",
+      "heading": "圓形圖",
+      "rule": "圓心角 ＝ 占比 × $360^\\circ$",
+      "example": "占 $25\\%$：$25\\%\\times360^\\circ=90^\\circ$",
+      "tag": "圓形圖"
+     },
+     {
+      "type": "rule",
+      "heading": "相對次數",
+      "rule": "相對次數 ＝ 次數 ÷ 總數",
+      "example": "30 人中有 6 人：$\\frac{6}{30}=0.2=20\\%$",
+      "tag": "相對次數"
+     },
+     {
+      "type": "compare",
+      "heading": "次數 vs 相對次數",
+      "left": {
+       "expr": "次數 $6$",
+       "note": "有 6 個人"
+      },
+      "right": {
+       "expr": "相對次數 $0.2$",
+       "note": "占全部的 $20\\%$"
+      },
+      "reason": "相對次數的總和是 1"
+     },
+     {
+      "type": "rule",
+      "heading": "組中點",
+      "rule": "組中點 ＝ 組的上下限平均",
+      "example": "$10\\sim20$ 這組的組中點是 $15$",
+      "tag": "組中點"
+     }
+    ],
+    "pitfalls": [
+     "圓形圖各部分加起來是 $100\\%$",
+     "長條圖的縱軸要從 0 開始",
+     "相對次數是比例，不是人數"
+    ],
+    "footer": "先看圖的種類，再看數字。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "7B-5-2": {
+   "unitId": "7B-5-2",
+   "volume": "第二冊",
+   "chapter": "第5章 統計圖表與統計數據",
+   "section": "5-2",
+   "title": "統計數據",
+   "card": {
+    "unitTitle": "統計數據",
+    "title": "統計數據",
+    "subtitle": "平均數、中位數、眾數、全距",
+    "banner": [
+     "平均數、中位數、眾數：三種「代表值」",
+     "全距 ＝ 最大值 − 最小值"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "平均數",
+      "rule": "平均數 ＝ 總和 ÷ 個數",
+      "example": "$3,5,7$：$(3+5+7)\\div3=5$",
+      "tag": "平均數"
+     },
+     {
+      "type": "rule",
+      "heading": "中位數",
+      "rule": "由小到大排好，取最中間的數",
+      "example": "$2,4,9$ 是 4；$2,4,6,9$ 是 $\\frac{4+6}{2}=5$",
+      "tag": "中位數"
+     },
+     {
+      "type": "rule",
+      "heading": "眾數",
+      "rule": "出現次數最多的數",
+      "example": "$1,2,2,3,2,5$ 的眾數是 2",
+      "tag": "眾數"
+     },
+     {
+      "type": "compare",
+      "heading": "有極端值時",
+      "left": {
+       "expr": "$1,2,3,4,100$：平均 $22$",
+       "note": "被 100 拉得很高"
+      },
+      "right": {
+       "expr": "$1,2,3,4,100$：中位數 $3$",
+       "note": "不受極端值影響"
+      },
+      "reason": "有極端值時，中位數比較有代表性"
+     },
+     {
+      "type": "rule",
+      "heading": "全距",
+      "rule": "全距 ＝ 最大值 − 最小值",
+      "example": "$3,8,12$ 的全距是 $12-3=9$",
+      "tag": "全距"
+     }
+    ],
+    "pitfalls": [
+     "中位數要先排序，再找中間",
+     "偶數個時，取中間兩數的平均",
+     "眾數可以不只一個"
+    ],
+    "footer": "排序、加總、數次數，各有用途。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-1-1": {
+   "unitId": "8A-1-1",
+   "volume": "第三冊",
+   "chapter": "第1章 乘法公式與多項式",
+   "section": "1-1",
+   "title": "乘法公式",
+   "card": {
+    "unitTitle": "乘法公式",
+    "title": "乘法公式",
+    "subtitle": "三個公式：和的平方、差的平方、平方差",
+    "banner": [
+     "$(a+b)^2$ 展開有三項，中間是 $2ab$",
+     "看到平方差：一加一減，同樣兩項"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "和的平方",
+      "rule": "$(a+b)^2=a^2+2ab+b^2$",
+      "example": "$(x+3)^2=x^2+6x+9$",
+      "tag": "和的平方"
+     },
+     {
+      "type": "rule",
+      "heading": "差的平方",
+      "rule": "$(a-b)^2=a^2-2ab+b^2$",
+      "example": "$(x-4)^2=x^2-8x+16$",
+      "tag": "差的平方"
+     },
+     {
+      "type": "rule",
+      "heading": "平方差",
+      "rule": "$(a+b)(a-b)=a^2-b^2$",
+      "example": "$(x+5)(x-5)=x^2-25$",
+      "tag": "平方差"
+     },
+     {
+      "type": "compare",
+      "heading": "平方不是各自平方",
+      "left": {
+       "expr": "$(x+2)^2=x^2+4$",
+       "note": "漏掉中間項：錯"
+      },
+      "right": {
+       "expr": "$(x+2)^2=x^2+4x+4$",
+       "note": "中間項 $2\\times x\\times2=4x$"
+      },
+      "reason": "平方不是各自平方再相加"
+     },
+     {
+      "type": "rule",
+      "heading": "一般展開",
+      "rule": "$(ax+b)(cx+d)$：每一項都乘到每一項",
+      "example": "$(2x+1)(x+3)=2x^2+7x+3$",
+      "tag": "分配律"
+     },
+     {
+      "type": "rule",
+      "heading": "巧算",
+      "rule": "把數字拆成整數加減小數，再用公式",
+      "example": "$99^2=(100-1)^2=10000-200+1=9801$",
+      "tag": "巧算"
+     }
+    ],
+    "pitfalls": [
+     "$(a+b)^2$ 不等於 $a^2+b^2$",
+     "$(a-b)^2$ 的最後一項是 $+b^2$",
+     "平方差要「一加一減」同樣兩項"
+    ],
+    "footer": "先認出是哪個公式，再代入。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-1-2": {
+   "unitId": "8A-1-2",
+   "volume": "第三冊",
+   "chapter": "第1章 乘法公式與多項式",
+   "section": "1-2",
+   "title": "多項式的加減",
+   "card": {
+    "unitTitle": "多項式的加減",
+    "title": "多項式的加減",
+    "subtitle": "同類項合併，減號要變號",
+    "banner": [
+     "多項式的加減：把同類項合併",
+     "降冪排列：次數由大到小"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "降冪排列",
+      "rule": "把各項按 $x$ 的次數由大到小排好",
+      "example": "$3x+x^2-5\\to x^2+3x-5$",
+      "tag": "降冪"
+     },
+     {
+      "type": "rule",
+      "heading": "次數",
+      "rule": "多項式的次數＝最高次項的次數",
+      "example": "$2x^3-x+7$ 是 3 次多項式",
+      "tag": "次數"
+     },
+     {
+      "type": "compare",
+      "heading": "加 vs 減",
+      "left": {
+       "expr": "$(3x^2+x)+(x^2-2x)=4x^2-x$",
+       "note": "加：直接去括號"
+      },
+      "right": {
+       "expr": "$(3x^2+x)-(x^2-2x)=2x^2+3x$",
+       "note": "減：括號內每項變號"
+      },
+      "reason": "減去多項式＝加上它的相反多項式"
+     },
+     {
+      "type": "rule",
+      "heading": "同類項",
+      "rule": "只有次數一樣的項才能合併",
+      "example": "$x^2$ 和 $x$ 不能合併",
+      "tag": "同類項"
+     }
+    ],
+    "pitfalls": [
+     "括號前是減號，每一項都要變號",
+     "合併時次數不變，只加減係數",
+     "答案要寫成降冪排列"
+    ],
+    "footer": "先去括號，再合併同類項。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-1-3": {
+   "unitId": "8A-1-3",
+   "volume": "第三冊",
+   "chapter": "第1章 乘法公式與多項式",
+   "section": "1-3",
+   "title": "多項式的乘除",
+   "card": {
+    "unitTitle": "多項式的乘除",
+    "title": "多項式的乘除",
+    "subtitle": "乘法用分配律，除法用直式",
+    "banner": [
+     "乘法：每一項都乘到每一項",
+     "除法：用直式，一次消掉最高次項"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "單項乘多項",
+      "rule": "$a(b+c)=ab+ac$，逐項相乘",
+      "example": "$2x(x^2-3x+1)=2x^3-6x^2+2x$",
+      "tag": "分配律"
+     },
+     {
+      "type": "rule",
+      "heading": "多項乘多項",
+      "rule": "每一項都乘到每一項，再合併同類項",
+      "example": "$(x+2)(x^2-x+3)=x^3+x^2+x+6$",
+      "tag": "展開"
+     },
+     {
+      "type": "compare",
+      "heading": "乘法 vs 加法",
+      "left": {
+       "expr": "$x^2\\times x^3=x^5$",
+       "note": "乘法：次數相加"
+      },
+      "right": {
+       "expr": "$x^2+x^3$",
+       "note": "不是同類項，不能合併"
+      },
+      "reason": "乘法次數相加；加法次數不同不能合併"
+     },
+     {
+      "type": "rule",
+      "heading": "多項式除法",
+      "rule": "商的最高次項＝被除式最高次項 ÷ 除式最高次項",
+      "example": "$(x^2+5x+6)\\div(x+2)=x+3$",
+      "tag": "直式除法"
+     },
+     {
+      "type": "rule",
+      "heading": "驗算",
+      "rule": "商 × 除式 ＋ 餘式 ＝ 被除式",
+      "example": "$(x+3)(x+2)=x^2+5x+6$",
+      "tag": "驗算"
+     }
+    ],
+    "pitfalls": [
+     "乘多項式時，每一項都要乘到",
+     "缺項要補 0：$x^3+1$ 寫成 $x^3+0x^2+0x+1$",
+     "除到餘式次數比除式小才停"
+    ],
+    "footer": "展開後，記得合併同類項。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-2-1": {
+   "unitId": "8A-2-1",
+   "volume": "第三冊",
+   "chapter": "第2章 二次方根與畢氏定理",
+   "section": "2-1",
+   "title": "二次方根的意義",
+   "card": {
+    "unitTitle": "二次方根的意義",
+    "title": "二次方根的意義",
+    "subtitle": "根號只取非負的那個",
+    "banner": [
+     "$\\sqrt a$ 是「平方後等於 $a$ 的非負數」",
+     "正數有兩個平方根：$\\sqrt a$ 和 $-\\sqrt a$"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "平方根",
+      "rule": "$a>0$ 時，$a$ 有兩個平方根：$\\sqrt a$ 和 $-\\sqrt a$",
+      "example": "$9$ 的平方根是 $3$ 和 $-3$",
+      "tag": "平方根"
+     },
+     {
+      "type": "compare",
+      "heading": "根號 vs 平方根",
+      "left": {
+       "expr": "$\\sqrt{9}=3$",
+       "note": "根號只取正的"
+      },
+      "right": {
+       "expr": "$\\pm\\sqrt{9}=\\pm3$",
+       "note": "要兩個時才加 ±"
+      },
+      "reason": "問「平方根」有兩個，寫 $\\sqrt{}$ 只有一個"
+     },
+     {
+      "type": "rule",
+      "heading": "開根號",
+      "rule": "$\\sqrt{a^2}=|a|$",
+      "example": "$\\sqrt{(-5)^2}=5$，不是 $-5$",
+      "tag": "開根號"
+     },
+     {
+      "type": "rule",
+      "heading": "估算大小",
+      "rule": "夾在兩個完全平方數之間估計",
+      "example": "$\\sqrt{20}$ 在 4 和 5 之間（$16<20<25$）",
+      "tag": "估算"
+     },
+     {
+      "type": "rule",
+      "heading": "比大小",
+      "rule": "比較根號的大小，就比較根號裡面",
+      "example": "$\\sqrt7<\\sqrt{10}$，因為 $7<10$",
+      "tag": "比大小"
+     }
+    ],
+    "pitfalls": [
+     "$\\sqrt{16}$ 是 $4$，不是 $\\pm4$",
+     "$\\sqrt{a^2+b^2}$ 不等於 $a+b$",
+     "負數沒有實數平方根"
+    ],
+    "footer": "根號裡面一定是 0 或正數。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-2-2": {
+   "unitId": "8A-2-2",
+   "volume": "第三冊",
+   "chapter": "第2章 二次方根與畢氏定理",
+   "section": "2-2",
+   "title": "根式的運算",
+   "card": {
+    "unitTitle": "根式的運算",
+    "title": "根式的運算",
+    "subtitle": "先化簡，同類才能加減",
+    "banner": [
+     "同類方根才能加減：$2\\sqrt3+\\sqrt3=3\\sqrt3$",
+     "乘除：$\\sqrt a\\times\\sqrt b=\\sqrt{ab}$"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "化簡",
+      "rule": "把根號裡的完全平方數提出來",
+      "example": "$\\sqrt{12}=\\sqrt{4\\times3}=2\\sqrt3$",
+      "tag": "化簡"
+     },
+     {
+      "type": "rule",
+      "heading": "加減",
+      "rule": "化簡後，根號內相同才能合併",
+      "example": "$\\sqrt8+\\sqrt2=2\\sqrt2+\\sqrt2=3\\sqrt2$",
+      "tag": "加減"
+     },
+     {
+      "type": "compare",
+      "heading": "加 vs 乘",
+      "left": {
+       "expr": "$\\sqrt2+\\sqrt3=\\sqrt5$",
+       "note": "根號內不能直接相加：錯"
+      },
+      "right": {
+       "expr": "$\\sqrt2\\times\\sqrt3=\\sqrt6$",
+       "note": "乘法才能合併根號內"
+      },
+      "reason": "只有乘除可以把根號合併"
+     },
+     {
+      "type": "rule",
+      "heading": "有理化",
+      "rule": "分母有根號：分子分母同乘根號",
+      "example": "$\\frac1{\\sqrt2}=\\frac{\\sqrt2}{2}$",
+      "tag": "有理化"
+     },
+     {
+      "type": "rule",
+      "heading": "乘法公式",
+      "rule": "$(\\sqrt a+\\sqrt b)(\\sqrt a-\\sqrt b)=a-b$",
+      "example": "$(\\sqrt5+\\sqrt2)(\\sqrt5-\\sqrt2)=3$",
+      "tag": "平方差"
+     }
+    ],
+    "pitfalls": [
+     "$\\sqrt{a+b}$ 不等於 $\\sqrt a+\\sqrt b$",
+     "答案根號內不能還有完全平方因數",
+     "分母不留根號"
+    ],
+    "footer": "先化簡，再合併。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-2-3": {
+   "unitId": "8A-2-3",
+   "volume": "第三冊",
+   "chapter": "第2章 二次方根與畢氏定理",
+   "section": "2-3",
+   "title": "畢氏定理",
+   "card": {
+    "unitTitle": "畢氏定理",
+    "title": "畢氏定理",
+    "subtitle": "先平方、再相加、最後開根號",
+    "banner": [
+     "直角三角形：兩股平方和＝斜邊平方",
+     "$a^2+b^2=c^2$（$c$ 是斜邊）"
+    ],
+    "sections": [
+     {
+      "type": "figure",
+      "heading": "先畫出直角三角形",
+      "caption": "兩股 3、4，斜邊是 5，不是 7",
+      "figure": {
+       "kind": "geometry",
+       "elements": [
+        {
+         "type": "segment",
+         "x1": 1,
+         "y1": 1,
+         "x2": 5,
+         "y2": 1
+        },
+        {
+         "type": "segment",
+         "x1": 5,
+         "y1": 1,
+         "x2": 5,
+         "y2": 4
+        },
+        {
+         "type": "segment",
+         "x1": 1,
+         "y1": 1,
+         "x2": 5,
+         "y2": 4
+        },
+        {
+         "type": "label",
+         "x1": 3,
+         "y1": 0.2,
+         "text": "4"
+        },
+        {
+         "type": "label",
+         "x1": 5.5,
+         "y1": 2.5,
+         "text": "3"
+        },
+        {
+         "type": "label",
+         "x1": 2.6,
+         "y1": 3.1,
+         "text": "c"
+        },
+        {
+         "type": "angle",
+         "x1": 1,
+         "y1": 1,
+         "x2": 5,
+         "y2": 1,
+         "x3": 5,
+         "y3": 4,
+         "text": "90°"
+        }
+       ]
+      }
+     },
+     {
+      "type": "rule",
+      "heading": "求斜邊",
+      "rule": "平方 → 相加 → 開根號",
+      "example": "兩股 6、8：$36+64=100$，$\\sqrt{100}=10$",
+      "tag": "求斜邊"
+     },
+     {
+      "type": "rule",
+      "heading": "求一股",
+      "rule": "斜邊平方減另一股平方，再開根號",
+      "example": "斜邊 13、一股 5：$169-25=144$，另一股 12",
+      "tag": "求一股"
+     },
+     {
+      "type": "compare",
+      "heading": "相加 vs 畢氏",
+      "left": {
+       "expr": "$3+4=7$",
+       "note": "直接相加：錯"
+      },
+      "right": {
+       "expr": "$\\sqrt{3^2+4^2}=5$",
+       "note": "平方、相加、開根號"
+      },
+      "reason": "斜邊一定比兩股的和短"
+     },
+     {
+      "type": "rule",
+      "heading": "畢氏數",
+      "rule": "常見：3,4,5；5,12,13；8,15,17",
+      "example": "$6,8,10$ 是 $3,4,5$ 的 2 倍",
+      "tag": "畢氏數"
+     },
+     {
+      "type": "rule",
+      "heading": "判斷直角",
+      "rule": "三邊滿足 $a^2+b^2=c^2$ 就是直角三角形",
+      "example": "$7,24,25$：$49+576=625$，是直角三角形",
+      "tag": "逆定理"
+     }
+    ],
+    "pitfalls": [
+     "斜邊是直角對面最長的邊",
+     "最後要記得開根號",
+     "求一股時是「減」，不是加"
+    ],
+    "footer": "先確認哪一邊是斜邊。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-3-1": {
+   "unitId": "8A-3-1",
+   "volume": "第三冊",
+   "chapter": "第3章 因式分解",
+   "section": "3-1",
+   "title": "提公因式與乘法公式作因式分解",
+   "card": {
+    "unitTitle": "提公因式與乘法公式作因式分解",
+    "title": "提公因式與公式分解",
+    "subtitle": "先提公因式，再看公式",
+    "banner": [
+     "因式分解：把多項式寫成乘積",
+     "第一步：先看有沒有公因式"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "提公因式",
+      "rule": "把每一項共同的因式提到括號外",
+      "example": "$6x^2+9x=3x(2x+3)$",
+      "tag": "公因式"
+     },
+     {
+      "type": "rule",
+      "heading": "平方差",
+      "rule": "$a^2-b^2=(a+b)(a-b)$",
+      "example": "$x^2-49=(x+7)(x-7)$",
+      "tag": "平方差"
+     },
+     {
+      "type": "rule",
+      "heading": "完全平方",
+      "rule": "$a^2\\pm2ab+b^2=(a\\pm b)^2$",
+      "example": "$x^2+10x+25=(x+5)^2$",
+      "tag": "完全平方"
+     },
+     {
+      "type": "compare",
+      "heading": "平方差 vs 完全平方",
+      "left": {
+       "expr": "$x^2-9=(x-3)^2$",
+       "note": "錯：展開會多出中間項"
+      },
+      "right": {
+       "expr": "$x^2-9=(x+3)(x-3)$",
+       "note": "平方差：一加一減"
+      },
+      "reason": "$(x-3)^2$ 展開有中間項 $-6x$"
+     },
+     {
+      "type": "rule",
+      "heading": "兩步合用",
+      "rule": "先提公因式，再看能不能用公式",
+      "example": "$2x^2-18=2(x^2-9)=2(x+3)(x-3)$",
+      "tag": "兩步"
+     }
+    ],
+    "pitfalls": [
+     "提公因式要提乾淨，括號內不能再有公因式",
+     "提出負號時，括號內每項要變號",
+     "分解完展開，檢查是否還原"
+    ],
+    "footer": "分解完，展開驗算一次。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-3-2": {
+   "unitId": "8A-3-2",
+   "volume": "第三冊",
+   "chapter": "第3章 因式分解",
+   "section": "3-2",
+   "title": "利用十字交乘法因式分解",
+   "card": {
+    "unitTitle": "利用十字交乘法因式分解",
+    "title": "十字交乘法",
+    "subtitle": "找兩數：乘積是常數、和是一次項",
+    "banner": [
+     "$x^2+bx+c$：找兩數，乘積 $c$、和 $b$",
+     "$ax^2+bx+c$：用十字交乘試出來"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "找兩數",
+      "rule": "$x^2+(p+q)x+pq=(x+p)(x+q)$",
+      "example": "$x^2+5x+6=(x+2)(x+3)$",
+      "tag": "找兩數"
+     },
+     {
+      "type": "rule",
+      "heading": "常數項是負",
+      "rule": "常數項為負：兩數一正一負",
+      "example": "$x^2+x-12=(x+4)(x-3)$",
+      "tag": "異號"
+     },
+     {
+      "type": "rule",
+      "heading": "首項不是 1",
+      "rule": "十字交乘：左右乘積相加＝一次項",
+      "example": "$2x^2+7x+3=(2x+1)(x+3)$，$2\\times3+1\\times1=7$",
+      "tag": "十字交乘"
+     },
+     {
+      "type": "compare",
+      "heading": "符號看一次項",
+      "left": {
+       "expr": "$x^2-5x+6=(x-2)(x-3)$",
+       "note": "常數正、一次項負 → 兩數都負"
+      },
+      "right": {
+       "expr": "$x^2+5x+6=(x+2)(x+3)$",
+       "note": "常數正、一次項正 → 兩數都正"
+      },
+      "reason": "乘積為正 → 同號，符號看一次項"
+     },
+     {
+      "type": "rule",
+      "heading": "驗算",
+      "rule": "分解後展開，檢查中間項",
+      "example": "$(x-2)(x-3)=x^2-5x+6$",
+      "tag": "驗算"
+     }
+    ],
+    "pitfalls": [
+     "要同時符合「乘積」和「和」",
+     "常數項是負的，兩個數一定異號",
+     "有公因式時，先提出再十字交乘"
+    ],
+    "footer": "先試乘積，再檢查和。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-4-1": {
+   "unitId": "8A-4-1",
+   "volume": "第三冊",
+   "chapter": "第4章 一元二次方程式",
+   "section": "4-1",
+   "title": "因式分解法解一元二次方程式",
+   "card": {
+    "unitTitle": "因式分解法解一元二次方程式",
+    "title": "因式分解法解方程式",
+    "subtitle": "乘積是 0，就有一個因式是 0",
+    "banner": [
+     "若 $A\\times B=0$，則 $A=0$ 或 $B=0$",
+     "移項成 0 → 因式分解 → 各因式令為 0"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "步驟",
+      "rule": "先把右邊化成 0，再因式分解",
+      "example": "$x^2-5x+6=0\\Rightarrow(x-2)(x-3)=0$",
+      "tag": "步驟"
+     },
+     {
+      "type": "rule",
+      "heading": "拆開解",
+      "rule": "每個因式分別等於 0",
+      "example": "$x-2=0$ 或 $x-3=0$，所以 $x=2$ 或 $3$",
+      "tag": "兩個解"
+     },
+     {
+      "type": "compare",
+      "heading": "右邊要是 0",
+      "left": {
+       "expr": "$x(x-3)=4$",
+       "note": "右邊不是 0，不能分開"
+      },
+      "right": {
+       "expr": "$x(x-3)=0$",
+       "note": "右邊是 0，才能分開"
+      },
+      "reason": "乘積是 0，才有「其中一個是 0」"
+     },
+     {
+      "type": "rule",
+      "heading": "別約掉 x",
+      "rule": "兩邊不要同除 $x$，會漏掉 $x=0$",
+      "example": "$x^2=3x\\Rightarrow x(x-3)=0$，$x=0$ 或 $3$",
+      "tag": "別約掉"
+     },
+     {
+      "type": "rule",
+      "heading": "重根",
+      "rule": "兩個因式一樣，只有一個解",
+      "example": "$(x-4)^2=0\\Rightarrow x=4$",
+      "tag": "重根"
+     }
+    ],
+    "pitfalls": [
+     "一定要先移項，讓右邊是 0",
+     "有兩個解時，兩個都要寫",
+     "解出來代回原方程式檢查"
+    ],
+    "footer": "先變成「乘積＝0」，再拆開。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-4-2": {
+   "unitId": "8A-4-2",
+   "volume": "第三冊",
+   "chapter": "第4章 一元二次方程式",
+   "section": "4-2",
+   "title": "配方法與公式解",
+   "card": {
+    "unitTitle": "配方法與公式解",
+    "title": "配方法與公式解",
+    "subtitle": "配方法會推出公式解",
+    "banner": [
+     "配方法：變成 $(x+p)^2=q$",
+     "公式解：$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "公式解",
+      "rule": "$ax^2+bx+c=0$：$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$",
+      "example": "$x^2-4x+1=0$：$x=2\\pm\\sqrt3$",
+      "tag": "公式解"
+     },
+     {
+      "type": "rule",
+      "heading": "判別式",
+      "rule": "$D=b^2-4ac$：正有兩解、0 有一解、負無實數解",
+      "example": "$x^2+2x+5=0$：$D=4-20<0$，無實數解",
+      "tag": "判別式"
+     },
+     {
+      "type": "rule",
+      "heading": "配方法",
+      "rule": "兩邊加上「一次項係數一半」的平方",
+      "example": "$x^2+6x=1\\Rightarrow(x+3)^2=10$",
+      "tag": "配方"
+     },
+     {
+      "type": "compare",
+      "heading": "兩邊都要加",
+      "left": {
+       "expr": "$x^2+6x=1\\Rightarrow(x+3)^2=1$",
+       "note": "只加左邊：錯"
+      },
+      "right": {
+       "expr": "$x^2+6x+9=1+9$",
+       "note": "兩邊都加 9"
+      },
+      "reason": "等式兩邊要做一樣的事"
+     }
+    ],
+    "pitfalls": [
+     "$b$ 是負的時，$-b$ 要變成正的",
+     "分母的 $2a$ 要除整個分子",
+     "$D<0$ 就停：沒有實數解"
+    ],
+    "footer": "先整理成 $ax^2+bx+c=0$。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-4-3": {
+   "unitId": "8A-4-3",
+   "volume": "第三冊",
+   "chapter": "第4章 一元二次方程式",
+   "section": "4-3",
+   "title": "應用問題",
+   "card": {
+    "unitTitle": "應用問題",
+    "title": "二次方程式應用",
+    "subtitle": "解出兩個答案，要檢查合不合理",
+    "banner": [
+     "設未知數 → 列方程式 → 解 → 檢查",
+     "長度、人數不能是負的"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "面積",
+      "rule": "長方形面積＝長 × 寬",
+      "example": "長比寬多 3，面積 40：$x(x+3)=40$，$x=5$",
+      "tag": "面積"
+     },
+     {
+      "type": "rule",
+      "heading": "連續整數",
+      "rule": "連續兩整數設 $x$、$x+1$",
+      "example": "積是 56：$x^2+x-56=0$，$x=7$ 或 $-8$",
+      "tag": "連續整數"
+     },
+     {
+      "type": "rule",
+      "heading": "畢氏問題",
+      "rule": "直角三角形問題常用畢氏定理",
+      "example": "兩股 $x$、$x+1$，斜邊 5：$x^2+(x+1)^2=25$，$x=3$",
+      "tag": "畢氏"
+     },
+     {
+      "type": "rule",
+      "heading": "捨去不合",
+      "rule": "兩個解要檢查哪個符合題意",
+      "example": "邊長 $x=-8$ 不合，只留 $x=5$",
+      "tag": "檢查"
+     }
+    ],
+    "pitfalls": [
+     "解出的長度、人數不能是負的",
+     "列式前先寫出 $x$ 代表什麼",
+     "答案要寫單位"
+    ],
+    "footer": "兩個解都要問：合不合理？"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "8A-5-1": {
+   "unitId": "8A-5-1",
+   "volume": "第三冊",
+   "chapter": "第5章 統計資料處理",
+   "section": "5-1",
+   "title": "統計資料處理",
+   "card": {
+    "unitTitle": "統計資料處理",
+    "title": "統計資料處理",
+    "subtitle": "分組資料用組中點代表",
+    "banner": [
+     "分組資料：用「組中點」代表這一組",
+     "累積次數：從第一組加到這一組"
+    ],
+    "sections": [
+     {
+      "type": "rule",
+      "heading": "組中點",
+      "rule": "組中點＝（組下限＋組上限）÷ 2",
+      "example": "$40\\sim50$ 的組中點是 $45$",
+      "tag": "組中點"
+     },
+     {
+      "type": "rule",
+      "heading": "分組平均",
+      "rule": "平均數＝（組中點×次數）總和 ÷ 總次數",
+      "example": "組中點 5、15，次數 2、3：$\\frac{5\\times2+15\\times3}{5}=11$",
+      "tag": "平均數"
+     },
+     {
+      "type": "compare",
+      "heading": "次數 vs 累積次數",
+      "left": {
+       "expr": "次數",
+       "note": "只有這一組的個數"
+      },
+      "right": {
+       "expr": "累積次數",
+       "note": "這一組加上前面所有組"
+      },
+      "reason": "最後一組的累積次數＝總人數"
+     },
+     {
+      "type": "rule",
+      "heading": "累積次數",
+      "rule": "累積次數＝這一組和前面所有組的總和",
+      "example": "次數 $2,3,5$ → 累積次數 $2,5,10$",
+      "tag": "累積次數"
+     },
+     {
+      "type": "rule",
+      "heading": "中位數所在組",
+      "rule": "中位數落在累積次數過一半的那一組",
+      "example": "共 20 人：第 10、11 筆所在的組",
+      "tag": "中位數"
+     }
+    ],
+    "pitfalls": [
+     "組中點不是次數最多的那一個",
+     "累積次數要從第一組往下加",
+     "分組後算的平均數只是估計值"
+    ],
+    "footer": "分組資料：用組中點當代表。"
+   },
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
   }
  }
 }
