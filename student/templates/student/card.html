@@ -1,5 +1,5 @@
 {% extends "core/base.html" %}
-{% block title %}{{ c.title }}｜重點卡{% endblock %}
+{% block title %}{{ c.title }}｜錯題卡{% endblock %}
 {% block content %}
 <style>
 .card-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
@@ -12,7 +12,7 @@
   <button type="button" class="primary" id="dl-png">下載成圖片</button>
   <button type="button" onclick="window.print()">列印</button>
   {% if is_owner and card.unit_id %}<button type="button" id="regen" data-unit="{{ card.unit_id }}">重新產生</button>{% endif %}
-  {% if is_owner %}<a href="/student/cards">我的重點卡</a>{% endif %}
+  {% if is_owner %}<a href="/student/cards">我的錯題卡</a>{% endif %}
   <span id="tool-msg" class="muted" aria-live="polite"></span>
 </div>
 {% include "student/_card.html" %}
@@ -30,7 +30,7 @@
     window.htmlToImage.toPng(card, { pixelRatio: 2, backgroundColor: "#fbf8ef" }).then(function (url) {
       card.style.transform = old;
       var a = document.createElement("a");
-      a.href = url; a.download = "重點卡-{{ c.unitTitle|escapejs }}.png"; a.click();
+      a.href = url; a.download = "錯題卡-{{ c.unitTitle|escapejs }}.png"; a.click();
       msg.textContent = "";
     }, function () {
       card.style.transform = old;

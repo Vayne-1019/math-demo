@@ -1,7 +1,7 @@
 from django.urls import path
 from django.views.generic import RedirectView
 
-from . import card_views, uploads, views
+from . import card_views, unit_note_views, uploads, views
 
 urlpatterns = [
     path("student", RedirectView.as_view(url="/student/problems")),
@@ -13,6 +13,8 @@ urlpatterns = [
     path("api/uploads", uploads.upload),
     path("api/me/study-cards", card_views.generate_card),
     path("student/cards", card_views.my_cards_page, name="student-cards"),
+    path("student/unit-notes", unit_note_views.unit_notes_index, name="student-unit-notes"),
+    path("student/unit-notes/<str:unit_id>", unit_note_views.unit_note_page, name="student-unit-note"),
     path("cards/<str:card_id>", card_views.card_page, name="study-card"),
     path("api/attachments/<str:attachment_id>", uploads.view_attachment),
 ]

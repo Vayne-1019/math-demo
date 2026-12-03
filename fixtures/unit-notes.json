@@ -2082,17 +2082,17 @@
   "8A-2-1": {
    "unitId": "8A-2-1",
    "volume": "第三冊",
-   "chapter": "第2章 二次方根與畢氏定理",
+   "chapter": "第2章 平方根與畢氏定理",
    "section": "2-1",
-   "title": "二次方根的意義",
+   "title": "平方根的意義",
    "usage": {
     "in": 0,
     "out": 0
    },
    "cards": [
     {
-     "unitTitle": "二次方根的意義",
-     "title": "二次方根的意義",
+     "unitTitle": "平方根的意義",
+     "title": "平方根的意義",
      "subtitle": "根號只取非負的那個",
      "banner": [
       "$\\sqrt a$ 是「平方後等於 $a$ 的非負數」",
@@ -2153,7 +2153,7 @@
   "8A-2-2": {
    "unitId": "8A-2-2",
    "volume": "第三冊",
-   "chapter": "第2章 二次方根與畢氏定理",
+   "chapter": "第2章 平方根與畢氏定理",
    "section": "2-2",
    "title": "根式的運算",
    "usage": {
@@ -4373,15 +4373,15 @@
    "volume": "第五冊",
    "chapter": "第3章 推理證明與三角形的心",
    "section": "3-2",
-   "title": "三角形的心",
+   "title": "三角形的外心、內心與重心",
    "usage": {
     "in": 0,
     "out": 0
    },
    "cards": [
     {
-     "unitTitle": "三角形的心",
-     "title": "三角形的心",
+     "unitTitle": "三角形的外心、內心與重心",
+     "title": "三角形的外心、內心、重心",
      "subtitle": "外心、內心、重心",
      "banner": [
       "外心：中垂線交點；內心：角平分線交點",

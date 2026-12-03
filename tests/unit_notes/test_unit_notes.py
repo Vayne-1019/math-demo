@@ -55,3 +55,44 @@ def test_retired_unit_id_is_merged_without_losing_problems(db):
     p.refresh_from_db()
     assert p.unit_id == "7B-5-1"
     assert not Unit.objects.filter(id="7B-5-2").exists()
+
+
+# ---------- 網站頁面 ----------
+def test_pages_need_login(client):
+    for url in ("/student/unit-notes", "/student/unit-notes/7B-6-1"):
+        r = client.get(url)
+        assert r.status_code == 302 and r["Location"].startswith("/login")
+
+
+def test_index_lists_all_units_by_grade(seeded_db, client_as):
+    r = client_as("student-a").get("/student/unit-notes")
+    assert r.status_code == 200
+    html = r.content.decode()
+    for text in ("一上", "三下", "線對稱與三視圖", "統計圖表與統計數據", "平方根的意義"):
+        assert text in html
+    assert html.count('href="/student/unit-notes/') == 60
+
+
+def test_unit_page_shows_every_card_without_ai_or_quota(seeded_db, client_as, monkeypatch):
+    from core.models import UsageLog
+
+    def boom(*a, **k):
+        raise AssertionError("單元重點不應該呼叫 AI")
+
+    monkeypatch.setattr("aiclient.client.get_ai_client", boom)
+    before = UsageLog.objects.count()
+    r = client_as("student-a").get("/student/unit-notes/7B-6-1")
+    html = r.content.decode()
+    assert r.status_code == 200
+    assert "線對稱圖形" in html and "三視圖" in html and "第 2 張，共 2 張" in html
+    assert "不是 AI 現場產生" in html
+    assert UsageLog.objects.count() == before
+
+
+def test_unit_page_unknown_unit_is_404(seeded_db, client_as):
+    assert client_as("student-a").get("/student/unit-notes/nope").status_code == 404
+
+
+def test_my_cards_wording_renamed(seeded_db, client_as):
+    html = client_as("student-a").get("/student/cards").content.decode()
+    assert "我的錯題卡" in html and "重點卡" not in html
