@@ -183,20 +183,22 @@ def _fig_numberline(f: dict) -> Optional[str]:
     def sx(x):
         return pad + (x - lo) / (hi - lo) * (FIG_W - 2 * pad)
 
-    body = f'<line x1="{pad - 10}" y1="{y}" x2="{FIG_W - pad + 10}" y2="{y}" class="axis"/>'
+    body = ('<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" '
+            'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2412b"/></marker></defs>')
+    body += f'<line x1="{pad - 10}" y1="{y}" x2="{FIG_W - pad + 10}" y2="{y}" class="axis"/>'
     step = 1 if hi - lo <= 20 else 5
     t = math.ceil(lo / step) * step
     while t <= hi:
         body += (f'<line x1="{sx(t):.1f}" y1="{y - 5}" x2="{sx(t):.1f}" y2="{y + 5}" class="axis"/>'
-                 f'<text x="{sx(t):.1f}" y="{y + 22}" class="tick">{int(t) if t == int(t) else t}</text>')
+                 f'<text x="{sx(t):.1f}" y="{y + 22}" class="tick">{str(int(t) if t == int(t) else t).replace("-", "−")}</text>')
         t += step
     for ar in (f.get("arrows") or [])[:3]:
         a, b = _f(ar.get("from")), _f(ar.get("to"))
         if a is None or b is None or not (lo <= a <= hi and lo <= b <= hi) or a == b:
             continue
         mid = (sx(a) + sx(b)) / 2
-        body += (f'<path d="M{sx(a):.1f},{y - 8} Q{mid:.1f},{y - 60} {sx(b):.1f},{y - 8}" class="arrow"/>'
-                 f'<circle cx="{sx(b):.1f}" cy="{y - 8}" r="3" class="dot"/>')
+        body += (f'<path d="M{sx(a):.1f},{y - 8} Q{mid:.1f},{y - 60} {sx(b):.1f},{y - 8}" class="arrow" '
+                 f'marker-end="url(#ah)"/>')
     for p in (f.get("points") or [])[:6]:
         px = _f(p.get("x"))
         if px is None or not (lo <= px <= hi):
