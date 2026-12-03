@@ -69,7 +69,7 @@ def recommend_for_student(student_id: str) -> list[dict]:
         unit = Unit.objects.get(pk=unit_id)
         for v in UnitVideo.objects.filter(unit_id=unit_id).order_by("title"):
             item = {
-                "unitId": unit_id, "unitTitle": unit.title, "title": v.title,
+                "unitId": unit_id, "unitTitle": f"{unit.volume}｜{unit.section} {unit.title}", "title": v.title,
                 "url": v.url, "isDemo": v.is_demo, "reason": reasons[unit_id],
             }
             if v.is_demo:  # 示範連結：外觀照一般推薦，連結隨機換

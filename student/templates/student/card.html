@@ -4,7 +4,7 @@
 <style>
 .card-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 @media print{.site-header,.site-footer,.card-tools,.card-meta{display:none!important}body{background:#fff!important}
-  main{padding:0!important;max-width:none!important}.sc{transform:none!important}}
+  main{padding:0!important;max-width:none!important}}
 </style>
 <p class="card-meta muted">{{ card.student.display_name }}・{% if card.unit %}{{ card.unit.volume }}｜{{ card.unit.section }} {{ card.unit.title }}{% else %}{{ c.unitTitle }}{% endif %}・{{ card.updated_at|date:"n/j H:i" }} 更新
   {% if card.source == "seed" %}<span class="badge">範例卡（展示資料）</span>{% elif card.source == "mock" %}<span class="badge">模擬模式</span>{% else %}<span class="badge">AI 產生</span>{% endif %}</p>
@@ -25,15 +25,14 @@
     var card = document.getElementById("study-card");
     if (!window.htmlToImage) { msg.textContent = "下載工具沒載入，請改用「列印」另存成 PDF。"; return; }
     msg.textContent = "產生圖片中…";
-    var old = card.style.transform;
-    card.style.transform = "";  // 用原尺寸 720px 輸出
+    card.classList.add("sc-export");  // 手機上也用電腦版 720px 版面輸出
     window.htmlToImage.toPng(card, { pixelRatio: 2, backgroundColor: "#fbf8ef" }).then(function (url) {
-      card.style.transform = old;
+      card.classList.remove("sc-export");
       var a = document.createElement("a");
       a.href = url; a.download = "錯題卡-{{ c.unitTitle|escapejs }}.png"; a.click();
       msg.textContent = "";
     }, function () {
-      card.style.transform = old;
+      card.classList.remove("sc-export");
       msg.textContent = "這個瀏覽器無法轉成圖片，請改用「列印」另存成 PDF。";
     });
   });

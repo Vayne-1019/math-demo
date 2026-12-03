@@ -1,4 +1,4 @@
-{# 重點卡：固定寬 720px（.sc），手機由外層 .sc-fit 等比例縮小。內容都已在後端截斷、驗證，這裡只排版、自動跳脫。 #}
+{# 重點卡：電腦上寬 720px；手機（窄於 760px）改成跟螢幕同寬、一欄排列、字級不縮。下載圖片時暫時加 .sc-export 用 720px 輸出。內容都已在後端截斷、驗證，這裡只排版、自動跳脫。 #}
 <style>
 .sc-fit{width:100%;overflow:hidden}
 .sc{width:720px;box-sizing:border-box;background:#fbf8ef;color:#2b2a27;padding:28px 26px 24px;border-radius:14px;
@@ -42,6 +42,16 @@
 .sc .pit ul{margin:0;padding-left:1.2em;font-size:14px}
 .sc .foot{background:#262626;color:#fff;border-radius:12px;padding:14px;text-align:center;font-size:16px}
 .sc .mark{text-align:right;font-size:11px;color:#a19a8c;margin-top:8px}
+/* 手機：卡片跟著螢幕寬，不再整張縮小 */
+@media (max-width:760px){
+  .sc:not(.sc-export){width:100%;padding:18px 14px 16px}
+  .sc:not(.sc-export) h1{font-size:24px}
+  .sc:not(.sc-export) .banner{font-size:16px;padding:12px 14px}
+  .sc:not(.sc-export) .sec{padding:10px 12px}
+  .sc:not(.sc-export) .pair{grid-template-columns:minmax(0,1fr)}
+  .sc:not(.sc-export) .card-fig{width:100%;height:auto}
+  .sc:not(.sc-export) .rule .kx,.sc:not(.sc-export) .side .kx{font-size:18px}
+}
 </style>
 <div class="sc-fit"><div class="sc" id="{{ dom_id|default:'study-card' }}">
   <h1>{{ c.title }}</h1>
@@ -69,20 +79,3 @@
   {% if c.footer %}<div class="foot">{{ c.footer }}</div>{% endif %}
   <p class="mark">不給答案之書・{% if card.unit %}{{ card.unit.volume }}｜{{ card.unit.section }} {{ card.unit.title }}{% else %}{{ c.unitTitle }}{% endif %}</p>
 </div></div>
-<script>
-(function () {
-  // 手機：卡片固定 720px，依外框寬度等比例縮小（不改版面）。一頁有多張卡時每張各自縮
-  function fit() {
-    document.querySelectorAll(".sc-fit").forEach(function (box) {
-      var card = box.querySelector(".sc");
-      if (!card) return;
-      var s = Math.min(1, box.clientWidth / 720);
-      card.style.transform = s < 1 ? "scale(" + s + ")" : "";
-      box.style.height = s < 1 ? (card.offsetHeight * s) + "px" : "";
-    });
-  }
-  window.addEventListener("resize", fit);
-  window.addEventListener("load", fit);
-  fit();
-})();
-</script>

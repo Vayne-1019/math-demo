@@ -14,7 +14,8 @@
     var g = $("f-grade").value, u = $("f-unit").value, t = $("f-tag").value, st = $("f-status").value;
     if (skip !== "grade" && g && (p.unitId || "").slice(0, 2) !== g) return false;
     if (skip !== "unit" && skip !== "grade" && u && p.unitId !== u) return false;
-    if (t && p.tagIds.indexOf(t) < 0) return false;
+    if (skip !== "tag" && t === "__NONE__" && p.tagIds.length) return false;
+    if (skip !== "tag" && t && t !== "__NONE__" && p.tagIds.indexOf(t) < 0) return false;
     if (st && p.status !== st) return false;
     return true;
   }
@@ -40,10 +41,24 @@
       var label = (cfg.grades || []).filter(function (y) { return y.id === x.grade; })[0];
       var head = (g ? "" : (label ? label.label + " " : "")) + x.chapter;
       if (head !== chapter) { html += (chapter ? "</optgroup>" : "") + '<optgroup label="' + B2.esc(head) + '">'; chapter = head; }
-      html += '<option value="' + x.id + '">' + B2.esc(x.section + " " + x.title) + "（" + (uc[x.id] || 0) + "）</option>";
+      html += '<option value="' + x.id + '">' + B2.esc((g ? "" : (label ? label.label + " " : "")) + x.section + " " + x.title) + "（" + (uc[x.id] || 0) + "）</option>";
     });
     uSel.innerHTML = html + (chapter ? "</optgroup>" : "");
     uSel.value = (u && (!g || u.slice(0, 2) === g)) ? u : "";
+    // 標籤：只列出自己錯題裡真的出現過的（後面是題數）；沒有標籤的歸「錯因待判定」
+    var tSel = $("f-tag"), t = tSel.value, tc = {}, none = 0;
+    items.forEach(function (p) {
+      if (!matches(p, "tag")) return;
+      if (!p.tagIds.length) none++;
+      p.tagIds.forEach(function (k) { tc[k] = (tc[k] || 0) + 1; });
+    });
+    if (t && t !== "__NONE__" && !tc[t]) tc[t] = 0;
+    var th = '<option value="">全部</option>' + Object.keys(tc).map(function (k) {
+      return '<option value="' + B2.esc(k) + '">' + B2.esc(B2.tagLabel(k)) + "（" + tc[k] + "）</option>";
+    }).join("");
+    if (none || t === "__NONE__") th += '<option value="__NONE__">錯因待判定（' + none + "）</option>";
+    tSel.innerHTML = th;
+    tSel.value = t;
   }
 
   function card(p) {
