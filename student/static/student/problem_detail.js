@@ -26,7 +26,8 @@
         return '<a href="' + B2.esc(a.url) + '" target="_blank" rel="noopener">' + img + B2.esc(a.filename) + "</a>";
       }).join("") + "</div>" : "") +
       (P.description ? '<div class="desc">我卡在：' + B2.esc(P.description) + "</div>" : "") +
-      '<div class="row"><button type="button" id="b-und">' + (P.selfUnderstood ? "取消標記" : "我已理解這個觀念") + "</button></div>";
+      '<div class="row"><button type="button" id="b-und">' + (P.selfUnderstood ? "取消標記" : "我已理解這個觀念") + "</button>" +
+      '<button type="button" id="b-del" class="danger">刪除這題</button></div>';
     $("attempts").textContent = P.lastResult
       ? "最近一次檢核結果：" + B2.resultLabel[P.lastResult] + "（歷次明細待後端詳情 API，待確認）"
       : "還沒有檢核紀錄。";
@@ -34,6 +35,14 @@
   }
 
   $("top").addEventListener("click", function (e) {
+    if (e.target.closest("#b-del")) {
+      if (!confirm("確定要刪除這一題嗎？照片、AI 對話和檢核紀錄會一起刪掉，刪了不能復原。")) return;
+      B2.api("/problems/" + encodeURIComponent(pid) + "/delete", { method: "POST", body: {} }).then(function (res) {
+        if (!res.ok) { alert("尚未刪除：" + B2.errMsg(res)); return; }
+        location.href = "/student/problems";
+      }, function () { alert("網路不穩，尚未刪除。"); });
+      return;
+    }
     if (!e.target.closest("#b-und")) return;
     var want = !P.selfUnderstood;
     if (want && P.status !== "PASSED_ONCE" && !confirm("建議先做一題同類題確認喔。仍要標記為已理解嗎？")) return;
