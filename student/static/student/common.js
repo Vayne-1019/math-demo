@@ -91,6 +91,17 @@
     return (res && res.data && res.data.error && res.data.error.message) || "發生錯誤，請稍後再試";
   };
 
+  // 單元完整名稱：「一上｜一元一次方程式・應用問題」（只寫「應用問題」學生分不出是哪一章）
+  B2.unitLabel = function (id, fallback) {
+    var u = (cfg.units || []).filter(function (x) { return x.id === id; })[0];
+    if (!u) return fallback || "未分類單元";
+    var g = (cfg.grades || []).filter(function (x) { return x.id === u.grade; })[0];
+    var ch = String(u.chapter || "").replace(/^第\s*\d+\s*章\s*/, "");
+    return (g ? g.label + "｜" : "") + (ch && ch !== u.title ? ch + "・" : "") + u.title;
+  };
+  B2.unitBadge = function (p) {
+    return '<span class="badge unit">' + B2.esc(p.unitId ? B2.unitLabel(p.unitId, p.unitTitle) : "未分類單元") + "</span> ";
+  };
   B2.tagLabel = function (id) { return (cfg.tagLabels && cfg.tagLabels[id]) || id; };
 
   B2.resultLabel = { PASSED: "通過", FAILED: "未通過", UNDETERMINED: "無法判定", PENDING_REVIEW: "待覆核" };
