@@ -403,16 +403,21 @@ CARD_SYSTEM = """你是國中數學老師，要替「這一位學生」做一張
 
 
 def pick_unit(student_id: str) -> Optional[str]:
-    """選這位學生最需要的單元：未理解的錯題數＋提問次數最多的單元。"""
+    """選這位學生最需要的單元：未理解的錯題數＋提問次數最多的單元。已經整理過、沒有新錯題的單元不選。"""
     from collections import Counter
 
     from core.models import Problem, StudentQuestion
 
+    from .card_status import unit_status
+
+    fresh = {r["unit"].id for r in unit_status(student_id) if r["state"] == "fresh"}
     c = Counter()
     for p in Problem.objects.filter(student_id=student_id, unit__isnull=False, self_understood_at__isnull=True):
         c[p.unit_id] += 2
     for q in StudentQuestion.objects.filter(student_id=student_id, problem__unit__isnull=False).select_related("problem"):
         c[q.problem.unit_id] += 1
+    for u in fresh:
+        c.pop(u, None)
     return c.most_common(1)[0][0] if c else None
 
 
