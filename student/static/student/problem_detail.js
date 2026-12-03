@@ -195,8 +195,8 @@
     box.focus(); box.setSelectionRange(pos, pos);
   }
   function showMini(id) {
-    ["pow", "frac"].forEach(function (k) { $("mini-" + k).hidden = k !== id || !$("mini-" + k).hidden; });
-    var first = { pow: "pow-base", frac: "frac-den" }[id];
+    ["pow", "frac", "sqrt"].forEach(function (k) { $("mini-" + k).hidden = k !== id || !$("mini-" + k).hidden; });
+    var first = { pow: "pow-base", frac: "frac-den", sqrt: "sqrt-in" }[id];
     if (!$("mini-" + id).hidden) $(first).focus();
   }
   document.querySelectorAll(".math-keys [data-ins]").forEach(function (btn) {
@@ -214,6 +214,16 @@
   B2.mathFrac = function (num, den, neg) {
     num = String(num).trim(); den = String(den).trim();
     return num && den ? (neg ? "-" : "") + num + "/" + den : "";
+  };
+  B2.mathSqrt = function (x) {  // √5；算式要整個包住：√(2+3)
+    x = String(x).trim();
+    if (!x) return "";
+    return "√" + (/^[0-9a-zA-Z.]+$/.test(x) || /^\(.*\)$/.test(x) ? x : "(" + x + ")");
+  };
+  $("sqrt-ok").onclick = function () {
+    var t = B2.mathSqrt($("sqrt-in").value);
+    if (!t) return;
+    insert(t + " "); $("sqrt-in").value = ""; $("mini-sqrt").hidden = true;
   };
   $("pow-ok").onclick = function () {
     var t = B2.mathPow($("pow-base").value, $("pow-exp").value);

@@ -34,7 +34,7 @@
   <div class="math-keys" aria-label="插入數學符號">
     <button type="button" data-mini="pow">次方</button>
     <button type="button" data-mini="frac">分數</button>
-    <button type="button" data-ins="√">根號</button>
+    <button type="button" data-mini="sqrt">根號</button>
     <button type="button" data-ins="-">負號</button>
     <button type="button" data-ins="()" data-back="1">括號</button>
     <button type="button" data-ins="×">乘</button>
@@ -45,6 +45,10 @@
     <input id="pow-base" inputmode="text" placeholder="底數" aria-label="底數，例如 2 或 -7"> 的
     <input id="pow-exp" inputmode="numeric" placeholder="指數" aria-label="指數，例如 7"> 次方
     <button type="button" class="primary" id="pow-ok">放進去</button>
+  </div>
+  <div class="math-mini" id="mini-sqrt" hidden>
+    根號 <input id="sqrt-in" inputmode="text" placeholder="裡面" aria-label="根號裡面的數或算式，例如 5 或 2+3">
+    <button type="button" class="primary" id="sqrt-ok">放進去</button>
   </div>
   <div class="math-mini" id="mini-frac" hidden>
     <input id="frac-den" inputmode="numeric" placeholder="分母" aria-label="分母"> 分之
