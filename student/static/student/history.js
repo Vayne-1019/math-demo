@@ -8,7 +8,7 @@
     var text = {}, unit = {};
     (probs.ok ? probs.data : []).forEach(function (p) {
       text[p.id] = p.questionText;
-      if (p.unitId) unit[p.unitId] = p.unitTitle;
+      if (p.unitId) unit[p.unitId] = B2.unitLabel(p.unitId, p.unitTitle);
     });
     list.innerHTML = res.data.map(function (h) {
       return '<div class="card"><strong>' + B2.esc(h.tagId ? B2.tagLabel(h.tagId) : "錯因待判定") + "</strong>　錯過 " + h.count + " 次" +

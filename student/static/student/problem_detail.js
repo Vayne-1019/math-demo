@@ -17,7 +17,7 @@
     var top = $("top");
     top.className = "card" + (P.selfUnderstood ? " understood" : "");
     $("problem").innerHTML =
-      '<div class="muted">' + B2.esc(P.unitTitle || "未分類單元") + "　" + B2.esc(B2.statusLabel[P.status] || P.status) +
+      '<div class="muted">' + B2.unitBadge(P) + B2.esc(B2.statusLabel[P.status] || P.status) +
       (P.selfUnderstood ? ' <span class="badge">已理解・曾錯過</span>' : "") + " " +
       P.tagIds.map(function (t) { return '<span class="badge">' + B2.esc(B2.tagLabel(t)) + "</span>"; }).join(" ") + "</div>" +
       '<p class="q">' + keepOptions(B2.mathify(P.questionText)) + "</p>" +
@@ -77,7 +77,7 @@
     box.innerHTML = "<h2>這張照片裡有 " + qs.length + " 題，要問哪幾題？</h2>" +
       '<p class="muted">勾選做錯、想問的題目；每一題會變成一筆錯題，各自有自己的提示。</p>' +
       qs.map(function (q, i) {
-        return '<label class="pick-q"><input type="checkbox" data-i="' + i + '"' + (qs.length <= 3 ? " checked" : "") + "> <strong>' +
+        return '<label class="pick-q"><input type="checkbox" data-i="' + i + '"' + (qs.length <= 3 ? " checked" : "") + '> <strong>' +
           B2.esc(q.label || "第 " + (i + 1) + " 題") + "</strong>　<span>" + B2.mathify(q.text) + "</span></label>";
       }).join("") +
       '<div class="row"><button type="button" class="primary" id="b-pick">開始問這幾題</button></div><div id="pick-err" class="err"></div>';
@@ -91,7 +91,7 @@
         P = res.data.problem; renderProblem(); setAssist(res.data.assist);
         box.innerHTML = res.data.others.length
           ? "<p>另外 " + res.data.others.length + " 題已經加到錯題本：</p><ul>" + res.data.others.map(function (o) {
-              return '<li><a href="/student/problems/' + encodeURIComponent(o.id) + '">' + B2.mathify(o.questionText) + "</a></li>";
+              return '<li><a href="/student/problems/' + encodeURIComponent(o.id) + '">' + B2.unitBadge(o) + B2.mathify(o.questionText) + "</a></li>";
             }).join("") + "</ul>"
           : "";
         box.hidden = !res.data.others.length;
