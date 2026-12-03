@@ -4,7 +4,7 @@ import json
 from django.core.management import call_command
 from django.test import Client
 
-from core.models import StudyCard, UsageLog, User
+from core.models import Problem, StudyCard, UsageLog, User
 from student import cards
 
 LONG = "超長" * 200
@@ -53,8 +53,15 @@ def test_generate_with_mock_counts_limit_and_keeps_latest(settings, seeded_db, c
     card = StudyCard.objects.get(id=r.json()["id"])
     assert card.source == "mock" and card.unit_id and card.data["sections"]
     assert UsageLog.objects.filter(purpose="study_card", ok=True).count() == 1
+    # 同單元沒有新錯題：不呼叫 AI、不扣額度，直接指到原本那張
     r2 = c.post("/api/me/study-cards", data=json.dumps({"unitId": card.unit_id}), content_type="application/json")
-    assert r2.json()["id"] == card.id and StudyCard.objects.count() == 1  # 同單元只留最新一張
+    assert r2.status_code == 200 and r2.json()["upToDate"] and r2.json()["id"] == card.id
+    assert UsageLog.objects.filter(purpose="study_card").count() == 1
+    # 有新錯題才重新產生；同單元仍只留最新一張
+    Problem.objects.create(student_id=card.student_id, question_text="新題", unit_id=card.unit_id, tag_version="v1")
+    r2b = c.post("/api/me/study-cards", data=json.dumps({"unitId": card.unit_id}), content_type="application/json")
+    assert r2b.status_code == 201 and r2b.json()["id"] == card.id and StudyCard.objects.count() == 1
+    Problem.objects.create(student_id=card.student_id, question_text="又一題", unit_id=card.unit_id, tag_version="v1")
     r3 = c.post("/api/me/study-cards", data="{}", content_type="application/json")
     assert r3.status_code == 429  # 計入每日上限
     page = c.get(r.json()["url"]).content.decode()
@@ -114,6 +121,7 @@ def test_claude_card_call_uses_card_model_schema_and_effort(settings, seeded_db)
 def test_prompt_uses_students_own_mistakes(db):
     call_command("seed_demo")
     sb = User.objects.get(login_id="student-b")
+    StudyCard.objects.filter(student=sb).delete()  # 展示資料已有一張該單元的卡；這裡測的是「挑單元」的計分
     assert cards.pick_unit(sb.id) == "7A-1-2"
     p = cards.build_prompt(sb.id, "7A-1-2")
     assert "計算 $(-9)+4$" in p and "符號判斷" in p and "他問過的問題" in p

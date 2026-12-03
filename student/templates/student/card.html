@@ -45,6 +45,7 @@
       body: JSON.stringify({ unitId: regen.dataset.unit }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
+        if (res.ok && res.d.upToDate) { msg.textContent = res.d.message; regen.disabled = false; return; }
         if (res.ok) { location.href = res.d.url; return; }
         msg.textContent = (res.d && res.d.error && res.d.error.message) || "AI 暫時無法整理，請稍後再試";
         regen.disabled = false;

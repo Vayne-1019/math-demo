@@ -9,7 +9,7 @@ from core.auth_api import ApiException
 from core.models import Problem, StudyCard, Unit
 from core.schemas.ai import AiUnavailableError
 
-from . import cards
+from . import card_status, cards
 
 
 @api_view(["POST"])
@@ -19,7 +19,13 @@ def generate_card(request):
     unit_id = (request.data or {}).get("unitId") or None
     if unit_id and not Problem.objects.filter(student_id=user.id, unit_id=unit_id).exists():
         raise ApiException("VALIDATION", "這個單元你還沒有錯題，先問幾題再來整理")
+    status = {r["unit"].id: r for r in card_status.unit_status(user.id)}
+    if unit_id and status.get(unit_id, {}).get("state") == "fresh":  # 沒有新錯題：不呼叫 AI、不扣額度
+        k = status[unit_id]["card"]
+        return Response({"upToDate": True, "id": k.id, "url": f"/cards/{k.id}", "message": card_status.FRESH_MESSAGE})
     unit_id = unit_id or cards.pick_unit(user.id)
+    if not unit_id and any(r["state"] == "fresh" for r in status.values()):
+        return Response({"upToDate": True, "url": "/student/cards", "message": card_status.ALL_FRESH_MESSAGE})
     if not unit_id or not Unit.objects.filter(id=unit_id).exists():
         raise ApiException("VALIDATION", "還沒有可以整理的錯題（錯題要先有單元）。先問幾題再來整理錯題卡吧")
     prompt = cards.build_prompt(user.id, unit_id)
@@ -69,4 +75,4 @@ def my_cards_page(request):
     from .views import _ctx
 
     mine = StudyCard.objects.filter(student_id=user.id).select_related("unit").order_by("-updated_at")
-    return render(request, "student/cards.html", _ctx(cards=mine))
+    return render(request, "student/cards.html", _ctx(cards=mine, unit_rows=card_status.unit_status(user.id)))
