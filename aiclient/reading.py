@@ -27,7 +27,7 @@ from core.schemas.ai import AiUnavailableError
 from . import prompts
 
 PLACEHOLDER = "（題目在附件中）"
-MAX_SPLIT = 6
+MAX_SPLIT = 20  # 整張考卷可能 10 題以上
 GUIDED_ACTIONS = ("HINT", "ASK", "FOLLOW_UP")
 
 

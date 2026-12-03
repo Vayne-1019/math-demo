@@ -64,6 +64,7 @@
     if (!a) return;
     A = a;
     $("b-sol").hidden = !a.solutionUnlocked;
+    $("b-sol").style.display = a.solutionUnlocked ? "" : "none";  // 頁面樣式會蓋過 hidden，另外直接藏
     var left = a.unlockAfter - a.guidedCount;
     $("sol-note").textContent = a.solutionUnlocked ? "" : "再拿 " + left + " 次提示或追問，就可以看詳解。";
   }
@@ -74,9 +75,9 @@
     var box = $("pick");
     box.hidden = false;
     box.innerHTML = "<h2>這張照片裡有 " + qs.length + " 題，要問哪幾題？</h2>" +
-      '<p class="muted">每一題會變成一筆錯題，各自有自己的提示。</p>' +
+      '<p class="muted">勾選做錯、想問的題目；每一題會變成一筆錯題，各自有自己的提示。</p>' +
       qs.map(function (q, i) {
-        return '<label class="pick-q"><input type="checkbox" data-i="' + i + '" checked> <strong>' +
+        return '<label class="pick-q"><input type="checkbox" data-i="' + i + '"' + (qs.length <= 3 ? " checked" : "") + "> <strong>' +
           B2.esc(q.label || "第 " + (i + 1) + " 題") + "</strong>　<span>" + B2.mathify(q.text) + "</span></label>";
       }).join("") +
       '<div class="row"><button type="button" class="primary" id="b-pick">開始問這幾題</button></div><div id="pick-err" class="err"></div>';

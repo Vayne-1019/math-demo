@@ -128,7 +128,7 @@ class ClaudeAiClient:
         from .reading import parse_read
 
         content = _file_blocks(attachments or []) + [{"type": "text", "text": prompt}]
-        reply = self._call(JSON_SYSTEM, [{"role": "user", "content": content}], max_tokens=4000,
+        reply = self._call(JSON_SYSTEM, [{"role": "user", "content": content}], max_tokens=12000,
                            effort=self.effort_check)
         return parse_read(reply.text), reply
 
