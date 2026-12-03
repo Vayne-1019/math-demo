@@ -6,7 +6,7 @@
 @media print{.site-header,.site-footer,.card-tools,.card-meta{display:none!important}body{background:#fff!important}
   main{padding:0!important;max-width:none!important}.sc{transform:none!important}}
 </style>
-<p class="card-meta muted">{{ card.student.display_name }}・{{ c.unitTitle }}・{{ card.updated_at|date:"n/j H:i" }} 更新
+<p class="card-meta muted">{{ card.student.display_name }}・{% if card.unit %}{{ card.unit.volume }}｜{{ card.unit.section }} {{ card.unit.title }}{% else %}{{ c.unitTitle }}{% endif %}・{{ card.updated_at|date:"n/j H:i" }} 更新
   {% if card.source == "seed" %}<span class="badge">範例卡（展示資料）</span>{% elif card.source == "mock" %}<span class="badge">模擬模式</span>{% else %}<span class="badge">AI 產生</span>{% endif %}</p>
 <div class="card-tools">
   <button type="button" class="primary" id="dl-png">下載成圖片</button>

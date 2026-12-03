@@ -6,7 +6,7 @@
 <div class="row"><button type="button" class="primary" id="make-card">幫我整理錯題卡</button><span id="card-msg" class="muted" aria-live="polite"></span></div>
 {% for k in cards %}
 <div class="card"><a class="stretch" href="/cards/{{ k.id }}">{{ k.data.title }}</a>
-  <div class="muted">{{ k.unit.title|default:"未分類單元" }}・{{ k.updated_at|date:"n/j H:i" }} 更新{% if k.source == "seed" %}・範例卡{% endif %}</div></div>
+  <div class="muted">{% if k.unit %}{{ k.unit.volume }}｜{{ k.unit.section }} {{ k.unit.title }}{% else %}未分類單元{% endif %}・{{ k.updated_at|date:"n/j H:i" }} 更新{% if k.source == "seed" %}・範例卡{% endif %}</div></div>
 {% empty %}
 <div class="card">還沒有錯題卡。按上面的按鈕，AI 會幫你整理第一張。</div>
 {% endfor %}
