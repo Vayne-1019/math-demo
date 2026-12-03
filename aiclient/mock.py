@@ -32,6 +32,15 @@ class MockAiClient:
         # 模擬模式沒有平台對話，不編造 conversationId
         return AiReply(text=text, latency_ms=_ms(t0), mode="mock")
 
+    def read_problem(self, *, student_id: str, attachments: list, prompt: str):
+        """模擬讀題：不看照片內容，固定回一題並標明是模擬。"""
+        from .reading import ReadQuestion, ReadResult
+
+        t0 = time.monotonic()
+        text = "【模擬讀題】附件中的題目（模擬模式不會真的讀照片）"
+        return (ReadResult(questions=[ReadQuestion(label="", text=text)]),
+                AiReply(text=text, latency_ms=_ms(t0), mode="mock"))
+
     def generate_check_question(self, *, student_id: str, problem_text: str, unit_id: Optional[str]):
         t0 = time.monotonic()
         raw = _load("generate-check.json")["default"]
@@ -75,4 +84,7 @@ class FailingMockClient:
         self._fail()
 
     def evaluate_reasoning(self, **kwargs):
+        self._fail()
+
+    def read_problem(self, **kwargs):
         self._fail()

@@ -44,13 +44,82 @@
       }, function () { alert("網路不穩，尚未更新。"); });
   });
 
-  function loadProblem() {
+  function loadProblem(then) {
     B2.api("/problems").then(function (res) {
       if (!res.ok) { $("problem").innerHTML = '<span class="err">' + B2.esc(B2.errMsg(res)) + "</span>"; return; }
       P = res.data.filter(function (x) { return x.id === pid; })[0];
       if (!P) { $("problem").innerHTML = '<span class="err">找不到這一題。</span>'; return; }
       renderProblem();
+      if (then) then();
     }, function () { $("problem").innerHTML = '<span class="err">網路不穩，請重新整理。</span>'; });
+  }
+
+  // ---------- 上傳後的引導：讀題 →（多題時勾選）→ 自動給第一個提示 ----------
+  var A = null;  // 後端的引導狀態 {guidedCount, unlockAfter, solutionUnlocked, startedChat, needsRead}
+  function api(path, body) {
+    return B2.api("/problems/" + encodeURIComponent(pid) + path,
+      body ? { method: "POST", body: body, timeoutMs: 60000 } : {});
+  }
+  function setAssist(a) {
+    if (!a) return;
+    A = a;
+    $("b-sol").hidden = !a.solutionUnlocked;
+    var left = a.unlockAfter - a.guidedCount;
+    $("sol-note").textContent = a.solutionUnlocked ? "" : "再拿 " + left + " 次提示或追問，就可以看詳解。";
+  }
+  function startGuide() {
+    if (A && !A.startedChat) { A.startedChat = true; chat("HINT", "請給我提示"); }
+  }
+  function showPick(qs) {
+    var box = $("pick");
+    box.hidden = false;
+    box.innerHTML = "<h2>這張照片裡有 " + qs.length + " 題，要問哪幾題？</h2>" +
+      '<p class="muted">每一題會變成一筆錯題，各自有自己的提示。</p>' +
+      qs.map(function (q, i) {
+        return '<label class="pick-q"><input type="checkbox" data-i="' + i + '" checked> <strong>' +
+          B2.esc(q.label || "第 " + (i + 1) + " 題") + "</strong>　<span>" + B2.mathify(q.text) + "</span></label>";
+      }).join("") +
+      '<div class="row"><button type="button" class="primary" id="b-pick">開始問這幾題</button></div><div id="pick-err" class="err"></div>';
+    B2.renderMath(box);
+    $("b-pick").onclick = function () {
+      var chosen = qs.filter(function (q, i) { return box.querySelector('input[data-i="' + i + '"]').checked; });
+      if (!chosen.length) { $("pick-err").textContent = "至少勾一題。"; return; }
+      $("b-pick").disabled = true;
+      api("/split", { questions: chosen }).then(function (res) {
+        if (!res.ok) { $("b-pick").disabled = false; $("pick-err").textContent = "尚未建立：" + B2.errMsg(res); return; }
+        P = res.data.problem; renderProblem(); setAssist(res.data.assist);
+        box.innerHTML = res.data.others.length
+          ? "<p>另外 " + res.data.others.length + " 題已經加到錯題本：</p><ul>" + res.data.others.map(function (o) {
+              return '<li><a href="/student/problems/' + encodeURIComponent(o.id) + '">' + B2.mathify(o.questionText) + "</a></li>";
+            }).join("") + "</ul>"
+          : "";
+        box.hidden = !res.data.others.length;
+        B2.renderMath(box);
+        startGuide();
+      }, function () { $("b-pick").disabled = false; $("pick-err").textContent = "網路不穩，尚未建立，請再按一次。"; });
+    };
+  }
+  function readThenGuide() {
+    var box = $("pick");
+    box.hidden = false;
+    var wait = B2.thinking(box, { label: "助理正在讀題", onGiveUp: function () { box.hidden = true; startGuide(); } });
+    api("/read", {}).then(function (res) {
+      if (!wait.stop()) return;
+      box.hidden = true; box.innerHTML = "";
+      if (res.ok) {
+        setAssist(res.data.assist);
+        if (res.data.problem) { P = res.data.problem; renderProblem(); }
+        if (res.data.questions.length > 1) { showPick(res.data.questions); return; }
+      }
+      startGuide();  // 讀題失敗也不擋學生：直接開始提示
+    }, function () { if (wait.stop()) { box.hidden = true; startGuide(); } });
+  }
+  function initGuide() {
+    api("/assist").then(function (res) {
+      if (!res.ok) return;
+      setAssist(res.data);
+      if (res.data.needsRead) readThenGuide(); else startGuide();
+    });
   }
 
   // ---------- 卡在第幾步 ----------
@@ -87,8 +156,13 @@
     B2.api("/problems/" + encodeURIComponent(pid) + "/chat", { method: "POST", body: body, timeoutMs: 60000 })
       .then(function (res) {
         if (!done()) return;
-        if (!res.ok) { $("chat-err").textContent = B2.errMsg(res) + "（可以再按一次重試）"; return; }
+        if (!res.ok) {
+          $("chat-err").textContent = B2.errMsg(res) + "（可以再按一次重試）";
+          if (A && action === "HINT" && !A.guidedCount) A.startedChat = false;
+          return;
+        }
         addMsg(res.data.html, false);
+        api("/assist").then(function (r) { if (r.ok) setAssist(r.data); });
         if (res.data.mode === "mock") $("chat-err").textContent = "";
       }, function () { if (done()) $("chat-err").textContent = "網路不穩，AI 沒有回應，可以再按一次重試。"; });
   }
@@ -172,6 +246,6 @@
     showStatus("unsaved", { message: "上次送出尚未確認保存" });
   }
 
-  loadProblem();
+  loadProblem(initGuide);
   B2.loadVideos($("videos"));
 })();

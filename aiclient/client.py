@@ -123,6 +123,20 @@ class LoggedAiClient:
             student_id=student_id, conversation_id=conversation_id, message=message,
             context=context, action=action, attachments=attachments))
 
+    def read_problem(self, *, student_id, attachments, prompt):
+        """讀題（照片裡有哪幾題）。回傳 (ReadResult 或 None, AiReply)；None = AI 有回但格式不對。"""
+        from .reading import parse_read
+
+        def run(c):
+            if hasattr(c, "read_problem"):
+                return c.read_problem(student_id=student_id, attachments=attachments, prompt=prompt)
+            # MaiAgent／real：用一個全新的平台對話送照片與讀題指令（不沿用學生的對話）
+            reply = c.chat(student_id=student_id, conversation_id=None, message=prompt,
+                           context=None, action="READ", attachments=attachments)
+            return parse_read(reply.text), reply
+
+        return self._run("read_problem", student_id, run)
+
     def make_card(self, *, student_id, prompt):
         from . import maiagent_card  # CARD_MODE=maiagent 時改送重點卡助理
 

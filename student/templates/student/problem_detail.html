@@ -3,6 +3,8 @@
 {% block title %}錯題詳情{% endblock %}
 {% block page %}
 <div id="top" class="card"><div id="problem">載入中…</div></div>
+<style>.pick-q{display:block;margin:.6em 0;line-height:1.6}</style>
+<section id="pick" class="card" hidden aria-live="polite"></section>
 
 <section class="card">
   <h2>歷次檢核</h2>
@@ -22,9 +24,10 @@
   <textarea id="ask" rows="2" maxlength="1000"></textarea>
   <div class="row">
     <button type="button" id="b-hint">給我提示</button>
-    <button type="button" id="b-sol">看詳解</button>
+    <button type="button" id="b-sol" hidden>看詳解</button>
     <button type="button" id="b-ask">追問</button>
   </div>
+  <div id="sol-note" class="muted" aria-live="polite"></div>
   <div id="chat-err" class="err" aria-live="polite"></div>
 </section>
 
