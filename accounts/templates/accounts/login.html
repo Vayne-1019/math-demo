@@ -1,4 +1,5 @@
 {% extends "core/base.html" %}
+{% load guide_link %}
 {% block title %}登入{% if has_demo %}（展示）{% endif %}{% endblock %}
 {% block content %}
 <style>.login{max-width:420px}.demo form{display:inline-block;margin:0 6px 8px 0}.demo button{font-size:.9rem}
@@ -13,6 +14,7 @@
   <p><label>密碼 <input name="password" type="password" autocomplete="current-password" required></label></p>
   <button type="submit" class="primary">登入</button>
 </form>
+{% guide_video_link as gl %}{% if gl %}<p class="guide-link">{{ gl }}</p>{% endif %}
 {% if has_demo %}<hr>
 <h2>快速進入（展示） <span class="badge">展示資料</span></h2>
 <p class="muted">以下為虛構的測試帳號，僅供展示，不需密碼。</p>
