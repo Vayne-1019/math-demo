@@ -1,5 +1,5 @@
 {% extends "core/base.html" %}
-{% load static %}
+{% load static guide_link %}
 {% block head %}<link rel="stylesheet" href="{% static 'student/student.css' %}">{% endblock %}
 {% block content %}
 <nav class="nav">
@@ -8,6 +8,7 @@
   <a href="/student/unit-notes"{% if "/student/unit-notes" in request.path %} aria-current="page"{% endif %}>單元重點</a>
   <a href="/student/cards"{% if request.path == "/student/cards" %} aria-current="page"{% endif %}>我的錯題卡</a>
   <a href="/student/history"{% if request.path == "/student/history" %} aria-current="page"{% endif %}>錯誤觀念歷史</a>
+  {% guide_video_link %}
 </nav>
 {% block page %}{% endblock %}
 {{ b2_config|json_script:"b2-config" }}
