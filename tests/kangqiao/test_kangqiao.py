@@ -15,7 +15,7 @@ def _set(login_id, scopes):
 def test_catalog_has_kangqiao_modules(db):
     load_catalog()
     assert Unit.objects.filter(id__startswith="G7-").count() == 18
-    assert Unit.objects.filter(id__startswith="G8-").count() == 20
+    assert Unit.objects.filter(id__startswith="G8-").count() == 21
     u = Unit.objects.get(id="G8-15")
     assert (u.volume, u.section, u.title) == ("康橋 G8", "M15", "畢氏定理")
 
@@ -32,7 +32,7 @@ def test_unset_student_sees_everything(seeded_db, client_as):
     assert User.objects.get(login_id="student-a").scopes == []
     html = client_as("student-a").get("/student/unit-notes").content.decode()
     assert "平方根的意義" in html and "有理數概念" in html
-    assert html.count('href="/student/unit-notes/') == 98
+    assert html.count('href="/student/unit-notes/') == 99
 
 
 def test_unit_notes_follow_checked_scopes(seeded_db, client_as):
@@ -113,3 +113,11 @@ def test_student_unit_menu_keeps_old_problem_units(seeded_db):
     assert {i for i in ids if i.startswith("G7-")} == {f"G7-{n}" for n in range(1, 19)}
     assert used <= ids
     assert not any(i.startswith("G8-") for i in ids)
+
+
+def test_g8_sets_unit(db):
+    """Pre-honor 範圍有「集合與文氏圖」（Set），放在康橋 G8 裡。"""
+    load_catalog()
+    u = Unit.objects.get(id="G8-21")
+    assert (u.volume, u.section, u.title) == ("康橋 G8", "Set", "集合與文氏圖")
+    assert NOTES["G8-21"]["cards"]

@@ -8,7 +8,7 @@ from core.models import ClassStudent, ClassTeacher, ErrorTag, Unit, User
 @pytest.mark.django_db
 def test_load_catalog_has_no_demo_users():
     call_command("load_catalog")
-    assert Unit.objects.count() == 98 and ErrorTag.objects.count() > 0
+    assert Unit.objects.count() == 99 and ErrorTag.objects.count() > 0
     assert not User.objects.exists()
 
 
