@@ -499,6 +499,272 @@
    "chapter": "第3章 立體圖形",
    "section": "3-2",
    "title": "角錐與圓錐"
+  },
+  {
+   "id": "G7-1",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M1",
+   "title": "有理數概念"
+  },
+  {
+   "id": "G7-2",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M2",
+   "title": "分數除法"
+  },
+  {
+   "id": "G7-3",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M3",
+   "title": "多位數小數運算"
+  },
+  {
+   "id": "G7-4",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M4",
+   "title": "用數線做有理數加減"
+  },
+  {
+   "id": "G7-5",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M5",
+   "title": "有理數四則與多步驟應用"
+  },
+  {
+   "id": "G7-6",
+   "volume": "康橋 G7",
+   "chapter": "Unit 2 式子、方程式與不等式",
+   "section": "M6",
+   "title": "數字式與代數式"
+  },
+  {
+   "id": "G7-7",
+   "volume": "康橋 G7",
+   "chapter": "Unit 2 式子、方程式與不等式",
+   "section": "M7",
+   "title": "一步方程式與不等式"
+  },
+  {
+   "id": "G7-8",
+   "volume": "康橋 G7",
+   "chapter": "Unit 2 式子、方程式與不等式",
+   "section": "M8",
+   "title": "變數之間的關係"
+  },
+  {
+   "id": "G7-9",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M9",
+   "title": "比與比率"
+  },
+  {
+   "id": "G7-10",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M10",
+   "title": "比率與單位換算"
+  },
+  {
+   "id": "G7-11",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M11",
+   "title": "正比關係"
+  },
+  {
+   "id": "G7-12",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M12",
+   "title": "百分率"
+  },
+  {
+   "id": "G7-13",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M13",
+   "title": "百分率應用"
+  },
+  {
+   "id": "G7-14",
+   "volume": "康橋 G7",
+   "chapter": "Unit 4 幾何關係",
+   "section": "M14",
+   "title": "坐標平面上的多邊形"
+  },
+  {
+   "id": "G7-15",
+   "volume": "康橋 G7",
+   "chapter": "Unit 4 幾何關係",
+   "section": "M15",
+   "title": "三角形與四邊形面積"
+  },
+  {
+   "id": "G7-16",
+   "volume": "康橋 G7",
+   "chapter": "Unit 4 幾何關係",
+   "section": "M16",
+   "title": "表面積與體積"
+  },
+  {
+   "id": "G7-17",
+   "volume": "康橋 G7",
+   "chapter": "Unit 5 資料蒐集與分析",
+   "section": "M17",
+   "title": "資料呈現與集中量數"
+  },
+  {
+   "id": "G7-18",
+   "volume": "康橋 G7",
+   "chapter": "Unit 5 資料蒐集與分析",
+   "section": "M18",
+   "title": "離散程度與資料分布"
+  },
+  {
+   "id": "G8-1",
+   "volume": "康橋 G8",
+   "chapter": "Unit 1 幾何變換與作圖",
+   "section": "M1",
+   "title": "平移、鏡射、旋轉與全等"
+  },
+  {
+   "id": "G8-2",
+   "volume": "康橋 G8",
+   "chapter": "Unit 1 幾何變換與作圖",
+   "section": "M2",
+   "title": "依條件作圖與比例尺"
+  },
+  {
+   "id": "G8-3",
+   "volume": "康橋 G8",
+   "chapter": "Unit 1 幾何變換與作圖",
+   "section": "M3",
+   "title": "縮放與相似"
+  },
+  {
+   "id": "G8-4",
+   "volume": "康橋 G8",
+   "chapter": "Unit 2 一元方程式與不等式",
+   "section": "M4",
+   "title": "解一元一次方程式"
+  },
+  {
+   "id": "G8-5",
+   "volume": "康橋 G8",
+   "chapter": "Unit 2 一元方程式與不等式",
+   "section": "M5",
+   "title": "一元一次不等式"
+  },
+  {
+   "id": "G8-6",
+   "volume": "康橋 G8",
+   "chapter": "Unit 3 相似、斜率與線型函數",
+   "section": "M6",
+   "title": "角的關係"
+  },
+  {
+   "id": "G8-7",
+   "volume": "康橋 G8",
+   "chapter": "Unit 3 相似、斜率與線型函數",
+   "section": "M7",
+   "title": "正比關係與斜率"
+  },
+  {
+   "id": "G8-8",
+   "volume": "康橋 G8",
+   "chapter": "Unit 3 相似、斜率與線型函數",
+   "section": "M8",
+   "title": "函數與 y=mx+b"
+  },
+  {
+   "id": "G8-9",
+   "volume": "康橋 G8",
+   "chapter": "Unit 3 相似、斜率與線型函數",
+   "section": "M9",
+   "title": "二元一次聯立方程式"
+  },
+  {
+   "id": "G8-10",
+   "volume": "康橋 G8",
+   "chapter": "Unit 4 資料分析與抽樣",
+   "section": "M10",
+   "title": "散布圖與趨勢線"
+  },
+  {
+   "id": "G8-11",
+   "volume": "康橋 G8",
+   "chapter": "Unit 4 資料分析與抽樣",
+   "section": "M11",
+   "title": "抽樣與推論"
+  },
+  {
+   "id": "G8-12",
+   "volume": "康橋 G8",
+   "chapter": "Unit 4 資料分析與抽樣",
+   "section": "M12",
+   "title": "比較兩組資料"
+  },
+  {
+   "id": "G8-13",
+   "volume": "康橋 G8",
+   "chapter": "Unit 4 資料分析與抽樣",
+   "section": "M13",
+   "title": "雙向表"
+  },
+  {
+   "id": "G8-14",
+   "volume": "康橋 G8",
+   "chapter": "Unit 5 實數與指數",
+   "section": "M14",
+   "title": "實數與平方根"
+  },
+  {
+   "id": "G8-15",
+   "volume": "康橋 G8",
+   "chapter": "Unit 5 實數與指數",
+   "section": "M15",
+   "title": "畢氏定理"
+  },
+  {
+   "id": "G8-16",
+   "volume": "康橋 G8",
+   "chapter": "Unit 5 實數與指數",
+   "section": "M16",
+   "title": "指數律與科學記號"
+  },
+  {
+   "id": "G8-17",
+   "volume": "康橋 G8",
+   "chapter": "Unit 6 面積與體積",
+   "section": "M17",
+   "title": "圓周長與圓面積"
+  },
+  {
+   "id": "G8-18",
+   "volume": "康橋 G8",
+   "chapter": "Unit 6 面積與體積",
+   "section": "M18",
+   "title": "截面、表面積與體積"
+  },
+  {
+   "id": "G8-19",
+   "volume": "康橋 G8",
+   "chapter": "Unit 7 機率",
+   "section": "M19",
+   "title": "實驗機率"
+  },
+  {
+   "id": "G8-20",
+   "volume": "康橋 G8",
+   "chapter": "Unit 7 機率",
+   "section": "M20",
+   "title": "理論機率與模擬"
   }
  ],
  "unitVideos": [

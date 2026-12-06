@@ -7,7 +7,8 @@ from pathlib import Path
 from django.conf import settings
 
 PATH = Path(settings.BASE_DIR) / "fixtures" / "unit-notes.json"
-GRADES = {"7A": "一上", "7B": "一下", "8A": "二上", "8B": "二下", "9A": "三上", "9B": "三下"}
+GRADES = {"7A": "一上", "7B": "一下", "8A": "二上", "8B": "二下", "9A": "三上", "9B": "三下",
+          "G7": "康橋 G7", "G8": "康橋 G8"}
 
 
 def _key(unit_id: str):
@@ -26,10 +27,27 @@ def ordered_ids() -> list:
     return sorted(notes(), key=lambda i: (list(GRADES).index(i[:2]) if i[:2] in GRADES else 99, _key(i[3:])))
 
 
-def catalog() -> list:
-    """依年級、章分組：[{grade, volume, chapters:[{chapter, units:[note...]}]}]"""
+def ordered_ids_in(curriculum: str) -> list:
+    """同一套教材的單元（上一單元／下一單元只在同一套裡跳）。"""
+    from .curriculum import of_unit
+
+    return [i for i in ordered_ids() if of_unit(i) == curriculum]
+
+
+def related(note: dict) -> list:
+    """康橋單元卡片上的「對應部定單元」：[{id, label}]，只列有重點卡的。"""
     out = []
-    for uid in ordered_ids():
+    for uid in note.get("related", []):
+        n = notes().get(uid)
+        if n:
+            out.append({"id": uid, "label": f"{n['volume']}｜{n['section']} {n['title']}"})
+    return out
+
+
+def catalog(curriculum=None) -> list:
+    """依年級、章分組：[{grade, volume, chapters:[{chapter, units:[note...]}]}]。curriculum 給了就只列那套教材。"""
+    out = []
+    for uid in (ordered_ids_in(curriculum) if curriculum else ordered_ids()):
         n = notes()[uid]
         vol = next((v for v in out if v["grade"] == uid[:2]), None)
         if vol is None:

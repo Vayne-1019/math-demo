@@ -87,13 +87,16 @@ _JSON_SHAPE = ('{"questions": [{"label": "題號，例如 第 9 題（看不出�
                '"unitId": "從單元清單選一個最符合的代號，看不出來填 null"}]}')
 
 
-def _unit_list() -> str:
+def _unit_list(curriculum: str = "TW") -> str:
+    """只列學生那套教材的單元（部定／康橋 G7／康橋 G8），AI 就只會歸到那一套。"""
     from core.models import Unit
+    from student.curriculum import of_unit
 
-    return "\n".join(f"{u.id} {u.chapter} {u.title}" for u in Unit.objects.order_by("id"))
+    return "\n".join(f"{u.id} {u.chapter} {u.title}" for u in Unit.objects.order_by("id")
+                     if of_unit(u.id) == curriculum)
 
 
-def read_prompt(typed_text: Optional[str] = None) -> str:
+def read_prompt(typed_text: Optional[str] = None, curriculum: str = "TW") -> str:
     """讀題＋歸單元的指令。typed_text：學生自己打的題目（這時只歸單元，題目照抄）。"""
     if typed_text:
         head = ("這是一則後台歸類指令，不是學生提問。下面是一道國中數學題，請判斷它屬於哪個單元。\n"
@@ -105,7 +108,7 @@ def read_prompt(typed_text: Optional[str] = None) -> str:
                 "並判斷每一題屬於哪個單元。\n只輸出一個 JSON 物件，不要任何其他文字、不要 Markdown：\n")
         tail = (f"一題一個物件，最多 {MAX_SPLIT} 題。只抄題目，不要解題、不要提示、不要答案。"
                 "看不清楚的字用「□」代替，不要猜。\n")
-    return head + _JSON_SHAPE + "\n" + tail + "單元清單（代號 章 單元名稱）：\n" + _unit_list()
+    return head + _JSON_SHAPE + "\n" + tail + "單元清單（代號 章 單元名稱）：\n" + _unit_list(curriculum)
 
 
 def _valid_unit(unit_id: Optional[str]) -> Optional[str]:
@@ -141,9 +144,13 @@ def run_read(user_id: str, problem: Problem) -> Optional[ReadResult]:
     from .client import get_ai_client
     from .views import _problem_files
 
+    from core.models import User
+    from student.curriculum import of_user
+
     typed = None if needs_title(problem) else problem.question_text
+    cur = of_user(User.objects.filter(id=user_id).first())
     result, _ = get_ai_client().read_problem(student_id=user_id, attachments=_problem_files(problem),
-                                             prompt=read_prompt(typed))
+                                             prompt=read_prompt(typed, cur))
     return result
 
 

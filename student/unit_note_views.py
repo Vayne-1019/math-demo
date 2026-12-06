@@ -18,9 +18,16 @@ def unit_notes_index(request):
     user, resp = _viewer(request)
     if resp:
         return resp
+    from .curriculum import CURRICULA, of_user
     from .views import _ctx
 
-    return render(request, "student/unit_notes.html", _ctx(catalog=data.catalog()))
+    # 學生只看到老師替他設定的那套教材；老師可用 ?c=G7 切換三套
+    if user.role == "STUDENT":
+        cur, tabs = of_user(user), []
+    else:
+        cur = request.GET.get("c") if request.GET.get("c") in dict(CURRICULA) else "TW"
+        tabs = [{"id": k, "label": v, "on": k == cur} for k, v in CURRICULA]
+    return render(request, "student/unit_notes.html", _ctx(catalog=data.catalog(cur), tabs=tabs))
 
 
 def unit_note_page(request, unit_id):
@@ -32,10 +39,12 @@ def unit_note_page(request, unit_id):
         return render(request, "student/unit_note_missing.html", status=404)
     from .views import _ctx
 
-    ids = data.ordered_ids()
+    from .curriculum import of_unit
+
+    ids = data.ordered_ids_in(of_unit(unit_id))
     i = ids.index(unit_id)
     nb = lambda j: ({"id": ids[j], "title": data.notes()[ids[j]]["title"]} if 0 <= j < len(ids) else None)  # noqa: E731
     total = len(note["cards"])
     rendered = [{"c": cards.for_template(c), "dom_id": f"study-card-{k}", "n": k, "total": total}
                 for k, c in enumerate(note["cards"], 1)]
-    return render(request, "student/unit_note.html", _ctx(note=note, cards=rendered, prev=nb(i - 1), next=nb(i + 1)))
+    return render(request, "student/unit_note.html", _ctx(note=note, cards=rendered, related=data.related(note), prev=nb(i - 1), next=nb(i + 1)))

@@ -5252,6 +5252,2826 @@
     "in": 0,
     "out": 0
    }
+  },
+  "G7-1": {
+   "unitId": "G7-1",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M1",
+   "title": "有理數概念",
+   "related": [
+    "7A-1-1",
+    "7A-2-2"
+   ],
+   "cards": [
+    {
+     "unitTitle": "有理數概念",
+     "title": "有理數概念",
+     "subtitle": "Rational Numbers・Absolute Value・LCM／GCF",
+     "banner": [
+      "能寫成 $\\frac{a}{b}$（$b\\neq0$）的數都是有理數",
+      "數線上越右邊越大"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "有理數 rational number",
+       "rule": "整數、分數、有限小數、循環小數都是有理數",
+       "example": "$-3=\\frac{-3}{1}$，$0.25=\\frac14$",
+       "tag": "有理數"
+      },
+      {
+       "type": "rule",
+       "heading": "相反數 opposite",
+       "rule": "到 0 距離一樣、在 0 的兩側",
+       "example": "$-4$ 的相反數是 $4$",
+       "tag": "相反數"
+      },
+      {
+       "type": "rule",
+       "heading": "絕對值 absolute value",
+       "rule": "到 0 的距離，一定 $\\ge0$",
+       "example": "$|-7|=7$，$|0|=0$",
+       "tag": "絕對值"
+      },
+      {
+       "type": "compare",
+       "heading": "負數比大小",
+       "left": {
+        "expr": "$-2>-5$",
+        "note": "離 0 近的負數比較大"
+       },
+       "right": {
+        "expr": "$|-2|<|-5|$",
+        "note": "絕對值反而比較小"
+       },
+       "reason": "負數：絕對值越大，數越小"
+      },
+      {
+       "type": "rule",
+       "heading": "GCF 與 LCM",
+       "rule": "GCF＝最大公因數；LCM＝最小公倍數",
+       "example": "12、18：GCF＝6，LCM＝36",
+       "tag": "GCF/LCM"
+      }
+     ],
+     "pitfalls": [
+      "負數比大小方向相反",
+      "絕對值不會是負的",
+      "GCF 用來「平分」，LCM 用來「同時再遇到」"
+     ],
+     "footer": "先畫數線，大小就清楚了。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-2": {
+   "unitId": "G7-2",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M2",
+   "title": "分數除法",
+   "related": [
+    "7A-2-3"
+   ],
+   "cards": [
+    {
+     "unitTitle": "分數除法",
+     "title": "分數除法",
+     "subtitle": "Dividing Fractions and Mixed Numbers",
+     "banner": [
+      "除以一個分數＝乘以它的倒數",
+      "帶分數先化成假分數"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "倒數 reciprocal",
+       "rule": "分子分母對調；相乘等於 1",
+       "example": "$\\frac34$ 的倒數是 $\\frac43$",
+       "tag": "倒數"
+      },
+      {
+       "type": "rule",
+       "heading": "除法變乘法",
+       "rule": "$\\frac ab\\div\\frac cd=\\frac ab\\times\\frac dc$",
+       "example": "$\\frac23\\div\\frac45=\\frac23\\times\\frac54=\\frac56$",
+       "tag": "顛倒相乘"
+      },
+      {
+       "type": "rule",
+       "heading": "帶分數 mixed number",
+       "rule": "先化成假分數再算",
+       "example": "$1\\frac12\\div\\frac34=\\frac32\\times\\frac43=2$",
+       "tag": "帶分數"
+      },
+      {
+       "type": "rule",
+       "heading": "問「幾個」",
+       "rule": "$a\\div b$ 就是「$a$ 裡有幾個 $b$」",
+       "example": "$3\\div\\frac12=6$：3 裡有 6 個半",
+       "tag": "意義"
+      },
+      {
+       "type": "compare",
+       "heading": "只倒後面",
+       "left": {
+        "expr": "$\\frac23\\div\\frac45=\\frac23\\times\\frac54$",
+        "note": "對：倒除數"
+       },
+       "right": {
+        "expr": "$\\frac32\\times\\frac45$",
+        "note": "錯：倒了被除數"
+       },
+       "reason": "只把除號後面那個分數倒過來"
+      }
+     ],
+     "pitfalls": [
+      "帶分數不能直接把整數相除、分數相除",
+      "答案要約到最簡",
+      "除以小於 1 的數，答案會變大"
+     ],
+     "footer": "看到除號：後面倒過來，改成乘。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-3": {
+   "unitId": "G7-3",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M3",
+   "title": "多位數小數運算",
+   "related": [],
+   "cards": [
+    {
+     "unitTitle": "多位數小數運算",
+     "title": "多位數小數運算",
+     "subtitle": "Multi-Digit Decimal Operations",
+     "banner": [
+      "加減：小數點對齊",
+      "乘：先當整數乘，再數小數位數",
+      "除：把除數變整數，兩邊一起移"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "加減對齊",
+       "rule": "小數點上下對齊，空位補 0",
+       "example": "$4.5+0.37=4.50+0.37=4.87$",
+       "tag": "加減"
+      },
+      {
+       "type": "rule",
+       "heading": "乘法位數",
+       "rule": "積的小數位數＝兩數小數位數相加",
+       "example": "$0.3\\times0.12$：$3\\times12=36$，共 3 位 → $0.036$",
+       "tag": "乘法"
+      },
+      {
+       "type": "rule",
+       "heading": "除數變整數",
+       "rule": "除數、被除數的小數點一起右移同樣位數",
+       "example": "$1.44\\div0.12=144\\div12=12$",
+       "tag": "除法"
+      },
+      {
+       "type": "rule",
+       "heading": "長除法",
+       "rule": "商的小數點對齊被除數的小數點",
+       "example": "$7.5\\div3=2.5$",
+       "tag": "長除法"
+      },
+      {
+       "type": "compare",
+       "heading": "乘完數位數",
+       "left": {
+        "expr": "$0.2\\times0.4=0.08$",
+        "note": "共 2 位小數"
+       },
+       "right": {
+        "expr": "$0.2\\times0.4=0.8$",
+        "note": "錯：少數一位"
+       },
+       "reason": "1 位＋1 位＝2 位"
+      }
+     ],
+     "pitfalls": [
+      "加減不是靠右對齊，是小數點對齊",
+      "乘法不用對齊小數點",
+      "除法兩邊要移一樣多位"
+     ],
+     "footer": "先估算，答案大小差太多就回頭檢查。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-4": {
+   "unitId": "G7-4",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M4",
+   "title": "用數線做有理數加減",
+   "related": [
+    "7A-1-2"
+   ],
+   "cards": [
+    {
+     "unitTitle": "用數線做有理數加減",
+     "title": "用數線做有理數加減",
+     "subtitle": "Adding and Subtracting on a Number Line",
+     "banner": [
+      "加正數往右、加負數往左",
+      "減一個數＝加它的相反數"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "加正數",
+       "rule": "從第一個數出發，往右走",
+       "example": "$-3+5$：從 $-3$ 往右 5 格到 $2$",
+       "tag": "往右"
+      },
+      {
+       "type": "rule",
+       "heading": "加負數",
+       "rule": "往左走",
+       "example": "$2+(-6)$：往左 6 格到 $-4$",
+       "tag": "往左"
+      },
+      {
+       "type": "rule",
+       "heading": "減法變加法",
+       "rule": "$a-b=a+(-b)$",
+       "example": "$4-(-3)=4+3=7$",
+       "tag": "減變加"
+      },
+      {
+       "type": "rule",
+       "heading": "相反數相加",
+       "rule": "$a+(-a)=0$，叫做加法反元素",
+       "example": "$7.5+(-7.5)=0$",
+       "tag": "和為 0"
+      },
+      {
+       "type": "compare",
+       "heading": "減負數",
+       "left": {
+        "expr": "$5-(-2)=7$",
+        "note": "減負＝加正"
+       },
+       "right": {
+        "expr": "$5-(-2)=3$",
+        "note": "錯：當成減 2"
+       },
+       "reason": "減掉一個負數，等於往右走"
+      }
+     ],
+     "pitfalls": [
+      "減號和負號要分清楚",
+      "先找起點，再看方向和步數",
+      "兩數之差＝數線上兩點距離（取絕對值）"
+     ],
+     "footer": "不確定就畫數線走一遍。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-5": {
+   "unitId": "G7-5",
+   "volume": "康橋 G7",
+   "chapter": "Unit 1 數系與運算",
+   "section": "M5",
+   "title": "有理數四則與多步驟應用",
+   "related": [
+    "7A-1-2",
+    "7A-1-3"
+   ],
+   "cards": [
+    {
+     "unitTitle": "有理數四則與多步驟應用",
+     "title": "有理數四則與多步驟應用",
+     "subtitle": "Rational Number Operations",
+     "banner": [
+      "同號相乘除得正、異號得負",
+      "先括號、再乘除、後加減"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "同號相加",
+       "rule": "絕對值相加，符號不變",
+       "example": "$(-3)+(-8)=-11$",
+       "tag": "同號加"
+      },
+      {
+       "type": "rule",
+       "heading": "異號相加",
+       "rule": "大絕對值減小絕對值，跟大的符號",
+       "example": "$(-9)+4=-5$",
+       "tag": "異號加"
+      },
+      {
+       "type": "rule",
+       "heading": "乘除符號",
+       "rule": "負號個數是奇數得負、偶數得正",
+       "example": "$(-2)\\times(-3)\\times(-1)=-6$",
+       "tag": "符號"
+      },
+      {
+       "type": "rule",
+       "heading": "分數化小數",
+       "rule": "分子除以分母；會停或會循環",
+       "example": "$\\frac38=0.375$，$\\frac13=0.\\overline{3}$",
+       "tag": "化小數"
+      },
+      {
+       "type": "rule",
+       "heading": "分配律",
+       "rule": "$a(b+c)=ab+ac$，可以讓計算變簡單",
+       "example": "$-4\\times(25+\\frac12)=-100-2=-102$",
+       "tag": "分配律"
+      },
+      {
+       "type": "compare",
+       "heading": "乘方的負號",
+       "left": {
+        "expr": "$(-2)^2=4$",
+        "note": "括號裡的整個 $-2$ 平方"
+       },
+       "right": {
+        "expr": "$-2^2=-4$",
+        "note": "只有 2 平方"
+       },
+       "reason": "沒括號，負號不跟著平方"
+      }
+     ],
+     "pitfalls": [
+      "$a\\div0$ 沒有意義",
+      "分配律裡的負號要乘到每一項",
+      "應用題先寫單位，再判斷正負代表什麼"
+     ],
+     "footer": "先決定符號，再算大小。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-6": {
+   "unitId": "G7-6",
+   "volume": "康橋 G7",
+   "chapter": "Unit 2 式子、方程式與不等式",
+   "section": "M6",
+   "title": "數字式與代數式",
+   "related": [
+    "7A-3-1",
+    "7A-2-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "數字式與代數式",
+     "title": "數字式與代數式",
+     "subtitle": "Exponents・Algebraic Expressions",
+     "banner": [
+      "指數 exponent：同一個數連乘幾次",
+      "代數式：用字母代替數"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "指數",
+       "rule": "$a^n$ 是 $n$ 個 $a$ 相乘",
+       "example": "$2^5=32$，$(\\frac12)^3=\\frac18$",
+       "tag": "指數"
+      },
+      {
+       "type": "rule",
+       "heading": "運算順序",
+       "rule": "括號 → 指數 → 乘除 → 加減",
+       "example": "$3+2\\times4^2=3+32=35$",
+       "tag": "順序"
+      },
+      {
+       "type": "rule",
+       "heading": "代入求值 evaluate",
+       "rule": "把字母換成數字，記得加括號",
+       "example": "$x=-2$：$3x^2=3\\times4=12$",
+       "tag": "代入"
+      },
+      {
+       "type": "rule",
+       "heading": "合併同類項 like terms",
+       "rule": "字母和次方都一樣才能合併",
+       "example": "$5x+3-2x+1=3x+4$",
+       "tag": "同類項"
+      },
+      {
+       "type": "rule",
+       "heading": "提公因數 factor",
+       "rule": "$ab+ac=a(b+c)$",
+       "example": "$12x+18=6(2x+3)$",
+       "tag": "提公因數"
+      },
+      {
+       "type": "rule",
+       "heading": "質因數分解",
+       "rule": "把數拆成質數相乘",
+       "example": "$60=2^2\\times3\\times5$",
+       "tag": "質因數"
+      }
+     ],
+     "pitfalls": [
+      "$3x^2$ 是 $3\\times x^2$，不是 $(3x)^2$",
+      "$x$ 和 $x^2$ 不能合併",
+      "負數代入要加括號"
+     ],
+     "footer": "寫完代數式，挑一個數代進去檢查。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-7": {
+   "unitId": "G7-7",
+   "volume": "康橋 G7",
+   "chapter": "Unit 2 式子、方程式與不等式",
+   "section": "M7",
+   "title": "一步方程式與不等式",
+   "related": [
+    "7A-3-2",
+    "7B-4-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "一步方程式與不等式",
+     "title": "一步方程式與不等式",
+     "subtitle": "One-Step Equations and Inequalities",
+     "banner": [
+      "等號兩邊做一樣的事，等式仍成立",
+      "不等式的解是一個範圍"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "加減消去",
+       "rule": "$x+a=b$ → 兩邊同減 $a$",
+       "example": "$x+7=3$ → $x=-4$",
+       "tag": "加減"
+      },
+      {
+       "type": "rule",
+       "heading": "乘除消去",
+       "rule": "$ax=b$ → 兩邊同除以 $a$",
+       "example": "$-5x=20$ → $x=-4$",
+       "tag": "乘除"
+      },
+      {
+       "type": "rule",
+       "heading": "列式",
+       "rule": "先設未知數、再照題意寫等式",
+       "example": "買 3 枝筆共 45 元：$3p=45$，$p=15$",
+       "tag": "列式"
+      },
+      {
+       "type": "rule",
+       "heading": "不等式圖示",
+       "rule": "$<$、$>$ 用空心點；$\\le$、$\\ge$ 用實心點",
+       "example": "$x\\ge2$：2 實心，往右畫",
+       "tag": "圖示"
+      },
+      {
+       "type": "rule",
+       "heading": "驗算",
+       "rule": "把解代回原式，兩邊相等才對",
+       "example": "$-5\\times(-4)=20$ ✓",
+       "tag": "驗算"
+      }
+     ],
+     "pitfalls": [
+      "$x>3$ 不包含 3",
+      "「至少」是 $\\ge$，「最多」是 $\\le$",
+      "移項後記得檢查正負號"
+     ],
+     "footer": "解完一定代回去驗算。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-8": {
+   "unitId": "G7-8",
+   "volume": "康橋 G7",
+   "chapter": "Unit 2 式子、方程式與不等式",
+   "section": "M8",
+   "title": "變數之間的關係",
+   "related": [
+    "7B-2-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "變數之間的關係",
+     "title": "變數之間的關係",
+     "subtitle": "Independent and Dependent Variables",
+     "banner": [
+      "自變數 independent：自己變",
+      "應變數 dependent：跟著前者變"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "找自變數",
+       "rule": "誰決定誰？「決定的」是自變數",
+       "example": "買 $x$ 個、總價 $y$：$x$ 是自變數",
+       "tag": "自變數"
+      },
+      {
+       "type": "rule",
+       "heading": "表格找規律",
+       "rule": "$x$ 每加 1，$y$ 都加同樣的數",
+       "example": "$x$:1,2,3；$y$:4,8,12 → $y=4x$",
+       "tag": "表格"
+      },
+      {
+       "type": "rule",
+       "heading": "文字變式子",
+       "rule": "每、一共、比多 → 乘、加",
+       "example": "月費 100 元加每小時 30 元：$y=30x+100$",
+       "tag": "列式"
+      },
+      {
+       "type": "rule",
+       "heading": "畫圖",
+       "rule": "$x$ 放橫軸、$y$ 放縱軸，描點",
+       "example": "$y=4x$ 過 $(0,0)$、$(1,4)$、$(2,8)$",
+       "tag": "描點"
+      },
+      {
+       "type": "rule",
+       "heading": "讀圖",
+       "rule": "從橫軸找 $x$，往上找對應的 $y$",
+       "example": "$y=30x+100$：$x=2$ 時 $y=160$",
+       "tag": "讀圖"
+      }
+     ],
+     "pitfalls": [
+      "自變數放橫軸",
+      "表格要檢查每一組，不能只看前兩組",
+      "有起始量就要加常數"
+     ],
+     "footer": "先問：誰在影響誰？"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-9": {
+   "unitId": "G7-9",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M9",
+   "title": "比與比率",
+   "related": [
+    "7B-3-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "比與比率",
+     "title": "比與比率",
+     "subtitle": "Ratios・Rates・Unit Rates",
+     "banner": [
+      "比 ratio：兩個量的比較",
+      "單位率 unit rate：每 1 單位是多少"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "寫比",
+       "rule": "$a:b$ 的順序要跟題目一樣",
+       "example": "男 12 人、女 18 人：男:女＝$12:18=2:3$",
+       "tag": "順序"
+      },
+      {
+       "type": "rule",
+       "heading": "等值比",
+       "rule": "前項後項同乘或同除一個數（不為 0）",
+       "example": "$2:3=8:12$",
+       "tag": "等值比"
+      },
+      {
+       "type": "rule",
+       "heading": "單位率",
+       "rule": "總量 ÷ 份數",
+       "example": "300 元買 4 本：每本 75 元",
+       "tag": "單位率"
+      },
+      {
+       "type": "rule",
+       "heading": "比較划算",
+       "rule": "換成單位價格再比",
+       "example": "3 瓶 90 元（30 元/瓶）vs 5 瓶 140 元（28 元/瓶）",
+       "tag": "比價"
+      },
+      {
+       "type": "compare",
+       "heading": "部分 vs 全部",
+       "left": {
+        "expr": "男:女＝$2:3$",
+        "note": "部分對部分"
+       },
+       "right": {
+        "expr": "男:全班＝$2:5$",
+        "note": "部分對全部"
+       },
+       "reason": "看清楚題目問的是哪兩個量"
+      }
+     ],
+     "pitfalls": [
+      "比的順序不能顛倒",
+      "比值和比不一樣：$2:3$ 的比值是 $\\frac23$",
+      "比較前單位要一樣"
+     ],
+     "footer": "能換成「每 1 個」就好比較。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-10": {
+   "unitId": "G7-10",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M10",
+   "title": "比率與單位換算",
+   "related": [],
+   "cards": [
+    {
+     "unitTitle": "比率與單位換算",
+     "title": "比率與單位換算",
+     "subtitle": "Rate Reasoning with Measurement",
+     "banner": [
+      "換單位就是乘上一個「等於 1」的比",
+      "圓形圖：部分 ÷ 全部 × 360°"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "換算因子",
+       "rule": "乘上 $\\frac{100\\text{ cm}}{1\\text{ m}}$（它等於 1）",
+       "example": "$3.5\\text{ m}=350\\text{ cm}$",
+       "tag": "換算"
+      },
+      {
+       "type": "rule",
+       "heading": "大換小乘、小換大除",
+       "rule": "公尺→公分乘 100；公分→公尺除以 100",
+       "example": "$250\\text{ g}=0.25\\text{ kg}$",
+       "tag": "方向"
+      },
+      {
+       "type": "rule",
+       "heading": "單位消去",
+       "rule": "上下相同的單位可以約掉",
+       "example": "72 km/h：72000 m ÷ 3600 s ＝ 20 m/s",
+       "tag": "消去"
+      },
+      {
+       "type": "rule",
+       "heading": "英制換算",
+       "rule": "照題目給的換算比乘或除",
+       "example": "若 1 吋＝2.54 公分：10 吋＝25.4 公分",
+       "tag": "英制"
+      },
+      {
+       "type": "rule",
+       "heading": "圓形圖 circle graph",
+       "rule": "圓心角＝比例 × 360°",
+       "example": "占 25%：$0.25\\times360°=90°$",
+       "tag": "圓形圖"
+      }
+     ],
+     "pitfalls": [
+      "換完先想：數字應該變大還是變小？",
+      "面積單位要平方：$1\\text{ m}^2=10000\\text{ cm}^2$",
+      "圓形圖所有角度加起來 360°"
+     ],
+     "footer": "寫單位，讓單位幫你檢查。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-11": {
+   "unitId": "G7-11",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M11",
+   "title": "正比關係",
+   "related": [
+    "7B-3-2"
+   ],
+   "cards": [
+    {
+     "unitTitle": "正比關係",
+     "title": "正比關係",
+     "subtitle": "Proportional Relationships",
+     "banner": [
+      "$y=kx$：$y$ 跟 $x$ 成正比",
+      "$k=\\frac yx$ 是常數（比例常數）"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "表格判斷",
+       "rule": "每一組 $\\frac yx$ 都一樣就是正比",
+       "example": "$(2,6),(5,15),(7,21)$：都是 3",
+       "tag": "表格"
+      },
+      {
+       "type": "rule",
+       "heading": "圖形判斷",
+       "rule": "過原點的直線才是正比",
+       "example": "$y=2x+1$ 不過原點，不是正比",
+       "tag": "圖形"
+      },
+      {
+       "type": "rule",
+       "heading": "比例常數 k",
+       "rule": "$k=$ 點 $(1,k)$ 的 $y$ 值",
+       "example": "過 $(4,10)$：$k=2.5$",
+       "tag": "常數 k"
+      },
+      {
+       "type": "rule",
+       "heading": "用 k 求值",
+       "rule": "先求 $k$，再算 $y=kx$",
+       "example": "3 公升 60 元，8 公升：$20\\times8=160$ 元",
+       "tag": "求值"
+      },
+      {
+       "type": "compare",
+       "heading": "正比？",
+       "left": {
+        "expr": "$y=3x$",
+        "note": "是正比"
+       },
+       "right": {
+        "expr": "$y=3x+2$",
+        "note": "不是正比"
+       },
+       "reason": "多了起始值，就不會過原點"
+      }
+     ],
+     "pitfalls": [
+      "直線不一定是正比，要過原點",
+      "每一組都要檢查，不能只看一組",
+      "$k$ 的單位通常是「每…」"
+     ],
+     "footer": "看到過原點的直線，就想到 $y=kx$。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-12": {
+   "unitId": "G7-12",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M12",
+   "title": "百分率",
+   "related": [],
+   "cards": [
+    {
+     "unitTitle": "百分率",
+     "title": "百分率",
+     "subtitle": "Understanding Percent",
+     "banner": [
+      "百分率 percent：每 100 份中的幾份",
+      "部分 ＝ 全部 × 百分率"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "三種寫法",
+       "rule": "百分率、分數、小數可以互換",
+       "example": "$35\\%=\\frac{35}{100}=0.35$",
+       "tag": "互換"
+      },
+      {
+       "type": "rule",
+       "heading": "求部分",
+       "rule": "全部 × 百分率",
+       "example": "80 的 15%：$80\\times0.15=12$",
+       "tag": "求部分"
+      },
+      {
+       "type": "rule",
+       "heading": "求百分率",
+       "rule": "部分 ÷ 全部 × 100%",
+       "example": "18 是 24 的 $\\frac{18}{24}=75\\%$",
+       "tag": "求百分率"
+      },
+      {
+       "type": "rule",
+       "heading": "求全部",
+       "rule": "部分 ÷ 百分率",
+       "example": "某數的 40% 是 30：$30\\div0.4=75$",
+       "tag": "求全部"
+      },
+      {
+       "type": "rule",
+       "heading": "心算技巧",
+       "rule": "10% 移一位小數，再組合",
+       "example": "60 的 15%＝6＋3＝9",
+       "tag": "心算"
+      }
+     ],
+     "pitfalls": [
+      "$0.5\\%$ 是 $0.005$，不是 $0.5$",
+      "超過 100% 也可以",
+      "先確定誰是「全部」"
+     ],
+     "footer": "百分率就是分母 100 的分數。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-13": {
+   "unitId": "G7-13",
+   "volume": "康橋 G7",
+   "chapter": "Unit 3 比與比例推理",
+   "section": "M13",
+   "title": "百分率應用",
+   "related": [
+    "7A-3-3"
+   ],
+   "cards": [
+    {
+     "unitTitle": "百分率應用",
+     "title": "百分率應用",
+     "subtitle": "Percent Change・Discounts・Tax・Interest",
+     "banner": [
+      "變化率 ＝ 變化量 ÷ 原來的量",
+      "單利 $I=Prt$"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "變化率 percent change",
+       "rule": "(新－舊) ÷ 舊 × 100%",
+       "example": "50 變 65：$\\frac{15}{50}=30\\%$ 增加",
+       "tag": "變化率"
+      },
+      {
+       "type": "rule",
+       "heading": "加價 markup",
+       "rule": "售價 ＝ 成本 × (1＋加價率)",
+       "example": "成本 200 元，加價 30%：260 元",
+       "tag": "加價"
+      },
+      {
+       "type": "rule",
+       "heading": "折扣 discount",
+       "rule": "售價 ＝ 原價 × (1－折扣率)",
+       "example": "原價 800 元，打 25% off：600 元",
+       "tag": "折扣"
+      },
+      {
+       "type": "rule",
+       "heading": "稅與小費",
+       "rule": "總額 ＝ 金額 × (1＋稅率)",
+       "example": "500 元加 8% 稅：540 元",
+       "tag": "稅"
+      },
+      {
+       "type": "rule",
+       "heading": "單利 simple interest",
+       "rule": "利息 ＝ 本金 × 年利率 × 年數",
+       "example": "1000 元、年利率 3%、2 年：利息 60 元",
+       "tag": "單利"
+      },
+      {
+       "type": "compare",
+       "heading": "先漲後跌",
+       "left": {
+        "expr": "漲 20% 再跌 20%",
+        "note": "$100\\to120\\to96$"
+       },
+       "right": {
+        "expr": "回到原價？",
+        "note": "錯：只剩 96"
+       },
+       "reason": "兩次的「原來的量」不一樣"
+      }
+     ],
+     "pitfalls": [
+      "變化率要除以「原來的量」",
+      "25% off 是付 75%",
+      "利率和時間單位要一致（年對年）"
+     ],
+     "footer": "先找「原來的量」是誰。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-14": {
+   "unitId": "G7-14",
+   "volume": "康橋 G7",
+   "chapter": "Unit 4 幾何關係",
+   "section": "M14",
+   "title": "坐標平面上的多邊形",
+   "related": [
+    "7B-2-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "坐標平面上的多邊形",
+     "title": "坐標平面上的多邊形",
+     "subtitle": "Polygons on the Coordinate Plane",
+     "banner": [
+      "點 $(x,y)$：先左右、再上下",
+      "同一條水平線或鉛直線上，距離直接相減"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "四個象限",
+       "rule": "Ⅰ$(+,+)$、Ⅱ$(-,+)$、Ⅲ$(-,-)$、Ⅳ$(+,-)$",
+       "example": "$(-3,2)$ 在第二象限",
+       "tag": "象限"
+      },
+      {
+       "type": "rule",
+       "heading": "水平距離",
+       "rule": "$y$ 一樣時，距離＝$|x_1-x_2|$",
+       "example": "$(-2,3)$ 到 $(4,3)$：6",
+       "tag": "水平"
+      },
+      {
+       "type": "rule",
+       "heading": "鉛直距離",
+       "rule": "$x$ 一樣時，距離＝$|y_1-y_2|$",
+       "example": "$(1,-4)$ 到 $(1,2)$：6",
+       "tag": "鉛直"
+      },
+      {
+       "type": "rule",
+       "heading": "鏡射點",
+       "rule": "對 $x$ 軸：$y$ 變號；對 $y$ 軸：$x$ 變號",
+       "example": "$(3,5)$ 對 $y$ 軸 → $(-3,5)$",
+       "tag": "鏡射"
+      },
+      {
+       "type": "rule",
+       "heading": "周長與面積",
+       "rule": "先算各邊長，再用公式",
+       "example": "$(0,0),(5,0),(5,3),(0,3)$：周長 16，面積 15",
+       "tag": "周長面積"
+      }
+     ],
+     "pitfalls": [
+      "$(x,y)$ 不能寫反",
+      "距離不會是負的",
+      "跨過原點時，兩邊的格子都要算"
+     ],
+     "footer": "先描點連線，再數格子。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-15": {
+   "unitId": "G7-15",
+   "volume": "康橋 G7",
+   "chapter": "Unit 4 幾何關係",
+   "section": "M15",
+   "title": "三角形與四邊形面積",
+   "related": [],
+   "cards": [
+    {
+     "unitTitle": "三角形與四邊形面積",
+     "title": "三角形與四邊形面積",
+     "subtitle": "Area of Triangles and Quadrilaterals",
+     "banner": [
+      "面積公式都從長方形變出來",
+      "高一定和底垂直"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "平行四邊形",
+       "rule": "底 × 高",
+       "example": "底 8、高 5：40",
+       "tag": "平行四邊形"
+      },
+      {
+       "type": "rule",
+       "heading": "三角形",
+       "rule": "底 × 高 ÷ 2",
+       "example": "底 10、高 7：35",
+       "tag": "三角形"
+      },
+      {
+       "type": "rule",
+       "heading": "梯形 trapezoid",
+       "rule": "(上底＋下底) × 高 ÷ 2",
+       "example": "上底 4、下底 10、高 6：42",
+       "tag": "梯形"
+      },
+      {
+       "type": "rule",
+       "heading": "菱形與箏形",
+       "rule": "對角線 × 對角線 ÷ 2",
+       "example": "對角線 6、8：24",
+       "tag": "菱形"
+      },
+      {
+       "type": "rule",
+       "heading": "複合圖形",
+       "rule": "切成幾塊相加，或大的減掉缺的",
+       "example": "長方形 $10\\times6$ 挖掉 $2\\times3$：54",
+       "tag": "複合"
+      },
+      {
+       "type": "compare",
+       "heading": "高 vs 斜邊",
+       "left": {
+        "expr": "底 × 垂直的高",
+        "note": "對"
+       },
+       "right": {
+        "expr": "底 × 斜邊",
+        "note": "錯"
+       },
+       "reason": "斜邊不是高，高要和底垂直"
+      }
+     ],
+     "pitfalls": [
+      "三角形別忘了 ÷2",
+      "鈍角三角形的高可能在外面",
+      "單位是平方單位"
+     ],
+     "footer": "先找垂直的高。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-16": {
+   "unitId": "G7-16",
+   "volume": "康橋 G7",
+   "chapter": "Unit 4 幾何關係",
+   "section": "M16",
+   "title": "表面積與體積",
+   "related": [
+    "9B-3-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "表面積與體積",
+     "title": "表面積與體積",
+     "subtitle": "Nets・Surface Area・Volume of Prisms",
+     "banner": [
+      "表面積：所有面的面積加起來（展開圖 net）",
+      "長方體體積 $V=lwh$"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "展開圖 net",
+       "rule": "把立體攤平，每一面都畫出來",
+       "example": "正方體展開有 6 個正方形",
+       "tag": "展開圖"
+      },
+      {
+       "type": "rule",
+       "heading": "長方體表面積",
+       "rule": "$2(lw+lh+wh)$",
+       "example": "$3\\times4\\times5$：$2(12+15+20)=94$",
+       "tag": "表面積"
+      },
+      {
+       "type": "rule",
+       "heading": "長方體體積",
+       "rule": "長 × 寬 × 高",
+       "example": "$3\\times4\\times5=60$",
+       "tag": "體積"
+      },
+      {
+       "type": "rule",
+       "heading": "分數邊長",
+       "rule": "體積公式一樣能用",
+       "example": "$\\frac12\\times2\\times3=3$",
+       "tag": "分數邊"
+      },
+      {
+       "type": "compare",
+       "heading": "面積 vs 體積",
+       "left": {
+        "expr": "表面積 94 平方單位",
+        "note": "包裝紙的量"
+       },
+       "right": {
+        "expr": "體積 60 立方單位",
+        "note": "裝得下的量"
+       },
+       "reason": "單位一個是平方，一個是立方"
+      }
+     ],
+     "pitfalls": [
+      "相對的面面積相同，要乘 2",
+      "沒有蓋子的盒子要少算一面",
+      "單位：cm² 和 cm³ 別寫錯"
+     ],
+     "footer": "問「包」算表面積，問「裝」算體積。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-17": {
+   "unitId": "G7-17",
+   "volume": "康橋 G7",
+   "chapter": "Unit 5 資料蒐集與分析",
+   "section": "M17",
+   "title": "資料呈現與集中量數",
+   "related": [
+    "7B-5-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "資料呈現與集中量數",
+     "title": "資料呈現與集中量數",
+     "subtitle": "Dot Plots・Histograms・Mean／Median／Mode",
+     "banner": [
+      "平均數、中位數、眾數描述資料的「中心」",
+      "有極端值時，中位數比較可靠"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "統計問題",
+       "rule": "答案會因人而異的問題才是統計問題",
+       "example": "「班上同學每天睡幾小時？」",
+       "tag": "統計問題"
+      },
+      {
+       "type": "rule",
+       "heading": "平均數 mean",
+       "rule": "總和 ÷ 個數",
+       "example": "4,6,8,10,12：$40\\div5=8$",
+       "tag": "平均數"
+      },
+      {
+       "type": "rule",
+       "heading": "中位數 median",
+       "rule": "排好序的中間那個；偶數個取中間兩個平均",
+       "example": "3,5,7,9：$\\frac{5+7}2=6$",
+       "tag": "中位數"
+      },
+      {
+       "type": "rule",
+       "heading": "眾數 mode",
+       "rule": "出現最多次的值",
+       "example": "2,3,3,5,7：眾數 3",
+       "tag": "眾數"
+      },
+      {
+       "type": "rule",
+       "heading": "直方圖 histogram",
+       "rule": "組距相同，長條高度＝次數",
+       "example": "60–69 分有 8 人",
+       "tag": "直方圖"
+      },
+      {
+       "type": "compare",
+       "heading": "極端值",
+       "left": {
+        "expr": "2,3,3,4,48 平均 12",
+        "note": "被 48 拉高"
+       },
+       "right": {
+        "expr": "中位數 3",
+        "note": "比較接近大部分人"
+       },
+       "reason": "有極端值，看中位數"
+      }
+     ],
+     "pitfalls": [
+      "求中位數前一定要排序",
+      "眾數可以有好幾個，也可以沒有",
+      "直方圖的長條之間不留空隙"
+     ],
+     "footer": "先排序，三個中心量都好找。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G7-18": {
+   "unitId": "G7-18",
+   "volume": "康橋 G7",
+   "chapter": "Unit 5 資料蒐集與分析",
+   "section": "M18",
+   "title": "離散程度與資料分布",
+   "related": [
+    "9B-2-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "離散程度與資料分布",
+     "title": "離散程度與資料分布",
+     "subtitle": "Box Plots・IQR・Mean Absolute Deviation",
+     "banner": [
+      "離散程度 variability：資料有多分散",
+      "盒狀圖靠五個數：最小、Q1、中位數、Q3、最大"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "全距 range",
+       "rule": "最大 － 最小",
+       "example": "3,7,8,12,15：全距 12",
+       "tag": "全距"
+      },
+      {
+       "type": "rule",
+       "heading": "四分位距 IQR",
+       "rule": "Q3 － Q1",
+       "example": "Q1＝5、Q3＝13.5：IQR＝8.5",
+       "tag": "IQR"
+      },
+      {
+       "type": "rule",
+       "heading": "盒狀圖 box plot",
+       "rule": "盒子是 Q1 到 Q3，中間線是中位數",
+       "example": "盒子越長，中間一半越分散",
+       "tag": "盒狀圖"
+      },
+      {
+       "type": "rule",
+       "heading": "平均絕對離差 MAD",
+       "rule": "每個值到平均的距離，再平均",
+       "example": "2,4,6,8：平均 5，距離 3,1,1,3，MAD＝2",
+       "tag": "MAD"
+      },
+      {
+       "type": "rule",
+       "heading": "分布形狀",
+       "rule": "對稱、左偏、右偏，看尾巴往哪邊長",
+       "example": "尾巴往右長叫右偏",
+       "tag": "形狀"
+      }
+     ],
+     "pitfalls": [
+      "Q1、Q3 是先排序再找",
+      "MAD 用的是距離，所以都是正的",
+      "IQR 不受極端值影響"
+     ],
+     "footer": "中心看位置，離散看寬度。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-1": {
+   "unitId": "G8-1",
+   "volume": "康橋 G8",
+   "chapter": "Unit 1 幾何變換與作圖",
+   "section": "M1",
+   "title": "平移、鏡射、旋轉與全等",
+   "related": [
+    "7B-6-1",
+    "8B-3-3"
+   ],
+   "cards": [
+    {
+     "unitTitle": "平移、鏡射、旋轉與全等",
+     "title": "平移、鏡射、旋轉與全等",
+     "subtitle": "Transformations・Congruence",
+     "banner": [
+      "平移、鏡射、旋轉都不改變形狀和大小",
+      "做得到的兩個圖形就全等 congruent"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "平移 translation",
+       "rule": "$(x,y)\\to(x+a,y+b)$",
+       "example": "右 3 下 2：$(1,4)\\to(4,2)$",
+       "tag": "平移"
+      },
+      {
+       "type": "rule",
+       "heading": "對 x 軸鏡射",
+       "rule": "$(x,y)\\to(x,-y)$",
+       "example": "$(2,5)\\to(2,-5)$",
+       "tag": "x軸"
+      },
+      {
+       "type": "rule",
+       "heading": "對 y 軸鏡射",
+       "rule": "$(x,y)\\to(-x,y)$",
+       "example": "$(2,5)\\to(-2,5)$",
+       "tag": "y軸"
+      },
+      {
+       "type": "rule",
+       "heading": "繞原點轉 90° 逆時針",
+       "rule": "$(x,y)\\to(-y,x)$",
+       "example": "$(3,1)\\to(-1,3)$",
+       "tag": "旋轉90"
+      },
+      {
+       "type": "rule",
+       "heading": "繞原點轉 180°",
+       "rule": "$(x,y)\\to(-x,-y)$",
+       "example": "$(3,1)\\to(-3,-1)$",
+       "tag": "旋轉180"
+      },
+      {
+       "type": "compare",
+       "heading": "全等？",
+       "left": {
+        "expr": "平移後的圖形",
+        "note": "全等"
+       },
+       "right": {
+        "expr": "放大後的圖形",
+        "note": "不全等"
+       },
+       "reason": "大小變了就不全等，只是相似"
+      }
+     ],
+     "pitfalls": [
+      "逆時針、順時針看清楚",
+      "鏡射後方向會翻過來",
+      "對應點的名稱順序要一致"
+     ],
+     "footer": "移動、翻轉、轉動：大小都不變。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-2": {
+   "unitId": "G8-2",
+   "volume": "康橋 G8",
+   "chapter": "Unit 1 幾何變換與作圖",
+   "section": "M2",
+   "title": "依條件作圖與比例尺",
+   "related": [
+    "8B-3-2",
+    "8B-3-5"
+   ],
+   "cards": [
+    {
+     "unitTitle": "依條件作圖與比例尺",
+     "title": "依條件作圖與比例尺",
+     "subtitle": "Constructions・Scale Drawings",
+     "banner": [
+      "三邊能不能圍成三角形：兩短邊和要大於最長邊",
+      "比例尺：圖上長度 : 實際長度"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "三角形不等式",
+       "rule": "任兩邊和 > 第三邊",
+       "example": "3,4,8：$3+4<8$，圍不起來",
+       "tag": "邊長條件"
+      },
+      {
+       "type": "rule",
+       "heading": "內角和",
+       "rule": "三個內角加起來 180°",
+       "example": "兩角 50°、70°，第三角 60°",
+       "tag": "內角"
+      },
+      {
+       "type": "rule",
+       "heading": "決定唯一三角形",
+       "rule": "SSS、SAS、ASA 給定就畫得出唯一一個",
+       "example": "只給三個角：大小不唯一",
+       "tag": "唯一"
+      },
+      {
+       "type": "rule",
+       "heading": "比例尺 scale",
+       "rule": "實際 ＝ 圖上 ÷ 比例",
+       "example": "1 : 500，圖上 4 cm → 實際 2000 cm＝20 m",
+       "tag": "比例尺"
+      },
+      {
+       "type": "rule",
+       "heading": "面積的比例",
+       "rule": "長度變 $k$ 倍，面積變 $k^2$ 倍",
+       "example": "比例尺 1:100，面積差 10000 倍",
+       "tag": "面積比"
+      }
+     ],
+     "pitfalls": [
+      "兩短邊和「等於」最長邊也不行",
+      "比例尺換算後記得換單位",
+      "面積不是乘 $k$，是乘 $k^2$"
+     ],
+     "footer": "先檢查能不能畫，再動手畫。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-3": {
+   "unitId": "G8-3",
+   "volume": "康橋 G8",
+   "chapter": "Unit 1 幾何變換與作圖",
+   "section": "M3",
+   "title": "縮放與相似",
+   "related": [
+    "9A-1-3"
+   ],
+   "cards": [
+    {
+     "unitTitle": "縮放與相似",
+     "title": "縮放與相似",
+     "subtitle": "Dilations and Similar Figures",
+     "banner": [
+      "縮放 dilation：以中心點放大或縮小 $k$ 倍",
+      "相似 similar：形狀相同、大小可以不同"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "以原點縮放",
+       "rule": "$(x,y)\\to(kx,ky)$",
+       "example": "$k=2$：$(3,-1)\\to(6,-2)$",
+       "tag": "縮放"
+      },
+      {
+       "type": "rule",
+       "heading": "放大或縮小",
+       "rule": "$k>1$ 放大，$0<k<1$ 縮小",
+       "example": "$k=\\frac12$：$(4,6)\\to(2,3)$",
+       "tag": "倍數"
+      },
+      {
+       "type": "rule",
+       "heading": "相似的性質",
+       "rule": "對應角相等，對應邊成比例",
+       "example": "邊 3,4,5 和 6,8,10 相似",
+       "tag": "相似"
+      },
+      {
+       "type": "rule",
+       "heading": "周長與面積",
+       "rule": "邊長比 $a:b$ → 周長比 $a:b$，面積比 $a^2:b^2$",
+       "example": "邊長比 1:3，面積比 1:9",
+       "tag": "比例"
+      },
+      {
+       "type": "compare",
+       "heading": "全等 vs 相似",
+       "left": {
+        "expr": "$k=1$",
+        "note": "全等（大小也一樣）"
+       },
+       "right": {
+        "expr": "$k\\neq1$",
+        "note": "相似但不全等"
+       },
+       "reason": "全等是相似的特例"
+      }
+     ],
+     "pitfalls": [
+      "縮放是乘，不是加",
+      "對應邊要配對正確才能列比例",
+      "面積比要平方"
+     ],
+     "footer": "形狀一樣，就找比例。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-4": {
+   "unitId": "G8-4",
+   "volume": "康橋 G8",
+   "chapter": "Unit 2 一元方程式與不等式",
+   "section": "M4",
+   "title": "解一元一次方程式",
+   "related": [
+    "7A-3-2",
+    "7A-3-3"
+   ],
+   "cards": [
+    {
+     "unitTitle": "解一元一次方程式",
+     "title": "解一元一次方程式",
+     "subtitle": "Solving Multi-Step Linear Equations",
+     "banner": [
+      "先去括號、合併同類項，再移項",
+      "可能一解、無解、或無限多解"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "兩步方程式",
+       "rule": "先處理加減，再處理乘除",
+       "example": "$3x-5=16$ → $3x=21$ → $x=7$",
+       "tag": "兩步"
+      },
+      {
+       "type": "rule",
+       "heading": "分配律去括號",
+       "rule": "括號外的數乘進每一項",
+       "example": "$2(x+4)=18$ → $2x+8=18$ → $x=5$",
+       "tag": "去括號"
+      },
+      {
+       "type": "rule",
+       "heading": "兩邊都有 x",
+       "rule": "把 $x$ 移到同一邊",
+       "example": "$5x+2=2x+11$ → $3x=9$ → $x=3$",
+       "tag": "移項"
+      },
+      {
+       "type": "rule",
+       "heading": "無解 no solution",
+       "rule": "化簡後變成不成立的式子",
+       "example": "$2x+3=2x+7$ → $3=7$，無解",
+       "tag": "無解"
+      },
+      {
+       "type": "rule",
+       "heading": "無限多解",
+       "rule": "化簡後兩邊完全一樣",
+       "example": "$3(x+1)=3x+3$：任何數都對",
+       "tag": "無限多解"
+      },
+      {
+       "type": "compare",
+       "heading": "負號去括號",
+       "left": {
+        "expr": "$-2(x-3)=-2x+6$",
+        "note": "對"
+       },
+       "right": {
+        "expr": "$-2(x-3)=-2x-6$",
+        "note": "錯"
+       },
+       "reason": "負數乘負數得正"
+      }
+     ],
+     "pitfalls": [
+      "移項要變號",
+      "去括號每一項都要乘",
+      "應用題答案要合理（人數不能是小數）"
+     ],
+     "footer": "解完代回原式驗算。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-5": {
+   "unitId": "G8-5",
+   "volume": "康橋 G8",
+   "chapter": "Unit 2 一元方程式與不等式",
+   "section": "M5",
+   "title": "一元一次不等式",
+   "related": [
+    "7B-4-2"
+   ],
+   "cards": [
+    {
+     "unitTitle": "一元一次不等式",
+     "title": "一元一次不等式",
+     "subtitle": "Solving Inequalities",
+     "banner": [
+      "和方程式解法幾乎一樣",
+      "乘或除以負數，不等號要反過來"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "加減",
+       "rule": "兩邊同加減，方向不變",
+       "example": "$x-4>2$ → $x>6$",
+       "tag": "加減"
+      },
+      {
+       "type": "rule",
+       "heading": "乘除負數",
+       "rule": "兩邊同乘除負數，不等號反向",
+       "example": "$-3x\\le12$ → $x\\ge-4$",
+       "tag": "變號"
+      },
+      {
+       "type": "rule",
+       "heading": "兩步不等式",
+       "rule": "先加減、再乘除",
+       "example": "$2x+5<17$ → $2x<12$ → $x<6$",
+       "tag": "兩步"
+      },
+      {
+       "type": "rule",
+       "heading": "應用題",
+       "rule": "「至少」用 $\\ge$，「不超過」用 $\\le$",
+       "example": "存 200 元、每週存 50 元，至少 800 元：$200+50w\\ge800$，$w\\ge12$",
+       "tag": "應用"
+      },
+      {
+       "type": "compare",
+       "heading": "除以負數",
+       "left": {
+        "expr": "$-2x>8$ → $x<-4$",
+        "note": "對：方向要反"
+       },
+       "right": {
+        "expr": "$-2x>8$ → $x>-4$",
+        "note": "錯"
+       },
+       "reason": "代 $x=0$ 檢查：$0>8$ 不成立"
+      }
+     ],
+     "pitfalls": [
+      "除以負數一定要翻轉",
+      "解是一個範圍，要畫數線",
+      "應用題要看答案能不能是小數"
+     ],
+     "footer": "解完挑一個數代進去試。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-6": {
+   "unitId": "G8-6",
+   "volume": "康橋 G8",
+   "chapter": "Unit 3 相似、斜率與線型函數",
+   "section": "M6",
+   "title": "角的關係",
+   "related": [
+    "8B-3-1",
+    "8B-4-1",
+    "9A-1-4"
+   ],
+   "cards": [
+    {
+     "unitTitle": "角的關係",
+     "title": "角的關係",
+     "subtitle": "Angle Relationships・AA Similarity",
+     "banner": [
+      "三角形內角和 180°",
+      "平行線被截：同位角、內錯角相等"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "外角 exterior angle",
+       "rule": "外角＝不相鄰的兩內角和",
+       "example": "內角 40°、65°，第三個角的外角 105°",
+       "tag": "外角"
+      },
+      {
+       "type": "rule",
+       "heading": "AA 相似",
+       "rule": "兩個角對應相等，兩三角形相似",
+       "example": "兩個三角形都有 50°、60°：相似",
+       "tag": "AA"
+      },
+      {
+       "type": "rule",
+       "heading": "同位角 corresponding",
+       "rule": "平行時相等",
+       "example": "一個 70°，另一個也 70°",
+       "tag": "同位角"
+      },
+      {
+       "type": "rule",
+       "heading": "內錯角 alternate interior",
+       "rule": "平行時相等，呈 Z 字形",
+       "example": "一個 115°，另一個也 115°",
+       "tag": "內錯角"
+      },
+      {
+       "type": "rule",
+       "heading": "同側內角",
+       "rule": "平行時相加 180°",
+       "example": "一個 72°，另一個 108°",
+       "tag": "同側內角"
+      },
+      {
+       "type": "compare",
+       "heading": "平行才相等",
+       "left": {
+        "expr": "平行線被截",
+        "note": "同位角相等"
+       },
+       "right": {
+        "expr": "不平行",
+        "note": "不一定相等"
+       },
+       "reason": "先確認兩線平行"
+      }
+     ],
+     "pitfalls": [
+      "外角是兩個不相鄰內角的和",
+      "同側內角是互補，不是相等",
+      "AA 只要兩個角就夠"
+     ],
+     "footer": "先找平行線和三角形。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-7": {
+   "unitId": "G8-7",
+   "volume": "康橋 G8",
+   "chapter": "Unit 3 相似、斜率與線型函數",
+   "section": "M7",
+   "title": "正比關係與斜率",
+   "related": [
+    "7B-3-2",
+    "8B-2-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "正比關係與斜率",
+     "title": "正比關係與斜率",
+     "subtitle": "Slope・y = mx",
+     "banner": [
+      "斜率 slope ＝ 垂直變化 ÷ 水平變化",
+      "正比的圖形：過原點的直線 $y=mx$"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "斜率公式",
+       "rule": "$m=\\frac{y_2-y_1}{x_2-x_1}$",
+       "example": "$(1,3)$、$(4,9)$：$m=\\frac63=2$",
+       "tag": "斜率"
+      },
+      {
+       "type": "rule",
+       "heading": "斜率的正負",
+       "rule": "往右上升為正，往右下降為負",
+       "example": "$(0,4)$、$(2,0)$：$m=-2$",
+       "tag": "正負"
+      },
+      {
+       "type": "rule",
+       "heading": "相似三角形",
+       "rule": "線上任選兩點，斜率都一樣",
+       "example": "這就是直線「直」的原因",
+       "tag": "相似"
+      },
+      {
+       "type": "rule",
+       "heading": "單位率＝斜率",
+       "rule": "正比 $y=mx$ 中的 $m$ 就是單位率",
+       "example": "每小時走 4 km：$y=4x$",
+       "tag": "單位率"
+      },
+      {
+       "type": "compare",
+       "heading": "比較快慢",
+       "left": {
+        "expr": "$y=3x$",
+        "note": "比較陡、比較快"
+       },
+       "right": {
+        "expr": "$y=2x$",
+        "note": "比較平"
+       },
+       "reason": "$m$ 越大，線越陡"
+      }
+     ],
+     "pitfalls": [
+      "上下相減、左右相減，順序要一致",
+      "水平線斜率是 0",
+      "鉛直線沒有斜率"
+     ],
+     "footer": "斜率就是每走一步上升多少。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-8": {
+   "unitId": "G8-8",
+   "volume": "康橋 G8",
+   "chapter": "Unit 3 相似、斜率與線型函數",
+   "section": "M8",
+   "title": "函數與 y=mx+b",
+   "related": [
+    "8B-2-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "函數與 y=mx+b",
+     "title": "函數與 y=mx+b",
+     "subtitle": "Functions・Rate of Change・Initial Value",
+     "banner": [
+      "函數 function：每個 $x$ 只對到一個 $y$",
+      "$y=mx+b$：$m$ 是變化率，$b$ 是起始值"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "判斷函數",
+       "rule": "同一個 $x$ 對到兩個 $y$ 就不是函數",
+       "example": "$(2,3)$ 和 $(2,5)$ 同時出現：不是",
+       "tag": "判斷"
+      },
+      {
+       "type": "rule",
+       "heading": "鉛直線檢驗",
+       "rule": "鉛直線碰到圖形兩次以上就不是函數",
+       "example": "圓不是函數",
+       "tag": "鉛直線"
+      },
+      {
+       "type": "rule",
+       "heading": "y 截距 b",
+       "rule": "圖形和 $y$ 軸的交點 $(0,b)$",
+       "example": "$y=3x-2$ 過 $(0,-2)$",
+       "tag": "截距"
+      },
+      {
+       "type": "rule",
+       "heading": "兩點求式",
+       "rule": "先求 $m$，再代一點求 $b$",
+       "example": "$(1,5)$、$(3,9)$：$m=2$，$b=3$，$y=2x+3$",
+       "tag": "求式"
+      },
+      {
+       "type": "rule",
+       "heading": "情境意義",
+       "rule": "$b$ 是一開始的量，$m$ 是每單位增加的量",
+       "example": "基本費 50 元、每公里 20 元：$y=20x+50$",
+       "tag": "情境"
+      },
+      {
+       "type": "compare",
+       "heading": "線性 vs 非線性",
+       "left": {
+        "expr": "$y=2x+1$",
+        "note": "直線，變化率固定"
+       },
+       "right": {
+        "expr": "$y=x^2$",
+        "note": "曲線，變化率會變"
+       },
+       "reason": "表格中 $y$ 的差不固定就不是線性"
+      }
+     ],
+     "pitfalls": [
+      "$b$ 是 $x=0$ 時的 $y$，不是 $x$ 截距",
+      "斜率要用兩個點算",
+      "函數可以兩個 $x$ 對同一個 $y$"
+     ],
+     "footer": "先找起點 $b$，再看每步 $m$。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-9": {
+   "unitId": "G8-9",
+   "volume": "康橋 G8",
+   "chapter": "Unit 3 相似、斜率與線型函數",
+   "section": "M9",
+   "title": "二元一次聯立方程式",
+   "related": [
+    "7B-1-2",
+    "7B-1-3",
+    "7B-2-2"
+   ],
+   "cards": [
+    {
+     "unitTitle": "二元一次聯立方程式",
+     "title": "二元一次聯立方程式",
+     "subtitle": "Systems of Linear Equations",
+     "banner": [
+      "兩條直線的交點就是聯立的解",
+      "代入法、加減消去法都可以"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "圖解法 graphing",
+       "rule": "畫兩條線，找交點",
+       "example": "$y=x+1$、$y=-x+5$ 交於 $(2,3)$",
+       "tag": "圖解"
+      },
+      {
+       "type": "rule",
+       "heading": "代入法 substitution",
+       "rule": "把一式的 $y$ 代進另一式",
+       "example": "$y=2x$、$x+y=9$ → $3x=9$，$x=3,y=6$",
+       "tag": "代入"
+      },
+      {
+       "type": "rule",
+       "heading": "加減消去法 elimination",
+       "rule": "調整係數，相加或相減消掉一個未知數",
+       "example": "$x+y=10$、$x-y=4$：相加 $2x=14$，$x=7,y=3$",
+       "tag": "消去"
+      },
+      {
+       "type": "rule",
+       "heading": "無解",
+       "rule": "兩線平行（斜率同、截距不同）",
+       "example": "$y=2x+1$、$y=2x-3$",
+       "tag": "無解"
+      },
+      {
+       "type": "rule",
+       "heading": "無限多解",
+       "rule": "兩式其實是同一條線",
+       "example": "$y=2x+1$、$2y=4x+2$",
+       "tag": "無限多解"
+      },
+      {
+       "type": "rule",
+       "heading": "應用題",
+       "rule": "兩個未知數，就要找兩個等量關係",
+       "example": "雞兔共 10 隻、32 隻腳：$x+y=10$、$2x+4y=32$，兔 6 雞 4",
+       "tag": "應用"
+      }
+     ],
+     "pitfalls": [
+      "相減時每一項都要減",
+      "求出一個後要代回求另一個",
+      "答案要代回「兩個」式子驗算"
+     ],
+     "footer": "解完兩式都要驗算。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-10": {
+   "unitId": "G8-10",
+   "volume": "康橋 G8",
+   "chapter": "Unit 4 資料分析與抽樣",
+   "section": "M10",
+   "title": "散布圖與趨勢線",
+   "related": [],
+   "cards": [
+    {
+     "unitTitle": "散布圖與趨勢線",
+     "title": "散布圖與趨勢線",
+     "subtitle": "Scatter Plots・Association・Trend Lines",
+     "banner": [
+      "散布圖：每一個點是一組 $(x,y)$ 資料",
+      "趨勢線：盡量穿過點群中間的直線"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "正相關",
+       "rule": "$x$ 越大，$y$ 大致越大",
+       "example": "讀書時間和分數",
+       "tag": "正相關"
+      },
+      {
+       "type": "rule",
+       "heading": "負相關",
+       "rule": "$x$ 越大，$y$ 大致越小",
+       "example": "車齡和車價",
+       "tag": "負相關"
+      },
+      {
+       "type": "rule",
+       "heading": "沒有相關",
+       "rule": "點散成一團，看不出方向",
+       "example": "身高和生日月份",
+       "tag": "無相關"
+      },
+      {
+       "type": "rule",
+       "heading": "離群值 outlier",
+       "rule": "離大家很遠的點",
+       "example": "大部分在 60～90 分，有一點 10 分",
+       "tag": "離群值"
+      },
+      {
+       "type": "rule",
+       "heading": "用趨勢線預測",
+       "rule": "寫出 $y=mx+b$，代入 $x$",
+       "example": "$y=5x+40$：讀 6 小時預測 70 分",
+       "tag": "預測"
+      },
+      {
+       "type": "compare",
+       "heading": "相關 vs 因果",
+       "left": {
+        "expr": "冰淇淋銷量↑ 溺水↑",
+        "note": "有相關"
+       },
+       "right": {
+        "expr": "冰淇淋造成溺水？",
+        "note": "不能這樣說"
+       },
+       "reason": "兩者都跟天氣熱有關"
+      }
+     ],
+     "pitfalls": [
+      "趨勢線兩側點數差不多",
+      "預測太遠的範圍不可靠",
+      "相關不等於因果"
+     ],
+     "footer": "先看點的走向，再畫線。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-11": {
+   "unitId": "G8-11",
+   "volume": "康橋 G8",
+   "chapter": "Unit 4 資料分析與抽樣",
+   "section": "M11",
+   "title": "抽樣與推論",
+   "related": [],
+   "cards": [
+    {
+     "unitTitle": "抽樣與推論",
+     "title": "抽樣與推論",
+     "subtitle": "Samples・Random Sampling・Inferences",
+     "banner": [
+      "母體 population：全部想研究的對象",
+      "樣本 sample：真的去調查的一部分"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "代表性樣本",
+       "rule": "樣本要像母體的縮小版",
+       "example": "只問籃球隊員「最愛的運動」→ 有偏差",
+       "tag": "代表性"
+      },
+      {
+       "type": "rule",
+       "heading": "隨機抽樣 random",
+       "rule": "每個人被選到的機會一樣",
+       "example": "全校抽籤選 50 人",
+       "tag": "隨機"
+      },
+      {
+       "type": "rule",
+       "heading": "用比例推論",
+       "rule": "樣本比例 ≈ 母體比例",
+       "example": "50 人中 20 人喜歡，全校 600 人約 240 人",
+       "tag": "推論"
+      },
+      {
+       "type": "rule",
+       "heading": "重複抽樣",
+       "rule": "多抽幾次，結果會在某個範圍內變動",
+       "example": "5 次樣本平均 38～42，母體平均約 40",
+       "tag": "重複"
+      },
+      {
+       "type": "rule",
+       "heading": "樣本大小",
+       "rule": "樣本越大，推論通常越穩定",
+       "example": "抽 100 人比抽 10 人可靠",
+       "tag": "大小"
+      }
+     ],
+     "pitfalls": [
+      "方便抽樣常常不具代表性",
+      "推論是「估計」，不是精確答案",
+      "比例要用樣本總數當分母"
+     ],
+     "footer": "先問：這個樣本像不像全體？"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-12": {
+   "unitId": "G8-12",
+   "volume": "康橋 G8",
+   "chapter": "Unit 4 資料分析與抽樣",
+   "section": "M12",
+   "title": "比較兩組資料",
+   "related": [
+    "9B-2-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "比較兩組資料",
+     "title": "比較兩組資料",
+     "subtitle": "Comparing Center and Spread",
+     "banner": [
+      "比較中心：平均數或中位數",
+      "比較分散：MAD 或 IQR"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "點圖 dot plot",
+       "rule": "看中心位置和散開程度",
+       "example": "A 班集中在 7 附近，B 班散在 3～10",
+       "tag": "點圖"
+      },
+      {
+       "type": "rule",
+       "heading": "盒狀圖比較",
+       "rule": "比中位數比中心，比 IQR 比分散",
+       "example": "A：中位數 70、IQR 10；B：中位數 75、IQR 20",
+       "tag": "盒狀圖"
+      },
+      {
+       "type": "rule",
+       "heading": "對稱資料",
+       "rule": "用平均數和 MAD",
+       "example": "兩組都左右對稱：比平均數",
+       "tag": "對稱"
+      },
+      {
+       "type": "rule",
+       "heading": "偏斜資料",
+       "rule": "用中位數和 IQR",
+       "example": "有極端高收入：比中位數",
+       "tag": "偏斜"
+      },
+      {
+       "type": "rule",
+       "heading": "差距有多大",
+       "rule": "兩組平均差 ÷ MAD，倍數越大差異越明顯",
+       "example": "平均差 6、MAD 2：差 3 倍 MAD",
+       "tag": "差距"
+      }
+     ],
+     "pitfalls": [
+      "中心高不代表每個人都高",
+      "比較時兩組要用同一種統計量",
+      "IQR 大表示中間一半很分散"
+     ],
+     "footer": "比完中心，也要比分散。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-13": {
+   "unitId": "G8-13",
+   "volume": "康橋 G8",
+   "chapter": "Unit 4 資料分析與抽樣",
+   "section": "M13",
+   "title": "雙向表",
+   "related": [],
+   "cards": [
+    {
+     "unitTitle": "雙向表",
+     "title": "雙向表",
+     "subtitle": "Two-Way Tables",
+     "banner": [
+      "雙向表 two-way table：用兩個分類同時整理資料",
+      "相對次數 ＝ 次數 ÷ 總數"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "讀表",
+       "rule": "列和行交叉的格子是同時符合兩個條件的人數",
+       "example": "七年級且喜歡籃球：18 人",
+       "tag": "讀表"
+      },
+      {
+       "type": "rule",
+       "heading": "邊際總和",
+       "rule": "每一列、每一行的總計寫在最外面",
+       "example": "七年級共 40 人",
+       "tag": "總和"
+      },
+      {
+       "type": "rule",
+       "heading": "整體相對次數",
+       "rule": "格子 ÷ 全部總數",
+       "example": "18 ÷ 100 ＝ 18%",
+       "tag": "整體"
+      },
+      {
+       "type": "rule",
+       "heading": "列相對次數",
+       "rule": "格子 ÷ 那一列的總數",
+       "example": "七年級 40 人中 18 人：45%",
+       "tag": "列"
+      },
+      {
+       "type": "rule",
+       "heading": "判斷關聯",
+       "rule": "各列的比例差很多 → 兩個變數有關聯",
+       "example": "七年級 45%、八年級 20% 喜歡籃球",
+       "tag": "關聯"
+      }
+     ],
+     "pitfalls": [
+      "分母是誰要看清楚：全部、列、還是行",
+      "比較要用百分比，不能只看人數",
+      "總和要對得起來"
+     ],
+     "footer": "先找分母，再算比例。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-14": {
+   "unitId": "G8-14",
+   "volume": "康橋 G8",
+   "chapter": "Unit 5 實數與指數",
+   "section": "M14",
+   "title": "實數與平方根",
+   "related": [
+    "8A-2-1"
+   ],
+   "cards": [
+    {
+     "unitTitle": "實數與平方根",
+     "title": "實數與平方根",
+     "subtitle": "Rational・Irrational Numbers・Roots",
+     "banner": [
+      "無理數 irrational：不能寫成分數，小數無限不循環",
+      "$\\sqrt a$ 是平方等於 $a$ 的正數"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "平方根",
+       "rule": "$x^2=a$ 的解是 $\\pm\\sqrt a$",
+       "example": "$x^2=49$：$x=\\pm7$",
+       "tag": "平方根"
+      },
+      {
+       "type": "rule",
+       "heading": "立方根 cube root",
+       "rule": "$\\sqrt[3]{a}$ 立方等於 $a$",
+       "example": "$\\sqrt[3]{-27}=-3$",
+       "tag": "立方根"
+      },
+      {
+       "type": "rule",
+       "heading": "估算",
+       "rule": "夾在兩個完全平方數中間",
+       "example": "$\\sqrt{30}$：$25<30<36$，在 5 和 6 之間",
+       "tag": "估算"
+      },
+      {
+       "type": "rule",
+       "heading": "循環小數化分數",
+       "rule": "設 $x$，乘 10 或 100 再相減",
+       "example": "$0.\\overline{4}=\\frac49$",
+       "tag": "化分數"
+      },
+      {
+       "type": "compare",
+       "heading": "是不是無理數",
+       "left": {
+        "expr": "$\\sqrt{16}=4$",
+        "note": "有理數"
+       },
+       "right": {
+        "expr": "$\\sqrt{15}$",
+        "note": "無理數"
+       },
+       "reason": "開得盡的根號是有理數"
+      }
+     ],
+     "pitfalls": [
+      "$\\sqrt{49}=7$，不是 $\\pm7$",
+      "$\\pi$ 是無理數，$3.14$ 只是近似值",
+      "負數可以開立方根"
+     ],
+     "footer": "先問：開得盡嗎？"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-15": {
+   "unitId": "G8-15",
+   "volume": "康橋 G8",
+   "chapter": "Unit 5 實數與指數",
+   "section": "M15",
+   "title": "畢氏定理",
+   "related": [
+    "8A-2-3"
+   ],
+   "cards": [
+    {
+     "unitTitle": "畢氏定理",
+     "title": "畢氏定理",
+     "subtitle": "The Pythagorean Theorem",
+     "banner": [
+      "直角三角形：$a^2+b^2=c^2$（$c$ 是斜邊）",
+      "反過來：滿足這個式子就是直角三角形"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "求斜邊",
+       "rule": "兩股平方相加再開根號",
+       "example": "股 9、12：$81+144=225$，斜邊 15",
+       "tag": "斜邊"
+      },
+      {
+       "type": "rule",
+       "heading": "求一股",
+       "rule": "斜邊平方減另一股平方",
+       "example": "斜邊 17、一股 8：$289-64=225$，另一股 15",
+       "tag": "一股"
+      },
+      {
+       "type": "rule",
+       "heading": "逆定理 converse",
+       "rule": "最長邊平方＝另兩邊平方和 → 直角",
+       "example": "$5,12,13$：$25+144=169$，是直角",
+       "tag": "逆定理"
+      },
+      {
+       "type": "rule",
+       "heading": "坐標兩點距離",
+       "rule": "畫成直角三角形：$\\sqrt{(\\Delta x)^2+(\\Delta y)^2}$",
+       "example": "$(1,2)$ 到 $(4,6)$：$\\sqrt{9+16}=5$",
+       "tag": "距離"
+      },
+      {
+       "type": "rule",
+       "heading": "立體對角線",
+       "rule": "長方體：$\\sqrt{l^2+w^2+h^2}$",
+       "example": "$2,3,6$：$\\sqrt{4+9+36}=7$",
+       "tag": "立體"
+      }
+     ],
+     "pitfalls": [
+      "斜邊是直角對面最長的邊",
+      "求一股是相減",
+      "最後別忘了開根號"
+     ],
+     "footer": "看到直角，就想 $a^2+b^2=c^2$。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-16": {
+   "unitId": "G8-16",
+   "volume": "康橋 G8",
+   "chapter": "Unit 5 實數與指數",
+   "section": "M16",
+   "title": "指數律與科學記號",
+   "related": [
+    "7A-1-4",
+    "7A-2-4"
+   ],
+   "cards": [
+    {
+     "unitTitle": "指數律與科學記號",
+     "title": "指數律與科學記號",
+     "subtitle": "Exponents・Scientific Notation",
+     "banner": [
+      "同底數相乘指數相加，相除指數相減",
+      "科學記號：$a\\times10^n$，$1\\le a<10$"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "乘法",
+       "rule": "$a^m\\times a^n=a^{m+n}$",
+       "example": "$2^3\\times2^4=2^7=128$",
+       "tag": "乘"
+      },
+      {
+       "type": "rule",
+       "heading": "除法",
+       "rule": "$a^m\\div a^n=a^{m-n}$",
+       "example": "$5^6\\div5^4=5^2=25$",
+       "tag": "除"
+      },
+      {
+       "type": "rule",
+       "heading": "次方的次方",
+       "rule": "$(a^m)^n=a^{mn}$",
+       "example": "$(3^2)^3=3^6=729$",
+       "tag": "次方"
+      },
+      {
+       "type": "rule",
+       "heading": "零次與負次方",
+       "rule": "$a^0=1$，$a^{-n}=\\frac1{a^n}$",
+       "example": "$2^{-3}=\\frac18$",
+       "tag": "負指數"
+      },
+      {
+       "type": "rule",
+       "heading": "科學記號",
+       "rule": "小數點移到第一個非零數字後面",
+       "example": "$0.00052=5.2\\times10^{-4}$",
+       "tag": "科學記號"
+      },
+      {
+       "type": "rule",
+       "heading": "科學記號相乘",
+       "rule": "前面相乘、指數相加，再調整",
+       "example": "$(3\\times10^4)(5\\times10^3)=15\\times10^7=1.5\\times10^8$",
+       "tag": "運算"
+      }
+     ],
+     "pitfalls": [
+      "$2^3\\times2^4$ 不是 $4^7$",
+      "$a$ 要在 1 到 10 之間",
+      "加減時要先把指數調成一樣"
+     ],
+     "footer": "底數一樣，才能用指數律。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-17": {
+   "unitId": "G8-17",
+   "volume": "康橋 G8",
+   "chapter": "Unit 6 面積與體積",
+   "section": "M17",
+   "title": "圓周長與圓面積",
+   "related": [],
+   "cards": [
+    {
+     "unitTitle": "圓周長與圓面積",
+     "title": "圓周長與圓面積",
+     "subtitle": "Circumference and Area of Circles",
+     "banner": [
+      "圓周長 $C=2\\pi r=\\pi d$",
+      "圓面積 $A=\\pi r^2$"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "圓周率 π",
+       "rule": "任何圓：周長 ÷ 直徑 ＝ $\\pi\\approx3.14$",
+       "example": "直徑 10，周長 $10\\pi\\approx31.4$",
+       "tag": "π"
+      },
+      {
+       "type": "rule",
+       "heading": "周長",
+       "rule": "$C=2\\pi r$",
+       "example": "半徑 3：$6\\pi$",
+       "tag": "周長"
+      },
+      {
+       "type": "rule",
+       "heading": "面積",
+       "rule": "$A=\\pi r^2$",
+       "example": "半徑 3：$9\\pi\\approx28.26$",
+       "tag": "面積"
+      },
+      {
+       "type": "rule",
+       "heading": "反推半徑",
+       "rule": "已知面積：$r=\\sqrt{A\\div\\pi}$",
+       "example": "面積 $25\\pi$：$r=5$",
+       "tag": "反推"
+      },
+      {
+       "type": "rule",
+       "heading": "複合圖形",
+       "rule": "拆成半圓、扇形、長方形再加減",
+       "example": "邊長 4 的正方形一邊接半圓：$16+2\\pi$",
+       "tag": "複合"
+      },
+      {
+       "type": "compare",
+       "heading": "直徑 vs 半徑",
+       "left": {
+        "expr": "直徑 8：$A=16\\pi$",
+        "note": "對：先除以 2"
+       },
+       "right": {
+        "expr": "直徑 8：$A=64\\pi$",
+        "note": "錯"
+       },
+       "reason": "公式用的是半徑"
+      }
+     ],
+     "pitfalls": [
+      "題目給直徑要先除以 2",
+      "半圓周長還要加直徑",
+      "保留 $\\pi$ 或用 3.14 要看題目"
+     ],
+     "footer": "先找半徑。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-18": {
+   "unitId": "G8-18",
+   "volume": "康橋 G8",
+   "chapter": "Unit 6 面積與體積",
+   "section": "M18",
+   "title": "截面、表面積與體積",
+   "related": [
+    "9B-3-1",
+    "9B-3-2"
+   ],
+   "cards": [
+    {
+     "unitTitle": "截面、表面積與體積",
+     "title": "截面、表面積與體積",
+     "subtitle": "Cross Sections・Surface Area・Volume",
+     "banner": [
+      "柱體體積＝底面積 × 高",
+      "錐體體積＝柱體的 $\\frac13$"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "截面 cross section",
+       "rule": "用平面切開立體，看到的形狀",
+       "example": "長方體平行底面切：長方形",
+       "tag": "截面"
+      },
+      {
+       "type": "rule",
+       "heading": "角柱表面積",
+       "rule": "2 個底面積＋側面積（底周長 × 高）",
+       "example": "底 $3\\times4$、高 5：$24+70=94$",
+       "tag": "表面積"
+      },
+      {
+       "type": "rule",
+       "heading": "圓柱體積",
+       "rule": "$V=\\pi r^2h$",
+       "example": "$r=3,h=10$：$90\\pi$",
+       "tag": "圓柱"
+      },
+      {
+       "type": "rule",
+       "heading": "圓錐體積",
+       "rule": "$V=\\frac13\\pi r^2h$",
+       "example": "$r=3,h=10$：$30\\pi$",
+       "tag": "圓錐"
+      },
+      {
+       "type": "rule",
+       "heading": "球體積",
+       "rule": "$V=\\frac43\\pi r^3$",
+       "example": "$r=3$：$36\\pi$",
+       "tag": "球"
+      },
+      {
+       "type": "compare",
+       "heading": "圓錐 vs 圓柱",
+       "left": {
+        "expr": "同底同高",
+        "note": "圓錐 $=\\frac13$ 圓柱"
+       },
+       "right": {
+        "expr": "圓錐 ＝ 圓柱",
+        "note": "錯"
+       },
+       "reason": "3 個圓錐的水才倒滿 1 個圓柱"
+      }
+     ],
+     "pitfalls": [
+      "圓錐、球別忘了分數係數",
+      "表面積是平方、體積是立方單位",
+      "高是垂直高度，不是斜高"
+     ],
+     "footer": "先找底面積，再乘高。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-19": {
+   "unitId": "G8-19",
+   "volume": "康橋 G8",
+   "chapter": "Unit 7 機率",
+   "section": "M19",
+   "title": "實驗機率",
+   "related": [
+    "9B-2-2"
+   ],
+   "cards": [
+    {
+     "unitTitle": "實驗機率",
+     "title": "實驗機率",
+     "subtitle": "Experimental Probability",
+     "banner": [
+      "機率在 0 到 1 之間",
+      "實驗機率 ＝ 發生次數 ÷ 試驗次數"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "機率範圍",
+       "rule": "0 不可能、1 一定發生、0.5 一半一半",
+       "example": "明天太陽從東邊升起：1",
+       "tag": "範圍"
+      },
+      {
+       "type": "rule",
+       "heading": "實驗機率",
+       "rule": "做實驗，數發生幾次",
+       "example": "丟 50 次，正面 23 次：$\\frac{23}{50}=0.46$",
+       "tag": "實驗"
+      },
+      {
+       "type": "rule",
+       "heading": "複合事件",
+       "rule": "兩件事一起發生的次數 ÷ 總次數",
+       "example": "丟兩枚硬幣 40 次，兩個正面 9 次：$\\frac9{40}$",
+       "tag": "複合"
+      },
+      {
+       "type": "rule",
+       "heading": "預測",
+       "rule": "預測次數 ＝ 機率 × 總次數",
+       "example": "命中率 0.3，投 60 球：約 18 球",
+       "tag": "預測"
+      },
+      {
+       "type": "rule",
+       "heading": "次數越多",
+       "rule": "試驗次數越多，實驗機率越接近理論機率",
+       "example": "丟 1000 次硬幣，正面約一半",
+       "tag": "大數"
+      }
+     ],
+     "pitfalls": [
+      "分母是總試驗次數",
+      "預測是「大約」",
+      "機率不會大於 1 或小於 0"
+     ],
+     "footer": "實驗做越多次，越準。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "G8-20": {
+   "unitId": "G8-20",
+   "volume": "康橋 G8",
+   "chapter": "Unit 7 機率",
+   "section": "M20",
+   "title": "理論機率與模擬",
+   "related": [
+    "9B-2-2"
+   ],
+   "cards": [
+    {
+     "unitTitle": "理論機率與模擬",
+     "title": "理論機率與模擬",
+     "subtitle": "Theoretical Probability・Simulations",
+     "banner": [
+      "理論機率 ＝ 有利結果數 ÷ 所有可能結果數（每種一樣可能）",
+      "複合事件：用樹狀圖或表格列出所有結果"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "簡單事件",
+       "rule": "有利數 ÷ 總數",
+       "example": "骰子出現偶數：$\\frac36=\\frac12$",
+       "tag": "簡單"
+      },
+      {
+       "type": "rule",
+       "heading": "樣本空間 sample space",
+       "rule": "列出所有可能結果",
+       "example": "丟兩枚硬幣：正正、正反、反正、反反",
+       "tag": "樣本空間"
+      },
+      {
+       "type": "rule",
+       "heading": "樹狀圖",
+       "rule": "每一步的結果分支畫出來",
+       "example": "兩顆骰子共 $6\\times6=36$ 種",
+       "tag": "樹狀圖"
+      },
+      {
+       "type": "rule",
+       "heading": "複合事件",
+       "rule": "數出符合的結果再除以總數",
+       "example": "兩顆骰子點數和為 7：$\\frac6{36}=\\frac16$",
+       "tag": "複合"
+      },
+      {
+       "type": "rule",
+       "heading": "補事件 complement",
+       "rule": "不發生的機率 ＝ 1 － 發生的機率",
+       "example": "不出現 6：$1-\\frac16=\\frac56$",
+       "tag": "補事件"
+      },
+      {
+       "type": "rule",
+       "heading": "模擬 simulation",
+       "rule": "用亂數、骰子代替真實情況做實驗",
+       "example": "用骰子 1～2 代表「下雨」（機率 $\\frac13$）",
+       "tag": "模擬"
+      }
+     ],
+     "pitfalls": [
+      "正反和反正是兩種不同結果",
+      "每種結果要一樣可能才能直接相除",
+      "機率加起來是 1"
+     ],
+     "footer": "先列出全部結果，再數。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
   }
  }
 }

@@ -40,7 +40,7 @@ def test_blocks_rejects_bad_grid(bad):
 
 def test_new_units_in_catalog(db):
     load_catalog()
-    assert Unit.objects.count() == 60
+    assert Unit.objects.count() == 98
     assert Unit.objects.get(id="7B-6-1").title == "線對稱與三視圖"
     assert Unit.objects.get(id="7B-5-1").title == "統計圖表與統計數據"
     assert not Unit.objects.filter(id="7B-5-2").exists()

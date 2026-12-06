@@ -3,9 +3,10 @@
 {% block page %}
 <h1>單元重點</h1>
 <p class="muted">每個單元事先整理好的重點，大家看到的都一樣，不是 AI 現場產生的，也不會用掉你的每日 AI 次數。想看針對你自己錯題整理的，到「<a href="/student/cards">我的錯題卡</a>」。</p>
+{% if tabs %}<p class="row" style="gap:8px">{% for t in tabs %}{% if t.on %}<b>{{ t.label }}</b>{% else %}<a href="?c={{ t.id }}">{{ t.label }}</a>{% endif %}{% endfor %}</p>{% endif %}
 {% for v in catalog %}
 <div class="card">
-  <h2 style="margin-top:0">{{ v.label }}（{{ v.volume }}）</h2>
+  <h2 style="margin-top:0">{{ v.label }}{% if v.volume != v.label %}（{{ v.volume }}）{% endif %}</h2>
   {% for ch in v.chapters %}
   <div style="margin:10px 0 4px"><b>{{ ch.chapter }}</b></div>
   <ul style="margin:0;padding-left:1.2em">
