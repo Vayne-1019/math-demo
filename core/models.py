@@ -54,9 +54,9 @@ class User(AbstractBaseUser):
     role = models.CharField(max_length=16, choices=Role.choices)
     is_demo = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    # 學生用哪套教材（老師端設定）：TW 部定課本、G7 康橋 G7、G8 康橋 G8。決定單元選單與自動歸單元的範圍。
-    curriculum = models.CharField(max_length=8, default="TW",
-                                  choices=[("TW", "部定課本"), ("G7", "康橋 G7"), ("G8", "康橋 G8")])
+    # 學生可看範圍（老師端勾選）：["7A","7B",…,"9B","G7","G8"] 的子集。決定單元選單、單元重點與自動歸單元。
+    # 空清單 = 全部都看得到（舊帳號不受影響）。
+    scopes = models.JSONField(default=list, blank=True)
 
     USERNAME_FIELD = "login_id"
     REQUIRED_FIELDS = ["display_name", "role"]

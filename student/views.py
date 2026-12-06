@@ -13,17 +13,17 @@ GRADES = [("7A", "一上"), ("7B", "一下"), ("8A", "二上"), ("8B", "二下")
 
 def _units(user=None):
     """單元清單（來源：題庫的章節目錄），給篩選選單用。只放名稱，不含任何題目內容。
-    傳入學生時只給他那套教材的單元，再加上他已經有錯題的單元（舊錯題的單元名稱才查得到）。"""
+    傳入學生時只給老師勾選的範圍（沒勾 = 全部），再加上他已經有錯題的單元（舊錯題的單元名稱才查得到）。"""
     from core.models import Problem, Unit
 
-    from .curriculum import of_unit, of_user
+    from .curriculum import of_user, scope_of_unit
 
     order = {g: i for i, (g, _) in enumerate(GRADES)}
     us = Unit.objects.all()
     if user is not None:
         mine = of_user(user)
         used = set(Problem.objects.filter(student_id=user.id).exclude(unit_id=None).values_list("unit_id", flat=True))
-        us = [u for u in us if of_unit(u.id) == mine or u.id in used]
+        us = [u for u in us if scope_of_unit(u.id) in mine or u.id in used]
     us = sorted(us, key=lambda u: (order.get(u.id[:2], 99), [int(x) if x.isdigit() else x for x in u.id[3:].split("-")]))
     return [{"id": u.id, "grade": u.id[:2], "volume": u.volume, "chapter": u.chapter, "section": u.section, "title": u.title} for u in us]
 

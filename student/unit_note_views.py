@@ -21,13 +21,14 @@ def unit_notes_index(request):
     from .curriculum import CURRICULA, of_user
     from .views import _ctx
 
-    # 學生只看到老師替他設定的那套教材；老師可用 ?c=G7 切換三套
+    # 學生只看到老師勾選的範圍（沒勾 = 全部）；老師可用 ?c=G7 切換三套
     if user.role == "STUDENT":
-        cur, tabs = of_user(user), []
+        cat, tabs = data.catalog(scopes=of_user(user)), []
     else:
         cur = request.GET.get("c") if request.GET.get("c") in dict(CURRICULA) else "TW"
+        cat = data.catalog(cur)
         tabs = [{"id": k, "label": v, "on": k == cur} for k, v in CURRICULA]
-    return render(request, "student/unit_notes.html", _ctx(catalog=data.catalog(cur), tabs=tabs))
+    return render(request, "student/unit_notes.html", _ctx(catalog=cat, tabs=tabs))
 
 
 def unit_note_page(request, unit_id):

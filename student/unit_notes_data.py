@@ -44,10 +44,16 @@ def related(note: dict) -> list:
     return out
 
 
-def catalog(curriculum=None) -> list:
-    """依年級、章分組：[{grade, volume, chapters:[{chapter, units:[note...]}]}]。curriculum 給了就只列那套教材。"""
+def catalog(curriculum=None, scopes=None) -> list:
+    """依年級、章分組：[{grade, volume, chapters:[{chapter, units:[note...]}]}]。
+    curriculum 給了就只列那套教材（老師分頁）；scopes 給了就只列那幾冊（學生的可看範圍）。"""
+    from .curriculum import scope_of_unit
+
     out = []
-    for uid in (ordered_ids_in(curriculum) if curriculum else ordered_ids()):
+    ids = ordered_ids_in(curriculum) if curriculum else ordered_ids()
+    if scopes is not None:
+        ids = [i for i in ids if scope_of_unit(i) in scopes]
+    for uid in ids:
         n = notes()[uid]
         vol = next((v for v in out if v["grade"] == uid[:2]), None)
         if vol is None:

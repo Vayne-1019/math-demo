@@ -11,7 +11,7 @@ from core.auth_api import ApiException
 from core.schemas.api import ReviewReq
 from core.tags import ERROR_TAGS
 
-from student.curriculum import CURRICULA
+from student.curriculum import SCOPES, clean
 
 from . import services
 from .api import ROLES
@@ -83,7 +83,8 @@ def _panel_context(class_id):
         "unit_groups": _unit_groups(),
         "pending_total": len(pending["attempts"]) + len(pending["problems"]),
         "tags": ERROR_TAGS,
-        "curricula": CURRICULA,
+        "scope_options": SCOPES,
+        "unset_students": [s for s in students if not clean(s.scopes)],
     }
 
 
@@ -187,8 +188,8 @@ def review_submit(request):
 
 @_guard
 @require_http_methods(["POST"])
-def set_curriculum(request, student_id):
-    """老師替學生設定教材（部定／康橋 G7／康橋 G8）；成功後回傳更新後的班級面板。"""
+def set_scopes(request, student_id):
+    """老師勾選學生可看範圍（一上～三下、康橋 G7、G8）；全部不勾 = 全部都看得到。成功後回傳班級面板。"""
     from core.models import User
 
     user = auth.require_role(request, ROLES)
@@ -197,8 +198,9 @@ def set_curriculum(request, student_id):
     auth.assert_can_access_student(user, student_id)
     if not services.ClassStudent.objects.filter(klass_id=class_id, student_id=student_id).exists():
         raise ApiException("FORBIDDEN", "這位學生不在這個班級")
-    value = request.POST.get("curriculum", "")
-    if value not in dict(CURRICULA):
-        raise ApiException("VALIDATION", "教材只能是部定課本、康橋 G7 或康橋 G8")
-    User.objects.filter(id=student_id, role="STUDENT").update(curriculum=value)
+    raw = request.POST.getlist("scopes")
+    value = clean(raw)
+    if len(value) != len(set(raw)):
+        raise ApiException("VALIDATION", "只能勾一上～三下、康橋 G7、康橋 G8")
+    User.objects.filter(id=student_id, role="STUDENT").update(scopes=value)
     return render(request, "teacher/_panel.html", _panel_context(class_id))

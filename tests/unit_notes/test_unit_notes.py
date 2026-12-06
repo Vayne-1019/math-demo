@@ -70,7 +70,7 @@ def test_index_lists_all_units_by_grade(seeded_db, client_as):
     html = r.content.decode()
     for text in ("一上", "三下", "線對稱與三視圖", "統計圖表與統計數據", "平方根的意義"):
         assert text in html
-    assert html.count('href="/student/unit-notes/') == 60
+    assert html.count('href="/student/unit-notes/') == 98  # 沒勾範圍 = 部定 60＋康橋 38
 
 
 def test_unit_page_shows_every_card_without_ai_or_quota(seeded_db, client_as, monkeypatch):
