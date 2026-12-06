@@ -8072,6 +8072,80 @@
     "in": 0,
     "out": 0
    }
+  },
+  "G8-21": {
+   "unitId": "G8-21",
+   "volume": "康橋 G8",
+   "chapter": "Pre-honor 集合",
+   "section": "Set",
+   "title": "集合與文氏圖",
+   "related": [],
+   "cards": [
+    {
+     "unitTitle": "集合與文氏圖",
+     "title": "集合與文氏圖",
+     "subtitle": "Sets・Venn Diagrams",
+     "banner": [
+      "集合寫法：$\\{x \\mid \\text{條件}\\}$，讀作 the set of all x such that …",
+      "文氏圖：先填最裡面（交集），再往外扣"
+     ],
+     "sections": [
+      {
+       "type": "rule",
+       "heading": "屬於與子集 ∈、⊆",
+       "rule": "元素用 ∈；集合包含集合用 ⊆",
+       "example": "$3\\in\\mathbb{N}$，$\\mathbb{N}\\subseteq\\mathbb{Z}\\subseteq\\mathbb{Q}\\subseteq\\mathbb{R}$",
+       "tag": "符號"
+      },
+      {
+       "type": "rule",
+       "heading": "聯集 A∪B",
+       "rule": "在 A 或在 B（全部放進來）",
+       "example": "$\\{1,2\\}\\cup\\{2,3\\}=\\{1,2,3\\}$",
+       "tag": "聯集"
+      },
+      {
+       "type": "rule",
+       "heading": "交集 A∩B",
+       "rule": "同時在 A 和 B",
+       "example": "$\\{1,2\\}\\cap\\{2,3\\}=\\{2\\}$",
+       "tag": "交集"
+      },
+      {
+       "type": "rule",
+       "heading": "補集 A′",
+       "rule": "在 U 裡、但不在 A",
+       "example": "$U=\\{1,2,3,4\\}, A=\\{1,2\\}\\Rightarrow A'=\\{3,4\\}$",
+       "tag": "補集"
+      },
+      {
+       "type": "rule",
+       "heading": "集合符號描述 set-builder",
+       "rule": "看清楚端點包不包含（≤ 還是 <）",
+       "example": "$\\{x\\mid -2\\le x<3,\\ x\\in\\mathbb{R}\\}$：含 −2、不含 3",
+       "tag": "描述"
+      },
+      {
+       "type": "rule",
+       "heading": "文氏圖算人數",
+       "rule": "從三圈交集開始填，再用總數扣出其他區",
+       "example": "只有 A ＝ n(A) － 其他在 A 裡的區",
+       "tag": "文氏圖"
+      }
+     ],
+     "pitfalls": [
+      "「from −5 to 5」包含 −5 和 5",
+      "聯集不是只留共同元素",
+      "每人至少一科 → 圈外是 0",
+      "實數區間的元素無法列出，要寫「不可能列出」並說明"
+     ],
+     "footer": "先寫出每個集合的元素，再做運算。"
+    }
+   ],
+   "usage": {
+    "in": 0,
+    "out": 0
+   }
   }
  }
 }
