@@ -75,4 +75,4 @@ def my_cards_page(request):
     from .views import _ctx
 
     mine = StudyCard.objects.filter(student_id=user.id).select_related("unit").order_by("-updated_at")
-    return render(request, "student/cards.html", _ctx(cards=mine, unit_rows=card_status.unit_status(user.id)))
+    return render(request, "student/cards.html", _ctx(unit_user=user, cards=mine, unit_rows=card_status.unit_status(user.id)))

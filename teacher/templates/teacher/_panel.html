@@ -83,6 +83,19 @@
   {% if not pending.attempts and not pending.problems %}<p>沒有待覆核項目。</p>{% endif %}
 </section>
 <section>
+  <h2>學生可看範圍</h2>
+  <p class="muted">勾選學生看得到的冊別／課程：單元選單、單元重點、上傳錯題自動歸單元都只用勾選的範圍。全部不勾 = 全部都看得到。已經歸好的錯題不會變。</p>
+  {% if unset_students %}<p style="color:#d97706">⚠ 這些學生還沒設定範圍（目前全部都看得到）：{% for s in unset_students %}{{ s.display_name }}{% if not forloop.last %}、{% endif %}{% endfor %}</p>{% endif %}
+  {% for s in students %}
+  <form class="row" style="gap:8px;margin:6px 0;flex-wrap:wrap" hx-post="/teacher/students/{{ s.id }}/scopes" hx-target="#panel" hx-swap="innerHTML">
+    {% csrf_token %}<input type="hidden" name="classId" value="{{ classId }}">
+    <b>{{ s.display_name }}</b>{% if not s.scopes %} <span class="muted">（未設定）</span>{% endif %}
+    {% for k, v in scope_options %}<label><input type="checkbox" name="scopes" value="{{ k }}"{% if k in s.scopes %} checked{% endif %}> {{ v }}</label>{% endfor %}
+    <button type="submit">儲存</button>
+  </form>
+  {% endfor %}
+</section>
+<section>
   <h2>學生家長摘要</h2>
   <ul>{% for s in students %}<li>{{ s.display_name }} — <a href="/api/teacher/students/{{ s.id }}/parent-summary.pdf" target="_blank">匯出家長摘要</a></li>{% endfor %}</ul>
 </section>

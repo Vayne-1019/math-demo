@@ -110,5 +110,5 @@ def test_units_from_bank_in_page_config(seeded_db, client_as):
     cfg = json.loads(re.search(r'<script id="b2-config" type="application/json">(.*?)</script>', html, re.DOTALL).group(1))
     ids = [u["id"] for u in cfg["units"]]
     assert ids[:2] == ["7A-1-1", "7A-1-2"] and "9B-1-1" in ids
-    assert [g["label"] for g in cfg["grades"]] == ["一上", "一下", "二上", "二下", "三上", "三下"]
+    assert [g["label"] for g in cfg["grades"]] == ["一上", "一下", "二上", "二下", "三上", "三下", "康橋 G7", "康橋 G8"]
     assert 'id="f-grade"' in html
