@@ -157,54 +157,6 @@ def admin_usage_page(request):
         if e.code == "UNAUTHENTICATED":
             return redirect("/login")
         return HttpResponse("沒有權限", status=403)
-    period = request.GET.get("period", "30")
-    if period not in USAGE_PERIODS:
-        period = "30"
     rows = usage_summary(request.GET.get("from"), request.GET.get("to"))
     failures = UsageLog.objects.filter(ok=False).order_by("-created_at")[:20]
-    people = usage_by_person(period)
-    return render(request, "aiclient/usage.html", {
-        "rows": rows, "failures": failures, "period": period, "periods": USAGE_PERIODS, **people})
-
-
-USAGE_PERIODS = {"7": "近 7 天", "30": "近 30 天", "all": "全部"}
-
-
-def usage_by_person(period: str) -> dict:
-    """以人為主的用量：學生一列一人；老師、管理者與系統預生成另列；對不到人的照實標示。"""
-    qs = UsageLog.objects.select_related("user")
-    if period != "all":
-        qs = qs.filter(created_at__gte=timezone.now() - timedelta(days=int(period)))
-    groups: dict = {}
-    for r in qs:
-        key = r.user_id or ""
-        g = groups.setdefault(key, {"user": r.user, "count": 0, "fail": 0, "inTok": 0, "outTok": 0,
-                                    "missing": 0, "last": r.created_at})
-        g["count"] += 1
-        g["fail"] += 0 if r.ok else 1
-        if r.input_tokens is None and r.output_tokens is None:
-            g["missing"] += 1
-        g["inTok"] += r.input_tokens or 0
-        g["outTok"] += r.output_tokens or 0
-        g["last"] = max(g["last"], r.created_at)
-    students, others = [], []
-    for g in groups.values():
-        u = g["user"]
-        if u is None:
-            g["name"], g["kind"] = "對不到使用者（系統預生成或舊紀錄）", "系統"
-            others.append(g)
-        elif u.role == "STUDENT":
-            g["name"], g["login"] = u.display_name, u.login_id
-            students.append(g)
-        else:
-            g["name"], g["login"] = u.display_name, u.login_id
-            g["kind"] = "老師" if u.role == "TEACHER" else "管理者"
-            others.append(g)
-    students.sort(key=lambda g: -(g["inTok"] + g["outTok"]))
-    others.sort(key=lambda g: -(g["inTok"] + g["outTok"]))
-
-    def sum_of(lst):
-        return {k: sum(g[k] for g in lst) for k in ("count", "fail", "inTok", "outTok")}
-
-    return {"students": students, "others": others,
-            "studentTotal": sum_of(students), "allTotal": sum_of(students + others)}
+    return render(request, "aiclient/usage.html", {"rows": rows, "failures": failures})
