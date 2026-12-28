@@ -56,6 +56,11 @@ def _dummy_check(password: str) -> None:
     check_password(password, _DUMMY_HASH)
 
 
+def _demo_blocked(user) -> bool:
+    """展示帳號只在展示模式（SHOW_DEMO_ACCOUNTS=true）能用；帳密是公開的，正式站一律停用。"""
+    return user.is_demo and not settings.SHOW_DEMO_ACCOUNTS
+
+
 def _create_session(user) -> str:
     from core.models import AuthSession
 
@@ -75,17 +80,17 @@ def login(login_id: str, password: str) -> tuple[SessionUser, str]:
     if user is None:
         _dummy_check(password)
         raise ApiException("UNAUTHENTICATED", LOGIN_FAILED_MESSAGE)
-    if not user.check_password(password):
+    if not user.check_password(password) or _demo_blocked(user):
         raise ApiException("UNAUTHENTICATED", LOGIN_FAILED_MESSAGE)
     return _to_session_user(user), _create_session(user)
 
 
 def login_demo(login_id: str) -> tuple[SessionUser, str]:
-    """展示用快速切換：只允許 is_demo 帳號，不需密碼。"""
+    """展示用快速切換，不需密碼：只在展示模式開放，只限展示學生與老師，管理者不行。"""
     from core.models import User
 
     user = User.objects.filter(login_id=login_id, is_demo=True).first()
-    if user is None:
+    if user is None or _demo_blocked(user) or user.role not in ("STUDENT", "TEACHER"):
         raise ApiException("UNAUTHENTICATED", LOGIN_FAILED_MESSAGE)
     return _to_session_user(user), _create_session(user)
 
@@ -135,6 +140,9 @@ class SessionAuth:
         if sess.expires_at <= timezone.now():
             sess.delete()
             raise ApiException("UNAUTHENTICATED", "登入已逾時，請重新登入")
+        if _demo_blocked(sess.user):  # 關掉展示模式後，之前登入的展示帳號也立刻失效
+            sess.delete()
+            raise ApiException("UNAUTHENTICATED", "請先登入")
         return _to_session_user(sess.user)
 
     def require_role(self, request: HttpRequest, roles: list[RoleT]) -> SessionUser:

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from rest_framework.response import Response
@@ -47,7 +48,8 @@ def _demo_groups():
     """下方「我是學生／我是老師」的展示帳號；管理者不放在快速切換（只能帳密登入）。"""
     from core.models import User
 
-    users = list(User.objects.filter(is_demo=True, role__in=ENTRY.values()).order_by("login_id"))
+    users = list(User.objects.filter(is_demo=True, role__in=ENTRY.values()).order_by("login_id")
+                 if settings.SHOW_DEMO_ACCOUNTS else [])
     return [{"key": k, "label": "我是學生" if k == "student" else "我是老師",
              "users": [u for u in users if u.role == role]} for k, role in ENTRY.items()]
 

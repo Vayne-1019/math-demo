@@ -125,11 +125,12 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml exec web python m
 - `CLAUDE_MODEL`、`CLAUDE_EFFORT`、`CLAUDE_EFFORT_CHECK`：見「六、模擬模式／真實模式」。
 - `AI_DAILY_CALL_LIMIT`：每個人每天最多問 AI 幾次（預設 60），避免費用失控。
 - 想先不花錢測試：把 `AI_MODE` 改成 `mock`。
-- **面試展示期間**（`render.yaml` 目前的設定）：
+- **正式站**（`render.yaml` 目前的設定）：`SEED_DEMO=false`、`SHOW_DEMO_ACCOUNTS=false`。展示帳號就算還在資料庫裡，也一律不能登入。
+- **展示站**（要給人試用時，請另外開一個站、另一個資料庫）：測試帳號的密碼是公開的，管理者看得到全部學生，所以**不要和真實學生放在同一個站**。
   - `SEED_DEMO=true`：每次部署自動建立展示帳號（student-a、teacher-1 等；已存在就略過，不會改掉密碼）。
-  - `SHOW_DEMO_ACCOUNTS=true`：首頁公開測試帳號表。
+  - `SHOW_DEMO_ACCOUNTS=true`：首頁公開測試帳號表，並允許展示帳號登入。
   - `AI_USER_DAILY_LIMIT=10`：每個帳號每天（台北時間）最多 10 則 AI 回覆（提示、聊天、出題、評估都算）；`0` 或刪掉＝不限制。
-  - 面試結束、要開給真的學生前：把這三個改成 `false`／`false`／`0`（或你要的上限），並用 `create_account` 建正式帳號。
+  - 要開給真的學生前：把前兩個改回 `false`，AI 上限改成你要的數字，並用 `create_account` 建正式帳號。
 
 ### 步驟 4：建立第一個老師與學生帳號
 Render 免費版沒有遠端命令列，所以**從你自己的電腦**連到 Neon 建帳號：
@@ -143,7 +144,7 @@ uv run python manage.py create_account s001 --name "小明" --role STUDENT --cla
 ```
    同一個 `--class` 名稱的老師和學生會自動在同一班；老師只看得到自己班的學生。
 3. 建完後**把 `.env` 的 `DATABASE_URL` 刪掉或註解**，免得本機開發時改到正式資料。
-4. 如果也想在正式網站放展示帳號（student-a 等），可在同樣設定下執行一次 `uv run python manage.py seed_demo`。
+4. 正式網站不要執行 `seed_demo`：展示帳號的密碼是公開的。
 
 ### 免費方案要知道的事
 - Render 免費網站 15 分鐘沒人用會休眠，下一次打開要等約 30～60 秒。

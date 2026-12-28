@@ -3,6 +3,12 @@ import pytest
 from django.test import Client
 
 
+@pytest.fixture(autouse=True)
+def _demo_mode(settings):
+    """測試都用展示帳號，所以預設開啟展示模式；要測正式站時在測試裡改成 False。"""
+    settings.SHOW_DEMO_ACCOUNTS = True
+
+
 @pytest.fixture
 def seeded_db(db):
     """載入 fixtures/seed-data.json 的展示資料。"""
