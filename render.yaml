@@ -57,7 +57,7 @@ services:
         value: "60"
       - key: AI_USER_DAILY_LIMIT     # 面試展示期間：每個帳號每天最多 10 則 AI 回覆；0 或不設＝不限制
         value: "10"
-      - key: SEED_DEMO               # 面試展示期間：build 時建立展示帳號（已存在就略過）
-        value: "true"
-      - key: SHOW_DEMO_ACCOUNTS      # 面試展示期間：首頁公開測試帳號表
-        value: "true"
+      - key: SEED_DEMO               # 正式站：不建立展示帳號；只有單獨的展示站才設 true
+        value: "false"
+      - key: SHOW_DEMO_ACCOUNTS      # 正式站：false＝展示帳號一律不能登入；展示站不要放真實學生
+        value: "false"
