@@ -83,7 +83,7 @@ def test_admin_usage_has_label_and_error_detail(seeded_db):
     UsageLog.objects.create(purpose="chat", mode="real", ok=False, error_code="USAGE_LIMIT",
                             error_detail="You have reached your specified API usage limits.")
     html = _as("admin-1").get("/admin/usage").content.decode()
-    assert "每個學生用了多少 AI" in html and "usage limits" in html
+    assert "/teacher/costs" in html and "usage limits" in html
 
 
 def test_pending_checks_do_not_count_as_failed(db):

@@ -2,45 +2,7 @@
 {% block title %}AI 用量{% endblock %}
 {% block content %}
 <h1>AI 用量</h1>
-<p class="muted">每個學生用了多少 AI。想看學生問了什麼，到<a href="/teacher">教師端的「學生提問與使用狀況」</a>。</p>
-<p>
-  {% for key, label in periods.items %}
-    {% if key == period %}<strong>{{ label }}</strong>{% else %}<a href="?period={{ key }}">{{ label }}</a>{% endif %}{% if not forloop.last %}　｜　{% endif %}
-  {% endfor %}
-</p>
-
-<h2>學生</h2>
-<table>
-  <thead><tr><th>學生</th><th>帳號</th><th>使用次數</th><th>輸入 tokens</th><th>輸出 tokens</th><th>最後使用</th></tr></thead>
-  <tbody>
-  {% for g in students %}
-    <tr>
-      <td>{{ g.name }}</td><td>{{ g.login }}</td>
-      <td>{{ g.count }}{% if g.fail %}（失敗 {{ g.fail }}）{% endif %}</td>
-      <td>{{ g.inTok }}{% if g.missing %}（{{ g.missing }} 次未取得）{% endif %}</td><td>{{ g.outTok }}</td>
-      <td>{{ g.last|date:"m/d H:i" }}</td>
-    </tr>
-  {% empty %}<tr><td colspan="6">這段期間學生還沒用過 AI</td></tr>{% endfor %}
-  </tbody>
-  {% if students %}<tfoot><tr><th>學生合計</th><th></th><th>{{ studentTotal.count }}</th><th>{{ studentTotal.inTok }}</th><th>{{ studentTotal.outTok }}</th><th></th></tr></tfoot>{% endif %}
-</table>
-
-<h2>老師、管理者與系統</h2>
-<table>
-  <thead><tr><th>對象</th><th>身分</th><th>使用次數</th><th>輸入 tokens</th><th>輸出 tokens</th><th>最後使用</th></tr></thead>
-  <tbody>
-  {% for g in others %}
-    <tr>
-      <td>{{ g.name }}{% if g.login %}（{{ g.login }}）{% endif %}</td><td>{{ g.kind }}</td>
-      <td>{{ g.count }}{% if g.fail %}（失敗 {{ g.fail }}）{% endif %}</td>
-      <td>{{ g.inTok }}{% if g.missing %}（{{ g.missing }} 次未取得）{% endif %}</td><td>{{ g.outTok }}</td>
-      <td>{{ g.last|date:"m/d H:i" }}</td>
-    </tr>
-  {% empty %}<tr><td colspan="6">沒有</td></tr>{% endfor %}
-  </tbody>
-</table>
-<p class="muted">全站合計：{{ allTotal.count }} 次，輸入 {{ allTotal.inTok }}、輸出 {{ allTotal.outTok }} tokens。</p>
-
+<p class="muted">每個學生用了多少 AI、約多少錢，看<a href="/teacher/costs"><strong>AI 費用報表（每位學生）→</strong></a>。想看學生問了什麼，到<a href="/teacher">教師端的「學生提問與使用狀況」</a>。</p>
 <details>
   <summary>逐日技術明細（用途、模式）</summary>
   <table>
