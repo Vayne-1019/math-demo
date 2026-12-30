@@ -204,3 +204,43 @@ def set_scopes(request, student_id):
         raise ApiException("VALIDATION", "只能勾一上～三下、康橋 G7、康橋 G8")
     User.objects.filter(id=student_id, role="STUDENT").update(scopes=value)
     return render(request, "teacher/_panel.html", _panel_context(class_id))
+
+
+def student_chats(request, student_id):
+    """某位學生的完整問答紀錄（學生提問＋AI 當時的回覆），依題目分組、依時間排序。只限老師／管理者，且要有權看這位學生。"""
+    from core.models import AiConversation, AiMessage, User
+
+    try:
+        user = auth.require_role(request, ROLES)
+    except ApiException:
+        return redirect("/login?as=teacher")
+    try:
+        auth.assert_can_access_student(user, student_id)
+    except ApiException:
+        from django.http import HttpResponse
+
+        return HttpResponse("沒有權限看這位學生", status=403)
+    student = User.objects.filter(id=student_id, role="STUDENT").first()
+    if student is None:
+        from django.http import Http404
+
+        raise Http404
+    convs = {c.maiagent_conversation_id: c for c in AiConversation.objects.filter(student_id=student_id)
+             .exclude(maiagent_conversation_id=None).select_related("problem__unit")}
+    groups: dict = {}
+    for m in AiMessage.objects.filter(student_id=student_id).order_by("created_at"):
+        conv = convs.get(m.thread_key)
+        p = conv.problem if conv else None
+        g = groups.setdefault(p.id if p else "", {"problem": p, "messages": [], "last": m.created_at})
+        g["messages"].append(m)
+        g["last"] = m.created_at
+    ordered = sorted(groups.values(), key=lambda g: g["last"], reverse=True)
+    from core.models import StudentQuestion
+
+    first_saved = AiMessage.objects.filter(student_id=student_id).order_by("created_at").first()
+    older = StudentQuestion.objects.filter(student_id=student_id)
+    if first_saved:
+        older = older.filter(created_at__lt=first_saved.created_at)
+    return render(request, "teacher/student_chats.html", {
+        "student": student, "groups": ordered, "total": sum(len(g["messages"]) for g in ordered),
+        "olderCount": older.count()})

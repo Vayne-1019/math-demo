@@ -101,3 +101,35 @@ def logout_page(request):
     resp = HttpResponseRedirect("/")
     services.clear_session_cookie(resp)
     return resp
+
+
+MIN_PASSWORD = 8
+
+
+def change_password_page(request):
+    """學生自己改密碼：輸入舊密碼、新密碼兩次。展示帳號（大家共用）不能改。"""
+    from core.auth import auth
+    from core.models import User
+
+    try:
+        me = auth.require_role(request, ["STUDENT", "TEACHER", "ADMIN"])
+    except ApiException:
+        return HttpResponseRedirect("/login")
+    user = User.objects.get(id=me.id)
+    ctx = {"error": "", "done": False, "is_demo": user.is_demo, "min": MIN_PASSWORD}
+    if request.method == "POST" and not user.is_demo:
+        old = request.POST.get("old", "")
+        new1, new2 = request.POST.get("new1", ""), request.POST.get("new2", "")
+        if not user.check_password(old):
+            ctx["error"] = "舊密碼不對"
+        elif len(new1) < MIN_PASSWORD:
+            ctx["error"] = f"新密碼至少要 {MIN_PASSWORD} 個字"
+        elif new1 != new2:
+            ctx["error"] = "兩次輸入的新密碼不一樣"
+        elif new1 == old:
+            ctx["error"] = "新密碼不能跟舊密碼一樣"
+        else:
+            user.set_password(new1)
+            user.save(update_fields=["password"])
+            ctx["done"] = True
+    return render(request, "accounts/change_password.html", ctx, status=400 if ctx["error"] else 200)

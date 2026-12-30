@@ -60,7 +60,7 @@
     <tr><th>學生</th><th>年級</th><th>提示</th><th>看詳解</th><th>追問</th><th>新增錯題</th><th>檢核通過率</th><th>常卡住</th><th>最後使用</th><th>重點卡</th></tr>
     {% for r in rows %}
     <tr>
-      <td>{{ r.name }}</td><td>{{ r.grade }}</td><td>{{ r.hint }}</td><td>{{ r.solution }}</td><td>{{ r.followUp }}</td><td>{{ r.problems }}</td>
+      <td><a href="/teacher/students/{{ r.id }}/chats">{{ r.name }}</a></td><td>{{ r.grade }}</td><td>{{ r.hint }}</td><td>{{ r.solution }}</td><td>{{ r.followUp }}</td><td>{{ r.problems }}</td>
       <td>{% if r.passRate is None %}<span class="muted">—</span>{% else %}{{ r.passRate }}%（{{ r.checks }} 次）{% endif %}{% if r.pendingChecks %} <span class="muted">待覆核 {{ r.pendingChecks }}</span>{% endif %}</td>
       <td>{% for s, n in r.topStuck %}{{ s }}（{{ n }}）{% if not forloop.last %}、{% endif %}{% empty %}<span class="muted">—</span>{% endfor %}</td>
       <td>{% if r.lastUsed %}{{ r.lastUsed|date:"n/j H:i" }}{% else %}<span class="muted">沒有使用</span>{% endif %}</td>

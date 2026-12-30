@@ -7,7 +7,7 @@
 .rv-files{display:flex;gap:8px;flex-wrap:wrap}.rv-files img{height:110px;border-radius:8px;border:1px solid var(--border)}
 </style>
 <section>
-  <h2>班級摘要 <span class="badge">展示資料</span></h2>
+  <h2>班級摘要 {% include "core/_demo_badge.html" %}</h2>
   <div class="tcard"><b>{{ summary.problemCount }}</b>錯題數</div>
   <div class="tcard"><b>{{ pending_total }}</b>待覆核數</div>
   <div class="tcard">本週前三大錯誤觀念

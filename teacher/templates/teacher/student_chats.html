@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+{% block title %}{{ student.display_name }} 的問答紀錄{% endblock %}
+{% block content %}
+<p><a href="/teacher">← 回教師端</a></p>
+<h1>{{ student.display_name }} 的問答紀錄</h1>
+<p class="muted">共 {{ total }} 則（學生提問與 AI 回覆），依題目分組，最近問過的題目在前；每題內依時間排序。</p>
+{% if olderCount %}<p class="muted">另有 {{ olderCount }} 次較早的提問沒有存到 AI 回覆，這裡看不到內容。</p>{% endif %}
+
+{% for g in groups %}
+<section class="card" style="margin:16px 0;padding:12px 16px">
+  <h2 style="font-size:1.05rem">
+    {% if g.problem %}{% if g.problem.unit %}{{ g.problem.unit.title }}・{% endif %}{{ g.problem.question_text|truncatechars:80 }}
+    {% else %}沒有對到題目的對話（題目已刪除或不是從題目發問）{% endif %}
+  </h2>
+  {% for m in g.messages %}
+    <div style="margin:10px 0">
+      <small class="muted">{% if m.role == "user" %}學生{% else %}AI{% endif %}・{{ m.created_at|date:"Y/m/d H:i" }}</small>
+      <div style="white-space:pre-wrap;{% if m.role != 'user' %}border-left:3px solid var(--accent,#c9a24a);padding-left:10px{% endif %}">{{ m.content }}</div>
+    </div>
+  {% endfor %}
+</section>
+{% empty %}
+<p>這位學生還沒有問過 AI。</p>
+{% endfor %}
+{% endblock %}
